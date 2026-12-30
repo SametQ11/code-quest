@@ -307,6 +307,196 @@
       font-size: 12px;
     }
 
+    .btn-guide {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.18), rgba(99, 102, 241, 0.22));
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #bae6fd;
+    }
+
+    .btn-guide:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.28), rgba(99, 102, 241, 0.34));
+      border-color: rgba(125, 211, 252, 0.7);
+      color: #f0f9ff;
+    }
+
+    .btn-solution {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.20), rgba(168, 85, 247, 0.22));
+      border-color: rgba(251, 191, 36, 0.55);
+      color: #fde68a;
+      font-weight: 700;
+    }
+
+    .btn-solution:hover:not(:disabled) {
+      background: linear-gradient(135deg, rgba(245, 158, 11, 0.32), rgba(168, 85, 247, 0.32));
+      border-color: rgba(251, 191, 36, 0.85);
+      color: #fef3c7;
+    }
+
+    /* Step-by-step Solution Box */
+    .solution-box {
+      margin: 12px 14px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(160deg, rgba(30, 27, 75, 0.88) 0%, rgba(15, 23, 42, 0.94) 100%);
+      border: 1px solid rgba(251, 191, 36, 0.48);
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
+      overflow: hidden;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    .duo-stage-body .solution-box {
+      margin: 0;
+    }
+
+    .solution-box-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      background: rgba(245, 158, 11, 0.12);
+      border-bottom: 1px solid rgba(251, 191, 36, 0.28);
+    }
+
+    .solution-box-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: #fde68a;
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    .solution-box-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      font-size: 13.5px;
+      color: #e2e8f0;
+    }
+
+    .solution-steps {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      line-height: 1.55;
+    }
+
+    .solution-steps li code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: rgba(7, 11, 20, 0.85);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #93c5fd;
+    }
+
+    .solution-tag-list {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      vertical-align: middle;
+    }
+
+    .solution-tag {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(52, 211, 153, 0.4);
+      color: #6ee7b7;
+    }
+
+    .solution-tag.forbid {
+      background: rgba(239, 68, 68, 0.16);
+      border-color: rgba(248, 113, 113, 0.42);
+      color: #fca5a5;
+    }
+
+    .solution-code-preview {
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      color: #e2e8f0;
+      overflow-x: auto;
+      white-space: pre;
+      margin: 0;
+      max-height: 220px;
+      overflow-y: auto;
+    }
+
+    .solution-box-actions {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding-top: 4px;
+    }
+
+    /* Quick Start Guide Modal */
+    .guide-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .guide-step {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border-strong);
+    }
+
+    .guide-step-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #6366f1, #38bdf8);
+      color: #fff;
+      font-size: 15px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(99, 102, 241, 0.35);
+    }
+
+    .guide-step-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: #f8fafc;
+      margin-bottom: 3px;
+    }
+
+    .guide-step-desc {
+      font-size: 13px;
+      color: #cbd5e1;
+      line-height: 1.55;
+    }
+
+    .guide-step-desc code {
+      font-family: var(--font-mono);
+      font-size: 12px;
+      background: rgba(7, 11, 20, 0.8);
+      border: 1px solid var(--border);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #93c5fd;
+    }
+
     .badge-count {
       background: rgba(99, 102, 241, 0.25);
       color: #c7d2fe;
@@ -2314,6 +2504,9 @@
         <button class="btn" id="btnBadges" type="button">
           🏆 Rozetler <span class="badge-count" id="hudBadgeCount">0/0</span>
         </button>
+        <button class="btn btn-guide" id="btnHowTo" type="button" title="Nasıl oynanır rehberi">
+          ❓ Rehber
+        </button>
         <button class="btn" id="btnAddLesson" type="button">
           ➕ Ders Ekle
         </button>
@@ -2389,10 +2582,13 @@
               <span class="editor-filename" id="editorFilename">main.code</span>
               <span class="shortcut-hint">Ctrl + Enter</span>
             </div>
-            <div style="display:flex;gap:8px;align-items:center;">
+            <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+              <button class="btn btn-sm btn-solution" id="btnToggleSolutionEditor" type="button">✨ Çözümü Gör</button>
               <button class="btn btn-sm" id="btnResetCode" type="button">↺ Kodu Sıfırla</button>
             </div>
           </div>
+
+          <div id="editorSolutionSlot"></div>
 
           <div class="symbol-bar" id="symbolBar" aria-label="Hızlı Kod Sembolleri">
             <button class="sym-btn" type="button" data-insert="  ">Tab</button>
@@ -2721,6 +2917,55 @@
     </div>
   </div>
 
+  <!-- How To Play / Quick Start Guide Modal -->
+  <div class="modal-backdrop" id="howToModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:560px;">
+      <div class="modal-header">
+        <div class="modal-title">❓ Nasıl Oynanır? — Hızlı Başlangıç</div>
+        <button class="btn btn-sm" data-close-modal="howToModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);font-size:13.5px;">
+          Sıfırdan kodlama öğreniyorsan doğru yerdesin! 4 kısa adımda takılmadan ilerleyebilirsin:
+        </p>
+        <div class="guide-steps">
+          <div class="guide-step">
+            <div class="guide-step-num">1</div>
+            <div>
+              <div class="guide-step-title">🌍 Dil Seç</div>
+              <div class="guide-step-desc">Üstten öğrenmek istediğin dili seç (<code>🏭 MAI</code>, <code>🐍 Python</code>, <code>🦀 Rust</code>, <code>🟨 JavaScript</code> vb.).</div>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">2</div>
+            <div>
+              <div class="guide-step-title">📖 Önce Oku (Ders)</div>
+              <div class="guide-step-desc">Mini ders kartındaki kısa açıklamayı ve renkli kod örneğini incele, ardından <strong>Anladım, Devam Et</strong> butonuna bas.</div>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">3</div>
+            <div>
+              <div class="guide-step-title">🎯 Tıklayarak Isın (Quiz &amp; Blok)</div>
+              <div class="guide-step-desc">Çoktan seçmeli sorularda şıkkı seç veya blok sıralamada kod parçalarına sırayla dokun.</div>
+            </div>
+          </div>
+          <div class="guide-step">
+            <div class="guide-step-num">4</div>
+            <div>
+              <div class="guide-step-title">✨ Takılırsan Korkma (Çözümü Gör)</div>
+              <div class="guide-step-desc">Kod yazma görevinde ne yazacağını bilmiyorsan <strong>✨ Çözümü Gör</strong> butonuna bas; adım adım açıklamayı oku ve istersen tek tıkla editöre doldurup <strong>▶ Çalıştır ve Test Et</strong> butonuna bas!</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <span style="font-size:12px;color:var(--text-muted);">İstediğin zaman üstteki ❓ Rehber butonundan tekrar açabilirsin.</span>
+        <button class="btn btn-duo-green" id="btnCloseHowTo" type="button">🚀 Anladım, Başlayalım!</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     (() => {
       'use strict';
@@ -2729,6 +2974,7 @@
       const CLOUD_PROGRESS_KEY = 'codequest_cloud_progress';
       const CLOUD_LESSONS_KEY = 'codequest_cloud_lessons';
       const HEARTS_KEY = 'codequest_hearts';
+      const GUIDE_SEEN_KEY = 'codequest_seen_guide_v1';
       const MAX_HEARTS = 5;
       const PUBLIC_CLOUD_URL = 'https://sametq11.github.io/code-quest/';
 
@@ -2773,6 +3019,7 @@
         wbBank: [],
         wbSelectedIds: [],
         wbChecked: false,
+        solutionOpen: false,
         feedbackState: null,
         langStats: {},
         celebratedLangs: {}
@@ -2848,6 +3095,8 @@
         btnNextTaskMobile: document.getElementById('btnNextTaskMobile'),
         btnBackToCode: document.getElementById('btnBackToCode'),
         btnResetCode: document.getElementById('btnResetCode'),
+        btnToggleSolutionEditor: document.getElementById('btnToggleSolutionEditor'),
+        editorSolutionSlot: document.getElementById('editorSolutionSlot'),
         previewPanel: document.getElementById('previewPanel'),
         livePreviewFrame: document.getElementById('livePreviewFrame'),
         btnRefreshPreview: document.getElementById('btnRefreshPreview'),
@@ -2868,6 +3117,9 @@
         mobilePublicLinkBox: document.getElementById('mobilePublicLinkBox'),
         btnCopyPublicUrl: document.getElementById('btnCopyPublicUrl'),
         resetModal: document.getElementById('resetModal'),
+        howToModal: document.getElementById('howToModal'),
+        btnHowTo: document.getElementById('btnHowTo'),
+        btnCloseHowTo: document.getElementById('btnCloseHowTo'),
         btnBadges: document.getElementById('btnBadges'),
         btnAddLesson: document.getElementById('btnAddLesson'),
         btnReset: document.getElementById('btnReset'),
@@ -3933,11 +4185,17 @@
             ` : ''}
             <div class="mc-options-grid" id="mcOptionsGrid">${optionsHtml}</div>
             <div class="duo-stage-actions">
-              <span style="font-size:12.5px;color:var(--text-secondary);">Doğru şıkkı seç ve kontrol et</span>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-sm btn-solution" id="btnToggleSolutionDuo" type="button">
+                  ${state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör / Nasıl Yapılır?'}
+                </button>
+                <span style="font-size:12.5px;color:var(--text-secondary);">Doğru şıkkı seç ve kontrol et</span>
+              </div>
               <button class="btn btn-duo-green" id="btnCheckMc" type="button" ${(state.mcSelected === null || state.running || lockedPass) ? 'disabled' : ''}>
                 ✔ Kontrol Et
               </button>
             </div>
+            <div id="duoSolutionSlot"></div>
           `;
 
           els.duoStageBody.querySelectorAll('[data-mc-idx]').forEach(btn => {
@@ -3950,6 +4208,11 @@
             });
           });
 
+          const btnSolMc = document.getElementById('btnToggleSolutionDuo');
+          if (btnSolMc) {
+            btnSolMc.addEventListener('click', toggleSolutionBox);
+          }
+
           const btnCheckMc = document.getElementById('btnCheckMc');
           if (btnCheckMc) {
             btnCheckMc.addEventListener('click', () => {
@@ -3957,6 +4220,7 @@
               submitInteractiveTask(entry, { type: 'multiple_choice', selectedOption: state.mcSelected });
             });
           }
+          renderSolutionBox();
           return;
         }
 
@@ -4003,13 +4267,19 @@
             <div class="${answerZoneCls}" id="wbAnswerZone">${answerHtml}</div>
             <div class="wb-bank-zone" id="wbBankZone">${bankHtml}</div>
             <div class="duo-stage-actions">
-              <button class="btn" id="btnWbClear" type="button" ${(answerTokens.length === 0 || lockedPass) ? 'disabled' : ''}>
-                ↺ Temizle
-              </button>
+              <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+                <button class="btn" id="btnWbClear" type="button" ${(answerTokens.length === 0 || lockedPass) ? 'disabled' : ''}>
+                  ↺ Temizle
+                </button>
+                <button class="btn btn-sm btn-solution" id="btnToggleSolutionDuo" type="button">
+                  ${state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör / Nasıl Yapılır?'}
+                </button>
+              </div>
               <button class="btn btn-duo-green" id="btnCheckWb" type="button" ${(answerTokens.length === 0 || state.running || lockedPass) ? 'disabled' : ''}>
                 ✔ Kontrol Et
               </button>
             </div>
+            <div id="duoSolutionSlot"></div>
           `;
 
           els.duoStageBody.querySelectorAll('[data-wb-add]').forEach(btn => {
@@ -4047,6 +4317,11 @@
             });
           }
 
+          const btnSolWb = document.getElementById('btnToggleSolutionDuo');
+          if (btnSolWb) {
+            btnSolWb.addEventListener('click', toggleSolutionBox);
+          }
+
           const btnCheckWb = document.getElementById('btnCheckWb');
           if (btnCheckWb) {
             btnCheckWb.addEventListener('click', () => {
@@ -4057,6 +4332,448 @@
               submitInteractiveTask(entry, { type: 'word_bank', selectedTokens });
             });
           }
+          renderSolutionBox();
+        }
+      }
+
+      // Smart Step-by-Step Solution Builder
+      function escapeRegExp(s) {
+        return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+      }
+
+      function extractBacktickCode(text) {
+        const matches = [];
+        const re = /`([^`]+)`/g;
+        let m;
+        while ((m = re.exec(String(text || ''))) !== null) {
+          if (m[1].trim()) matches.push(m[1].trim());
+        }
+        return matches;
+      }
+
+      function buildSolutionCode(task) {
+        if (!task) return '';
+        const nt = normalizeTaskType(task.task_type);
+        const lang = String(state.selectedLanguage || '').toLowerCase();
+        const starter = String(task.starter_code || '');
+        const reqs = Array.isArray(task.required_patterns) ? task.required_patterns.filter(Boolean) : [];
+        const forbs = Array.isArray(task.forbidden_patterns) ? task.forbidden_patterns.filter(Boolean) : [];
+        const hints = Array.isArray(task.hints) ? task.hints.filter(Boolean) : [];
+        const expected = String(task.expected_output || '').trim();
+
+        // 1. FILL BLANK: context-aware replacement of ___ using required_patterns & hints
+        if (nt === 'fill_blank') {
+          let code = starter;
+          const usedReqs = new Set();
+          const blankRegex = /___/g;
+
+          // Replace line-by-line so prefix/suffix around ___ match required_patterns accurately
+          const lines = code.split('\n');
+          const solvedLines = lines.map(line => {
+            if (!line.includes('___')) return line;
+            let cur = line;
+            let guard = 0;
+            while (cur.includes('___') && guard++ < 8) {
+              const idx = cur.indexOf('___');
+              const before = cur.slice(0, idx);
+              const after = cur.slice(idx + 3);
+              const preTok = (before.match(/([A-Za-z0-9_.:<>#&"'\s-]+)$/) || ['', ''])[1];
+              const postTok = (after.match(/^([A-Za-z0-9_.:<>!(\["'\s=-]+)/) || ['', ''])[1];
+              let fill = null;
+
+              // Try matching required_patterns with surrounding context
+              for (let r = 0; r < reqs.length; r++) {
+                const pat = reqs[r];
+                if (usedReqs.has(r)) continue;
+                // Find longest prefix of pat that ends `before` and longest suffix of pat that starts `after`
+                let bestMatch = null;
+                for (let preLen = Math.min(preTok.length, pat.length); preLen >= 0; preLen--) {
+                  const pre = preLen > 0 ? before.slice(before.length - preLen) : '';
+                  if (preLen > 0 && !pat.startsWith(pre)) continue;
+                  const rem = pat.slice(preLen);
+                  for (let postLen = Math.min(postTok.length, rem.length); postLen >= 0; postLen--) {
+                    const post = postLen > 0 ? after.slice(0, postLen) : '';
+                    if (postLen > 0 && !rem.endsWith(post)) continue;
+                    const mid = rem.slice(0, rem.length - postLen);
+                    const score = preLen + postLen;
+                    if (mid.length > 0 && score > 0 && (!bestMatch || score > bestMatch.score)) {
+                      bestMatch = { mid, score, r };
+                    }
+                  }
+                }
+                if (bestMatch) {
+                  fill = bestMatch.mid;
+                  usedReqs.add(bestMatch.r);
+                  break;
+                }
+              }
+
+              // Fallback: next unused required_pattern directly
+              if (fill === null) {
+                for (let r = 0; r < reqs.length; r++) {
+                  if (!usedReqs.has(r) && !cur.includes(reqs[r])) {
+                    fill = reqs[r];
+                    usedReqs.add(r);
+                    break;
+                  }
+                }
+              }
+
+              // Fallback from hints backticks
+              if (fill === null && hints.length > 0) {
+                const bt = extractBacktickCode(hints.join(' '));
+                if (bt.length > 0) fill = bt[0];
+              }
+
+              if (fill === null) fill = '/* doldur */';
+              cur = before + fill + after;
+            }
+            return cur;
+          });
+          return solvedLines.join('\n');
+        }
+
+        // 2. BUG HUNT: repair forbidden/known bugs in starter_code
+        if (nt === 'bug_hunt') {
+          let code = starter;
+
+          // Apply targeted repairs for common & built-in bug_hunt tasks
+          if (code.includes('rms_mm_s < 4.5')) {
+            code = code.replace('rms_mm_s < 4.5', 'rms_mm_s > 4.5');
+          }
+          if (code.includes('int mesaj = "Merhaba C#"')) {
+            code = code.replace(/int mesaj = "Merhaba C#";?/, 'string mesaj = "Merhaba C#";');
+          }
+          if (code.includes('backround-color')) {
+            code = code.replace(/backround-color/g, 'background-color');
+          }
+          if (code.includes('border-raduis')) {
+            code = code.replace(/border-raduis/g, 'border-radius');
+          }
+          if (code.includes('sayi % 2 = 0')) {
+            code = code.replace('sayi % 2 = 0', 'sayi % 2 === 0');
+          }
+          if (code.includes('BrickColour')) {
+            code = code.replace(/BrickColour/g, 'BrickColor');
+          }
+          if (lang === 'luau' && reqs.includes('end') && !/\bend\s*$/.test(code.trim())) {
+            code = code.trimEnd() + '\nend\n';
+          }
+          if (code.includes('range(1, n)') && reqs.some(r => r.includes('n + 1'))) {
+            code = code.replace('range(1, n)', 'range(1, n + 1)');
+          }
+          if (code.includes('WHEN puan = 50')) {
+            code = code.replace('WHEN puan = 50', 'WHERE puan > 50');
+          }
+          if (code.includes('i--') && reqs.includes('i++')) {
+            code = code.replace('i--', 'i++');
+          }
+          if (code.includes('std::cout >>') && reqs.includes('std::cout <<')) {
+            code = code.replace('std::cout >>', 'std::cout <<');
+          }
+          if (code.includes('func topla(a int, b int) {') && reqs.some(r => r.includes(') int'))) {
+            code = code.replace('func topla(a int, b int) {', 'func topla(a int, b int) int {');
+          }
+          if (code.includes('sonuc = topla(') && reqs.some(r => r.includes(':='))) {
+            code = code.replace('sonuc = topla(', 'sonuc := topla(');
+          }
+          if (code.includes('string durum')) {
+            code = code.replace('string durum', 'String durum');
+          }
+          if (code.includes('yas < 18') && reqs.includes('yas >= 18')) {
+            code = code.replace('yas < 18', 'yas >= 18');
+          }
+          if (code.includes('let can = 100;') && reqs.includes('let mut can')) {
+            code = code.replace('let can = 100;', 'let mut can = 100;');
+          }
+          if (code.includes('Durum::Uyari =>') && reqs.includes('Durum::Kritik') && !code.includes('Durum::Kritik =>')) {
+            code = code.replace(
+              /(Durum::Uyari\s*=>\s*"[^"]*",?)/,
+              '$1\n        Durum::Kritik => "ACIL DURDUR",'
+            );
+          }
+          if (code.includes('fn ortalama(v: Vec<f64>)')) {
+            code = code.replace('fn ortalama(v: Vec<f64>)', 'fn ortalama(v: &[f64])');
+            code = code.replace('ortalama(veri)', 'ortalama(&veri)');
+          }
+          if (code.includes('fn komut_kontrol') && code.includes('if e_stop')) {
+            code = [
+              'fn komut_kontrol(hedef_hz: f32, e_stop: bool) -> Result<f32, &\'static str> {',
+              '    if e_stop {',
+              '        return Err("E-Stop Aktif");',
+              '    }',
+              '    if (30.0..=60.0).contains(&hedef_hz) {',
+              '        return Ok(hedef_hz);',
+              '    }',
+              '    Err("Sinir Disi")',
+              '}',
+              '',
+              'fn main() {',
+              '    match komut_kontrol(45.0, true) {',
+              '        Ok(v) => println!("Onay: {}", v),',
+              '        Err(e) => println!("Red: {}", e),',
+              '    }',
+              '}'
+            ].join('\n');
+          }
+          if (code.includes('plc_yaz(ham)') && reqs.includes('.onayla()')) {
+            code = code.replace('plc_yaz(ham)', 'plc_yaz(ham.onayla())');
+          }
+          if (code.includes('((lo as u16) << 8) | (hi as u16)')) {
+            code = code.replace('((lo as u16) << 8) | (hi as u16)', '((hi as u16) << 8) | (lo as u16)');
+          }
+          if (code.includes('if z < 3.0') && reqs.includes('z > 3.0')) {
+            code = code.replace('if z < 3.0', 'if z > 3.0');
+          }
+
+          // Generic fallback: if forbidden patterns still remain, pair with required_patterns or backtick hints
+          if (code === starter) {
+            for (let i = 0; i < forbs.length; i++) {
+              const fb = forbs[i];
+              if (code.includes(fb)) {
+                const repl = reqs.find(r => !code.includes(r)) || extractBacktickCode(hints[0] || '')[0] || '';
+                if (repl) code = code.replace(fb, repl);
+              }
+            }
+          }
+          return code;
+        }
+
+        // 3. FROM SCRATCH: clean working solutions per built-in task or synthesized by language
+        const BUILTIN_SCRATCH = {
+          'csharp:cs-1-scratch': 'using System;\n\nclass Program\n{\n    static int Carp(int a, int b)\n    {\n        return a * b;\n    }\n\n    static void Main()\n    {\n        Console.WriteLine(Carp(4, 5));\n    }\n}\n',
+          'html_css:html-1-scratch': '<style>\n  .kart {\n    background-color: #0f172a;\n    color: #f8fafc;\n    padding: 20px;\n    border-radius: 12px;\n    width: 240px;\n    font-family: sans-serif;\n  }\n  .kart button {\n    background-color: #2563eb;\n    color: white;\n    border: none;\n    padding: 8px 16px;\n    border-radius: 8px;\n    cursor: pointer;\n  }\n</style>\n<div class="kart">\n  <h2>Sunny</h2>\n  <p>Kodlama ogreniyorum!</p>\n  <button>Takip Et</button>\n</div>\n',
+          'javascript:js-1-scratch': 'function selamla(isim) {\n  return "Selam, " + isim + "!";\n}\n\nconsole.log(selamla("Kodcu"));\n',
+          'luau:luau-1-scratch': 'local function lavOlustur()\n    local lav = Instance.new("Part")\n    lav.BrickColor = BrickColor.new("Bright red")\n    lav.Name = "Lav"\n    print("Lav olusturuldu")\nend\n\nlavOlustur()\n',
+          'mai:mai-6-scratch': 'fn guardrail_check(hz: f64) -> &\'static str {\n    if hz >= 20.0 && hz <= 50.0 {\n        "HITL_ONAY_BEKLIYOR"\n    } else {\n        "REDDEDILDI"\n    }\n}\n',
+          'python:py-1-scratch': 'def kare_al(x):\n    return x * x\n\nprint(kare_al(6))\nprint(kare_al(9))\n',
+          'sql:sql-1-scratch': 'SELECT ad, fiyat\nFROM urunler\nWHERE fiyat < 100\nORDER BY fiyat DESC;\n',
+          'cpp:cpp-1-scratch': '#include <iostream>\n\nint maks(int a, int b) {\n    if (a > b) return a;\n    return b;\n}\n\nint main() {\n    std::cout << maks(14, 27) << std::endl;\n    return 0;\n}\n',
+          'go:go-1-scratch': 'package main\n\nimport "fmt"\n\nfunc kare(n int) int {\n    return n * n\n}\n\nfunc main() {\n    fmt.Println(kare(7))\n}\n',
+          'java:java-1-scratch': 'public class Main {\n    public static int ikiKat(int x) {\n        return x * 2;\n    }\n\n    public static void main(String[] args) {\n        System.out.println(ikiKat(9));\n    }\n}\n',
+          'rust:rs-1-scratch': 'fn topla(a: i32, b: i32) -> i32 {\n    a + b\n}\n\nfn main() {\n    println!("Toplam: {}", topla(12, 30));\n}\n',
+          'rust:mai-1-scratch': 'fn yag_durumu(sicaklik: f32) -> &\'static str {\n    if sicaklik > 65.0 {\n        "Kritik"\n    } else if sicaklik > 55.0 {\n        "Uyari"\n    } else {\n        "Normal"\n    }\n}\n\nfn main() {\n    println!("{}", yag_durumu(68.5));\n}\n',
+          'rust:mai-2-scratch': 'fn iso_bolge(rms: f64) -> &\'static str {\n    if rms < 1.4 {\n        "A"\n    } else if rms < 2.8 {\n        "B"\n    } else if rms < 4.5 {\n        "C"\n    } else {\n        "D"\n    }\n}\n\nfn main() {\n    println!("Bolge: {}", iso_bolge(3.2));\n}\n',
+          'rust:mai-3-scratch': 'fn adim_kontrol(mevcut: f32, hedef: f32) -> Result<f32, &\'static str> {\n    if (hedef - mevcut).abs() > 5.0 {\n        Err("Ani Sicrama")\n    } else {\n        Ok(hedef)\n    }\n}\n\nfn main() {\n    match adim_kontrol(45.0, 52.0) {\n        Ok(v) => println!("Onay: {}", v),\n        Err(e) => println!("Red: {}", e),\n    }\n}\n',
+          'rust:mai-4-scratch': 'fn main() {\n    let adimlar: Vec<i32> = (40..45).rev().collect();\n    println!("Rampa: {:?}", adimlar);\n}\n',
+          'rust:mai-5-scratch': 'use std::sync::mpsc;\nuse std::thread;\n\nfn main() {\n    let (tx, rx) = mpsc::channel();\n    let tx2 = tx.clone();\n    thread::spawn(move || { tx.send(10).unwrap(); });\n    thread::spawn(move || { tx2.send(20).unwrap(); });\n    let toplam = rx.recv().unwrap() + rx.recv().unwrap();\n    println!("Toplam: {}", toplam);\n}\n',
+          'rust:mai-6-scratch': 'trait JsonLog {\n    fn to_json(&self) -> String;\n}\n\nstruct Audit {\n    cihaz: &\'static str,\n    hz: u16,\n}\n\nimpl JsonLog for Audit {\n    fn to_json(&self) -> String {\n        format!("{{\\"cihaz\\":\\"{}\\",\\"hz\\":{}}}", self.cihaz, self.hz)\n    }\n}\n\nfn main() {\n    let kayit = Audit { cihaz: "M001", hz: 42 };\n    println!("{}", kayit.to_json());\n}\n'
+        };
+
+        const scopedKey = `${lang}:${task.id || ''}`;
+        if (task.id && BUILTIN_SCRATCH[scopedKey]) {
+          return BUILTIN_SCRATCH[scopedKey];
+        }
+
+        // Generic synthesis for user-added / custom from_scratch tasks
+        const hintSnippets = extractBacktickCode(hints.join('\n'));
+        if (hintSnippets.length > 0 && reqs.every(r => hintSnippets.join('\n').includes(r))) {
+          return hintSnippets.join('\n') + '\n';
+        }
+        const outLine = expected || 'Merhaba CodeQuest';
+        const escOut = outLine.replace(/\\/g, '\\\\').replace(/"/g, '\\"').replace(/\n/g, '\\n');
+        const langTemplates = {
+          python: `print("${escOut}")\n`,
+          javascript: `console.log("${escOut}");\n`,
+          rust: `fn main() {\n    println!("${escOut}");\n}\n`,
+          html_css: `<style>\n  .box { background-color: #1e293b; color: white; padding: 16px; border-radius: 10px; }\n</style>\n<div class="box"><h2>${escapeHtml(outLine)}</h2></div>\n`,
+          sql: `SELECT * FROM tablo;\n`,
+          mai: `fn kontrol() -> &'static str {\n    "${escOut}"\n}\n`,
+          csharp: `using System;\nclass Program {\n    static void Main() {\n        Console.WriteLine("${escOut}");\n    }\n}\n`,
+          cpp: `#include <iostream>\nint main() {\n    std::cout << "${escOut}" << std::endl;\n    return 0;\n}\n`,
+          java: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("${escOut}");\n    }\n}\n`,
+          go: `package main\nimport "fmt"\nfunc main() {\n    fmt.Println("${escOut}")\n}\n`,
+          luau: `print("${escOut}")\n`
+        };
+        let fallback = langTemplates[lang] || (starter ? starter + '\n' : `// ${outLine}\n`);
+        const missing = reqs.filter(r => !fallback.includes(r));
+        if (missing.length > 0) {
+          fallback = `${missing.join('\n')}\n${fallback}`;
+        }
+        return fallback;
+      }
+
+      function closeSolutionBox() {
+        state.solutionOpen = false;
+        if (els.editorSolutionSlot) els.editorSolutionSlot.innerHTML = '';
+        const duoSlot = document.getElementById('duoSolutionSlot');
+        if (duoSlot) duoSlot.innerHTML = '';
+        if (els.btnToggleSolutionEditor) {
+          els.btnToggleSolutionEditor.textContent = '✨ Çözümü Gör';
+        }
+        const btnTaskSol = document.getElementById('btnToggleSolutionTask');
+        if (btnTaskSol) btnTaskSol.textContent = '✨ Çözümü Gör';
+        const btnDuoSol = document.getElementById('btnToggleSolutionDuo');
+        if (btnDuoSol) btnDuoSol.textContent = '✨ Çözümü Gör / Nasıl Yapılır?';
+      }
+
+      function toggleSolutionBox() {
+        state.solutionOpen = !state.solutionOpen;
+        renderSolutionBox();
+      }
+
+      function renderSolutionBox() {
+        const entry = getActiveTaskEntry();
+        const duoSlot = document.getElementById('duoSolutionSlot');
+
+        if (els.btnToggleSolutionEditor) {
+          els.btnToggleSolutionEditor.textContent = state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör';
+        }
+        const btnTaskSol = document.getElementById('btnToggleSolutionTask');
+        if (btnTaskSol) {
+          btnTaskSol.textContent = state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör';
+        }
+        const btnDuoSol = document.getElementById('btnToggleSolutionDuo');
+        if (btnDuoSol) {
+          btnDuoSol.textContent = state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör / Nasıl Yapılır?';
+        }
+
+        if (!state.solutionOpen || !entry) {
+          if (els.editorSolutionSlot) els.editorSolutionSlot.innerHTML = '';
+          if (duoSlot) duoSlot.innerHTML = '';
+          return;
+        }
+
+        const { task } = entry;
+        const nt = normalizeTaskType(task.task_type);
+        if (nt === 'teach') {
+          if (els.editorSolutionSlot) els.editorSolutionSlot.innerHTML = '';
+          if (duoSlot) duoSlot.innerHTML = '';
+          return;
+        }
+
+        let bodyHtml = '';
+        let actionHtml = '';
+
+        if (nt === 'multiple_choice') {
+          const opts = Array.isArray(task.options) ? task.options : [];
+          const correctIdx = Number(task.correct_option);
+          const correctText = opts[correctIdx] !== undefined ? opts[correctIdx] : '';
+          const steps = [
+            `Doğru şık: <strong>${correctIdx + 1}. seçenek</strong> — <code>${escapeHtml(correctText)}</code>`
+          ];
+          if (task.explanation) steps.push(`<strong>Neden?</strong> ${formatPrompt(task.explanation)}`);
+          if (Array.isArray(task.hints) && task.hints.length > 0) {
+            for (const h of task.hints) steps.push(`<strong>İpucu:</strong> ${formatPrompt(h)}`);
+          }
+          bodyHtml = `<ol class="solution-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+          actionHtml = `<button class="btn btn-sm btn-success" id="btnApplySolutionMc" type="button">✔ Doğru Şıkkı Seç</button>`;
+        } else if (nt === 'word_bank') {
+          const seq = Array.isArray(task.correct_sequence) ? task.correct_sequence : [];
+          const steps = [
+            `Doğru blok sırası: <code>${escapeHtml(seq.join('  →  '))}</code>`
+          ];
+          if (task.explanation) steps.push(`<strong>Açıklama:</strong> ${formatPrompt(task.explanation)}`);
+          if (Array.isArray(task.hints) && task.hints.length > 0) {
+            for (const h of task.hints) steps.push(`<strong>İpucu:</strong> ${formatPrompt(h)}`);
+          }
+          bodyHtml = `<ol class="solution-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>`;
+          actionHtml = `<button class="btn btn-sm btn-success" id="btnApplySolutionWb" type="button">📋 Sırayı Otomatik Diz</button>`;
+        } else {
+          const reqs = Array.isArray(task.required_patterns) ? task.required_patterns.filter(Boolean) : [];
+          const forbs = Array.isArray(task.forbidden_patterns) ? task.forbidden_patterns.filter(Boolean) : [];
+          const hints = Array.isArray(task.hints) ? task.hints.filter(Boolean) : [];
+          const expected = String(task.expected_output || '').trim();
+          const solutionCode = buildSolutionCode(task);
+
+          const steps = [];
+          if (forbs.length > 0) {
+            const tags = forbs.map(p => `<span class="solution-tag forbid">${escapeHtml(p)}</span>`).join(' ');
+            steps.push(`Koddan silinmesi / düzeltilmesi gereken parça: <span class="solution-tag-list">${tags}</span>`);
+          }
+          if (reqs.length > 0) {
+            const tags = reqs.map(p => `<span class="solution-tag">${escapeHtml(p)}</span>`).join(' ');
+            steps.push(`Kodda mutlaka yer alması gereken parçalar: <span class="solution-tag-list">${tags}</span>`);
+          }
+          if (expected) {
+            steps.push(`Beklenen ekran çıktısı: <code>${escapeHtml(expected)}</code>`);
+          }
+          for (let i = 0; i < hints.length; i++) {
+            steps.push(`<strong>İpucu ${i + 1}:</strong> ${formatPrompt(hints[i])}`);
+          }
+          if (task.explanation) {
+            steps.push(`<strong>Neden böyle?</strong> ${formatPrompt(task.explanation)}`);
+          }
+          if (steps.length === 0) {
+            steps.push('Aşağıdaki örnek çözümü inceleyip editöre doldurabilir, ardından <strong>▶ Çalıştır ve Test Et</strong> butonuna basabilirsin.');
+          }
+
+          bodyHtml = `
+            <ol class="solution-steps">${steps.map(s => `<li>${s}</li>`).join('')}</ol>
+            ${solutionCode ? `<pre class="solution-code-preview">${highlightCode(solutionCode)}</pre>` : ''}
+          `;
+          actionHtml = `<button class="btn btn-sm btn-success" id="btnFillSolutionCode" type="button">📋 Örnek Çözümü Editöre Doldur</button>`;
+        }
+
+        const boxHtml = `
+          <div class="solution-box" id="solutionBox">
+            <div class="solution-box-header">
+              <div class="solution-box-title">🧭 Adım Adım Nasıl Yapılır?</div>
+              <button class="btn btn-sm" id="btnCloseSolutionBox" type="button" title="Kapat">✕</button>
+            </div>
+            <div class="solution-box-body">
+              ${bodyHtml}
+              <div class="solution-box-actions">
+                ${actionHtml}
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (isInteractiveTask(task.task_type)) {
+          if (els.editorSolutionSlot) els.editorSolutionSlot.innerHTML = '';
+          if (duoSlot) duoSlot.innerHTML = boxHtml;
+        } else {
+          if (duoSlot) duoSlot.innerHTML = '';
+          if (els.editorSolutionSlot) els.editorSolutionSlot.innerHTML = boxHtml;
+        }
+
+        const btnClose = document.getElementById('btnCloseSolutionBox');
+        if (btnClose) btnClose.addEventListener('click', closeSolutionBox);
+
+        const btnApplyMc = document.getElementById('btnApplySolutionMc');
+        if (btnApplyMc) {
+          btnApplyMc.addEventListener('click', () => {
+            state.mcSelected = Number(task.correct_option);
+            state.mcChecked = false;
+            clearFeedbackBanner();
+            renderDuoStage();
+            showToast('xp', '✨', 'Doğru Şık Seçildi', 'Şimdi ✔ Kontrol Et butonuna basabilirsin!');
+          });
+        }
+
+        const btnApplyWb = document.getElementById('btnApplySolutionWb');
+        if (btnApplyWb) {
+          btnApplyWb.addEventListener('click', () => {
+            const seq = Array.isArray(task.correct_sequence) ? task.correct_sequence : [];
+            const usedIds = new Set();
+            const orderedIds = [];
+            for (const tokText of seq) {
+              const found = state.wbBank.find(t => !usedIds.has(t.id) && String(t.text).trim() === String(tokText).trim());
+              if (found) {
+                usedIds.add(found.id);
+                orderedIds.push(found.id);
+              }
+            }
+            state.wbSelectedIds = orderedIds;
+            state.wbChecked = false;
+            clearFeedbackBanner();
+            renderDuoStage();
+            showToast('xp', '📋', 'Bloklar Dizildi', 'Sırayı inceleyip ✔ Kontrol Et butonuna bas!');
+          });
+        }
+
+        const btnFillCode = document.getElementById('btnFillSolutionCode');
+        if (btnFillCode) {
+          btnFillCode.addEventListener('click', () => {
+            const solutionCode = buildSolutionCode(task);
+            els.codeEditor.value = solutionCode;
+            state.drafts[task.id] = solutionCode;
+            updateLineNumbers();
+            updateLivePreview(true);
+            showToast('xp', '✨', 'Örnek Çözüm Yazıldı', '✨ Örnek çözüm editöre yazıldı — inceleyip ▶ Çalıştır ve Test Et butonuna bas!');
+            if (isMobileViewport()) setMobileTab('code');
+          });
         }
       }
 
@@ -4087,14 +4804,21 @@
         els.taskDifficulty.textContent = renderStars(lesson.difficulty);
 
         let hintsHtml = '';
-        if (hints.length > 0) {
+        if (!interactive || hints.length > 0) {
           const shown = hints.slice(0, state.revealedHints);
           hintsHtml = `
             <div class="hints-section">
-              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
-                <button class="btn btn-sm" id="btnShowHint" type="button" ${state.revealedHints >= hints.length ? 'disabled' : ''}>
-                  💡 İpucu Göster (${state.revealedHints}/${hints.length})
-                </button>
+              <div style="display:flex;align-items:center;justify-content:flex-start;flex-wrap:wrap;gap:8px;">
+                ${hints.length > 0 ? `
+                  <button class="btn btn-sm" id="btnShowHint" type="button" ${state.revealedHints >= hints.length ? 'disabled' : ''}>
+                    💡 İpucu Göster (${state.revealedHints}/${hints.length})
+                  </button>
+                ` : ''}
+                ${!interactive ? `
+                  <button class="btn btn-sm btn-solution" id="btnToggleSolutionTask" type="button">
+                    ${state.solutionOpen ? '🙈 Çözümü Gizle' : '✨ Çözümü Gör'}
+                  </button>
+                ` : ''}
               </div>
               ${shown.map((h, idx) => `<div class="hint-card"><strong>İpucu ${idx + 1}:</strong> ${formatPrompt(h)}</div>`).join('')}
             </div>
@@ -4145,6 +4869,16 @@
           });
         }
 
+        const btnSolTask = document.getElementById('btnToggleSolutionTask');
+        if (btnSolTask) {
+          btnSolTask.addEventListener('click', () => {
+            toggleSolutionBox();
+            if (state.solutionOpen && isMobileViewport()) {
+              setMobileTab('code');
+            }
+          });
+        }
+
         if (interactive) {
           if (els.editorPanel) els.editorPanel.style.display = 'none';
           if (els.outputPanel) els.outputPanel.style.display = 'none';
@@ -4159,6 +4893,7 @@
           els.codeEditor.value = code;
           updateLineNumbers();
           updateLivePreview(true);
+          renderSolutionBox();
         }
 
         renderFeedbackBanner();
@@ -4241,6 +4976,7 @@
         const targetEntry = firstUnfinished || entries[0] || null;
         state.selectedTaskId = targetEntry ? targetEntry.task.id : null;
         state.revealedHints = 0;
+        closeSolutionBox();
         initInteractiveTaskState(targetEntry ? targetEntry.task : null);
         clearFeedbackBanner();
 
@@ -4254,6 +4990,7 @@
         state.selectedTaskId = taskId;
         state.revealedHints = 0;
         state.lastRunPassed = false;
+        closeSolutionBox();
         const entry = getActiveTaskEntry();
         initInteractiveTaskState(entry ? entry.task : null);
         clearFeedbackBanner();
@@ -4975,6 +5712,21 @@
         updateLivePreview(true);
       });
 
+      if (els.btnToggleSolutionEditor) {
+        els.btnToggleSolutionEditor.addEventListener('click', toggleSolutionBox);
+      }
+
+      if (els.btnHowTo) {
+        els.btnHowTo.addEventListener('click', () => openModal('howToModal'));
+      }
+
+      if (els.btnCloseHowTo) {
+        els.btnCloseHowTo.addEventListener('click', () => {
+          try { localStorage.setItem(GUIDE_SEEN_KEY, '1'); } catch (_) {}
+          closeModal('howToModal');
+        });
+      }
+
       function goToNextTask() {
         const entries = getTasksForLang(state.selectedLanguage);
         const idx = entries.findIndex(e => e.task.id === state.selectedTaskId);
@@ -5281,6 +6033,14 @@
       setMobileTab('task');
       setOfflineMode(!navigator.onLine);
       loadState(false);
+
+      // Show Quick Start Guide once for first-time learners
+      try {
+        if (!localStorage.getItem(GUIDE_SEEN_KEY)) {
+          localStorage.setItem(GUIDE_SEEN_KEY, '1');
+          openModal('howToModal');
+        }
+      } catch (_) {}
     })();
   </script>
 </body>
