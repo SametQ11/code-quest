@@ -1,4 +1,4 @@
-const CACHE_NAME = 'codequest-v5';
+const CACHE_NAME = 'codequest-v6';
 const PRECACHE_URLS = [
   './',
   './manifest.webmanifest',
