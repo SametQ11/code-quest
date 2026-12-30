@@ -2459,6 +2459,388 @@
         flex: 1;
       }
     }
+
+    /* ======================================================
+       WORKSPACE MODE BAR & RUST-FIRST CODE PLAYGROUND (LAB)
+       ====================================================== */
+    .btn-lab {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.22), rgba(234, 88, 12, 0.30));
+      border-color: rgba(251, 146, 60, 0.55);
+      color: #fed7aa;
+      font-weight: 700;
+    }
+
+    .btn-lab:hover:not(:disabled),
+    .btn-lab.active {
+      background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+      border-color: rgba(253, 186, 116, 0.85);
+      color: #fff;
+      box-shadow: 0 4px 18px rgba(249, 115, 22, 0.42);
+    }
+
+    .workspace-mode-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 6px;
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+    }
+
+    .workspace-mode-tabs {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .mode-tab-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 15px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.16s ease;
+    }
+
+    .mode-tab-btn:hover {
+      background: var(--bg-surface);
+      color: var(--text-primary);
+    }
+
+    .mode-tab-btn.active {
+      background: linear-gradient(135deg, rgba(99, 102, 241, 0.25), rgba(56, 189, 248, 0.18));
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #f8fafc;
+    }
+
+    .mode-tab-btn.mode-tab-lab.active {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(234, 88, 12, 0.22));
+      border-color: rgba(251, 146, 60, 0.65);
+      color: #ffedd5;
+    }
+
+    .mode-tab-badge {
+      font-size: 10px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.25);
+      color: #fdba74;
+      border: 1px solid rgba(251, 146, 60, 0.45);
+    }
+
+    .workspace-mode-hint {
+      font-size: 12px;
+      color: var(--text-muted);
+      padding-right: 8px;
+    }
+
+    .pg-view {
+      display: none;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pg-view.active {
+      display: flex;
+    }
+
+    .pg-header-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 16px;
+      background: linear-gradient(135deg, rgba(30, 27, 75, 0.72), rgba(15, 23, 42, 0.88));
+      border: 1px solid rgba(251, 146, 60, 0.32);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+    }
+
+    .pg-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pg-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: #fff7ed;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .pg-engine-pill {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.4);
+      color: #6ee7b7;
+    }
+
+    .pg-engine-pill.cloud {
+      background: rgba(56, 189, 248, 0.16);
+      border-color: rgba(56, 189, 248, 0.45);
+      color: #7dd3fc;
+    }
+
+    .pg-engine-pill.warn {
+      background: rgba(245, 158, 11, 0.16);
+      border-color: rgba(245, 158, 11, 0.45);
+      color: #fcd34d;
+    }
+
+    .pg-lang-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pg-lang-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pg-lang-btn:hover {
+      background: var(--bg-surface-hover);
+      color: var(--text-primary);
+    }
+
+    .pg-lang-btn.active {
+      background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(234, 88, 12, 0.22));
+      border-color: rgba(251, 146, 60, 0.75);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(249, 115, 22, 0.28);
+    }
+
+    .pg-grid {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 12px;
+      align-items: start;
+    }
+
+    .pg-sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .pg-workspace {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .pg-template-list,
+    .pg-snippet-list {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      padding: 10px 12px;
+      max-height: 320px;
+      overflow-y: auto;
+    }
+
+    .pg-template-item {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 2px;
+      width: 100%;
+      text-align: left;
+      padding: 9px 11px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      color: var(--text-primary);
+      font-family: inherit;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .pg-template-item:hover {
+      background: rgba(249, 115, 22, 0.14);
+      border-color: rgba(251, 146, 60, 0.48);
+      transform: translateX(2px);
+    }
+
+    .pg-template-name {
+      font-size: 13px;
+      font-weight: 700;
+      color: #f8fafc;
+    }
+
+    .pg-template-desc {
+      font-size: 11.5px;
+      color: var(--text-secondary);
+    }
+
+    .pg-snippet-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .pg-snippet-row .pg-template-item {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pg-save-bar {
+      display: flex;
+      gap: 6px;
+      padding: 10px 12px 0;
+    }
+
+    .pg-save-bar input {
+      flex: 1;
+      min-width: 0;
+      padding: 7px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.78);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 12.5px;
+    }
+
+    .pg-save-bar input:focus {
+      outline: none;
+      border-color: rgba(251, 146, 60, 0.65);
+    }
+
+    .pg-stdin-wrap {
+      padding: 10px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .pg-stdin-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .pg-stdin-input {
+      width: 100%;
+      min-height: 54px;
+      max-height: 140px;
+      resize: vertical;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(2, 6, 23, 0.75);
+      color: var(--text-primary);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+    }
+
+    .pg-stdin-input:focus {
+      outline: none;
+      border-color: rgba(56, 189, 248, 0.55);
+    }
+
+    .btn-rust-test {
+      background: linear-gradient(135deg, #f97316 0%, #d97706 100%);
+      border-color: rgba(253, 186, 116, 0.65);
+      color: #fff;
+      font-weight: 700;
+      box-shadow: 0 4px 14px rgba(249, 115, 22, 0.32);
+    }
+
+    .btn-rust-test:hover:not(:disabled) {
+      background: linear-gradient(135deg, #fb923c 0%, #f59e0b 100%);
+      box-shadow: 0 6px 20px rgba(249, 115, 22, 0.45);
+    }
+
+    .pg-console-pre {
+      margin-top: 8px;
+      padding: 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(2, 6, 23, 0.86);
+      border: 1px solid var(--border);
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+      word-break: break-word;
+      overflow-x: auto;
+      max-height: 360px;
+      overflow-y: auto;
+    }
+
+    .pg-console-pre.stdout {
+      color: #e2e8f0;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pg-console-pre.stderr {
+      color: #fca5a5;
+      border-color: rgba(239, 68, 68, 0.4);
+    }
+
+    .pg-console-pre.warn {
+      color: #fde68a;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    @media (max-width: 960px) {
+      .pg-grid {
+        grid-template-columns: 1fr;
+      }
+      .pg-sidebar {
+        order: 2;
+      }
+      .pg-workspace {
+        order: 1;
+      }
+    }
+
+    body.mode-playground #langStrip,
+    body.mode-playground #duoLessonBar,
+    body.mode-playground .arena-grid,
+    body.mode-playground #mobileNav {
+      display: none !important;
+    }
   </style>
 </head>
 <body>
@@ -2495,6 +2877,9 @@
       </div>
 
       <div class="hud-actions">
+        <button class="btn btn-lab" id="btnTogglePlayground" type="button" title="Ders dışı serbest kod test alanı (Rust öncelikli)">
+          🦀 Kod Laboratuvarı
+        </button>
         <button class="btn" id="btnInstall" type="button" title="Uygulamayı cihaza yükle">
           📲 Yükle
         </button>
@@ -2515,6 +2900,21 @@
         </button>
       </div>
     </header>
+
+    <!-- Workspace Mode Switcher: Lessons vs Free Code Playground -->
+    <div class="workspace-mode-bar" role="tablist" aria-label="Çalışma Modu">
+      <div class="workspace-mode-tabs">
+        <button class="mode-tab-btn active" id="tabModeLessons" type="button" role="tab" aria-selected="true">
+          📚 Dersler & Görevler
+        </button>
+        <button class="mode-tab-btn mode-tab-lab" id="tabModePlayground" type="button" role="tab" aria-selected="false">
+          🦀 Kod Laboratuvarı <span class="mode-tab-badge">Rust Öncelikli</span>
+        </button>
+      </div>
+      <div class="workspace-mode-hint" id="workspaceModeHint">
+        Ders dışı kendi kodlarını yaz, derle ve Rust <code>#[test]</code> ile dene
+      </div>
+    </div>
 
     <!-- Language Selector Strip -->
     <nav class="lang-strip" id="langStrip" aria-label="Programlama Dilleri"></nav>
@@ -2675,6 +3075,141 @@
         </div>
       </section>
     </main>
+
+    <!-- Free Code Playground / Sandbox (Rust-First) -->
+    <section class="pg-view" id="playgroundView" aria-label="Serbest Kod Laboratuvarı">
+      <div class="pg-header-bar">
+        <div class="pg-title-group">
+          <div class="pg-title">🦀 Serbest Kod Laboratuvarı</div>
+          <span class="pg-engine-pill" id="pgEngineBadge">🦀 Yerel rustc Hazır</span>
+        </div>
+        <div class="pg-lang-pills" id="pgLangPills" aria-label="Laboratuvar Dili"></div>
+      </div>
+
+      <div class="pg-grid">
+        <!-- Left Sidebar: Templates & Saved Snippets -->
+        <aside class="pg-sidebar">
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">⚡ Hazır Şablonlar</div>
+              <span class="meta-chip" id="pgTemplateLangChip">Rust</span>
+            </div>
+            <div class="pg-template-list" id="pgTemplateList"></div>
+          </div>
+
+          <div class="panel">
+            <div class="panel-header">
+              <div class="panel-title">💾 Kayıtlı Kodlarım</div>
+              <span class="meta-chip" id="pgSnippetCount">0</span>
+            </div>
+            <div class="pg-save-bar">
+              <input id="pgSnippetName" type="text" placeholder="Kod adı (örn: ownership_test)" maxlength="48" />
+              <button class="btn btn-sm btn-primary" id="btnPgSaveSnippet" type="button">Kaydet</button>
+            </div>
+            <div class="pg-snippet-list" id="pgSnippetList">
+              <div style="font-size:12px;color:var(--text-muted);padding:4px 2px;">Henüz kayıtlı kod yok.</div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Right Main Workspace: Editor + Stdin + Console -->
+        <div class="pg-workspace">
+          <div class="panel editor-panel">
+            <div class="editor-toolbar">
+              <div class="editor-file-info">
+                <span class="editor-lang-dot" id="pgLangDot" style="background:#f97316;"></span>
+                <span class="editor-filename" id="pgFilename">main.rs</span>
+                <span class="shortcut-hint">Ctrl+Enter: Çalıştır • Ctrl+Shift+Enter: Test</span>
+              </div>
+              <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+                <button class="btn btn-sm" id="btnPgToggleStdin" type="button">📥 Girdi (stdin)</button>
+                <button class="btn btn-sm" id="btnPgCopy" type="button">📋 Kopyala</button>
+                <button class="btn btn-sm btn-danger-ghost" id="btnPgClear" type="button">🗑️ Temizle</button>
+              </div>
+            </div>
+
+            <div class="symbol-bar" id="pgSymbolBar" aria-label="Hızlı Rust ve Kod Sembolleri">
+              <button class="sym-btn" type="button" data-pg-insert="  ">Tab</button>
+              <button class="sym-btn" type="button" data-pg-insert="->">-&gt;</button>
+              <button class="sym-btn" type="button" data-pg-insert="::">::</button>
+              <button class="sym-btn" type="button" data-pg-insert="&amp;mut ">&amp;mut</button>
+              <button class="sym-btn" type="button" data-pg-insert="println!(&quot;{}&quot;, );">println!</button>
+              <button class="sym-btn" type="button" data-pg-insert="#[test]&#10;fn test_ornek() {&#10;  assert_eq!(1 + 1, 2);&#10;}">#[test]</button>
+              <button class="sym-btn" type="button" data-pg-insert="{">{</button>
+              <button class="sym-btn" type="button" data-pg-insert="}">}</button>
+              <button class="sym-btn" type="button" data-pg-insert="(">(</button>
+              <button class="sym-btn" type="button" data-pg-insert=")">)</button>
+              <button class="sym-btn" type="button" data-pg-insert=";">;</button>
+              <button class="sym-btn" type="button" data-pg-insert="&quot;">"</button>
+            </div>
+
+            <div class="editor-wrap">
+              <div class="line-numbers" id="pgLineNumbers">1</div>
+              <textarea
+                id="pgCodeEditor"
+                class="code-textarea"
+                style="min-height:360px;"
+                spellcheck="false"
+                autocomplete="off"
+                autocapitalize="off"
+                placeholder="Rust veya diğer dillerde kendi kodunu buraya yaz..."
+              ></textarea>
+            </div>
+
+            <div class="pg-stdin-wrap" id="pgStdinWrap" style="display:none;">
+              <div class="pg-stdin-header">
+                <span>📥 Standart Girdi (stdin) — <code>std::io::stdin()</code> / <code>input()</code> için</span>
+                <button class="btn btn-sm" id="btnPgClearStdin" type="button">Temizle</button>
+              </div>
+              <textarea id="pgStdinInput" class="pg-stdin-input" placeholder="Örn:&#10;Samet&#10;42"></textarea>
+            </div>
+
+            <div class="editor-footer">
+              <div class="editor-footer-left" style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button class="btn btn-primary" id="btnPgRun" type="button">
+                  ▶ Çalıştır
+                </button>
+                <button class="btn btn-rust-test" id="btnPgTest" type="button" title="Kod içindeki #[test] fonksiyonlarını rustc --test ile çalıştır">
+                  🧪 Testleri Çalıştır (rustc --test)
+                </button>
+              </div>
+              <div class="editor-footer-right">
+                <button class="btn" id="btnPgBackLessons" type="button">
+                  📚 Derslere Dön
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Live HTML/CSS Preview in Playground -->
+          <div class="panel" id="pgPreviewPanel" style="display:none;">
+            <div class="panel-header">
+              <div class="panel-title">🌐 Canlı HTML / CSS Önizleme</div>
+              <button class="btn btn-sm" id="btnPgRefreshPreview" type="button">↻ Yenile</button>
+            </div>
+            <iframe
+              id="pgPreviewFrame"
+              class="preview-frame"
+              sandbox="allow-scripts"
+              title="Laboratuvar HTML/CSS Önizleme"
+            ></iframe>
+          </div>
+
+          <!-- Playground Output Console -->
+          <div class="panel output-panel">
+            <div class="panel-header">
+              <div class="panel-title">🖥️ Laboratuvar Çıktı Konsolu</div>
+              <div class="console-meta" id="pgConsoleMeta"></div>
+            </div>
+            <div class="console-body" id="pgConsoleBody">
+              <div class="console-status">
+                <div class="console-status-msg">🦀 Rust kodunu yazıp <strong>▶ Çalıştır</strong> veya <code>#[test]</code> için <strong>🧪 Testleri Çalıştır</strong> butonuna bas.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
   </div>
 
   <!-- Mobile Bottom Navigation Bar -->
@@ -6029,10 +6564,652 @@
         }
       });
 
+      // ============================================================
+      // RUST-FIRST FREE CODE PLAYGROUND (SERBEST KOD LABORATUVARI)
+      // ============================================================
+      const PG_DRAFTS_KEY = 'codequest_pg_drafts_v1';
+      const PG_SNIPPETS_KEY = 'codequest_pg_snippets_v1';
+      const PG_LANG_KEY = 'codequest_pg_lang_v1';
+
+      const PG_LANGUAGES = [
+        { id: 'rust', name: 'Rust', icon: '🦀', file: 'main.rs', color: '#f97316', supportsTest: true },
+        { id: 'python', name: 'Python', icon: '🐍', file: 'main.py', color: '#3b82f6', supportsTest: false },
+        { id: 'javascript', name: 'JavaScript', icon: '⚡', file: 'main.js', color: '#eab308', supportsTest: false },
+        { id: 'html_css', name: 'HTML/CSS', icon: '🌐', file: 'index.html', color: '#ec4899', supportsTest: false },
+        { id: 'cpp', name: 'C++', icon: '⚙️', file: 'main.cpp', color: '#06b6d4', supportsTest: false },
+        { id: 'go', name: 'Go', icon: '🐹', file: 'main.go', color: '#14b8a6', supportsTest: false },
+        { id: 'java', name: 'Java', icon: '☕', file: 'Main.java', color: '#ef4444', supportsTest: false },
+        { id: 'csharp', name: 'C#', icon: '🟣', file: 'Program.cs', color: '#a855f7', supportsTest: false }
+      ];
+
+      const PG_TEMPLATES = {
+        rust: [
+          {
+            name: '🦀 Merhaba & Değişkenler',
+            desc: 'let, mut, döngü ve println! temeli',
+            code: `fn main() {\n    let ad = "Samet";\n    let mut seviye = 1;\n    seviye += 1;\n\n    println!("Merhaba {}! Rust Laboratuvarı hazır.", ad);\n    println!("Aktif seviye: {}", seviye);\n\n    for i in 1..=3 {\n        println!("Adım {}", i);\n    }\n}\n`
+          },
+          {
+            name: '🧪 Unit Test (#[test])',
+            desc: 'assert_eq! ile gerçek rustc --test deneyimi',
+            code: `fn kare(x: i32) -> i32 {\n    x * x\n}\n\nfn cift_mi(n: i32) -> bool {\n    n % 2 == 0\n}\n\n#[test]\nfn test_kare() {\n    assert_eq!(kare(5), 25);\n    assert_eq!(kare(-3), 9);\n}\n\n#[test]\nfn test_cift_mi() {\n    assert!(cift_mi(42));\n    assert!(!cift_mi(7));\n}\n`
+          },
+          {
+            name: '📦 Struct & Impl',
+            desc: 'Veri yapısı, metot ve Debug çıktısı',
+            code: `#[derive(Debug)]\nstruct Sensor {\n    ad: String,\n    sicaklik: f64,\n}\n\nimpl Sensor {\n    fn yeni(ad: &str, sicaklik: f64) -> Self {\n        Self { ad: ad.to_string(), sicaklik }\n    }\n\n    fn alarm_var_mi(&self) -> bool {\n        self.sicaklik > 80.0\n    }\n}\n\nfn main() {\n    let s = Sensor::yeni("Motor-01", 84.5);\n    println!("{:?}", s);\n    println!("Alarm durumu: {}", s.alarm_var_mi());\n}\n`
+          },
+          {
+            name: '🔀 Enum, Option & Match',
+            desc: 'Güvenli hata / boş değer yönetimi',
+            code: `enum Komut {\n    Baslat,\n    HizAyarla(u32),\n    Durdur,\n}\n\nfn calistir(cmd: Komut) {\n    match cmd {\n        Komut::Baslat => println!("Sistem başlatıldı."),\n        Komut::HizAyarla(rpm) => println!("Hız {} RPM olarak ayarlandı.", rpm),\n        Komut::Durdur => println!("Sistem durduruldu."),\n    }\n}\n\nfn bol(a: f64, b: f64) -> Option<f64> {\n    if b == 0.0 { None } else { Some(a / b) }\n}\n\nfn main() {\n    calistir(Komut::Baslat);\n    calistir(Komut::HizAyarla(1450));\n    match bol(10.0, 2.0) {\n        Some(sonuc) => println!("10 / 2 = {}", sonuc),\n        None => println!("Sıfıra bölünemez!"),\n    }\n}\n`
+          },
+          {
+            name: '🧵 Ownership & Borrowing',
+            desc: 'Referans (&) ve değiştirilebilir referans (&mut)',
+            code: `fn uzunluk_bul(metin: &String) -> usize {\n    metin.len()\n}\n\nfn eleman_ekle(liste: &mut Vec<i32>, deger: i32) {\n    liste.push(deger);\n}\n\nfn main() {\n    let mesaj = String::from("Rust bellek güvenliği!");\n    let boy = uzunluk_bul(&mesaj);\n    println!("'{}' -> {} bayt", mesaj, boy);\n\n    let mut sayilar = vec![10, 20];\n    eleman_ekle(&mut sayilar, 30);\n    println!("Liste: {:?}", sayilar);\n}\n`
+          },
+          {
+            name: '📥 Stdin Girdi Okuma',
+            desc: 'Alttaki Girdi (stdin) kutusundan veri oku',
+            code: `use std::io::{self, Read};\n\nfn main() {\n    let mut girdi = String::new();\n    io::stdin().read_to_string(&mut girdi).unwrap();\n    let satirlar: Vec<&str> = girdi.lines().collect();\n    if satirlar.is_empty() {\n        println!("Girdi (stdin) boş! Yukarıdan '📥 Girdi (stdin)' açıp metin yaz.");\n    } else {\n        for (i, satir) in satirlar.iter().enumerate() {\n            println!("Satır {}: {}", i + 1, satir);\n        }\n    }\n}\n`
+          },
+          {
+            name: '⚡ Samet Playground + Test',
+            desc: 'Hem main hem #[test] bir arada dene',
+            code: `fn ozel_selamla(isim: &str) -> String {\n    format!("Hoş geldin, {}! Rust gücü seninle.", isim)\n}\n\nfn main() {\n    println!("{}", ozel_selamla("Samet"));\n}\n\n#[test]\nfn test_ozel_selamla() {\n    assert!(ozel_selamla("Samet").contains("Samet"));\n}\n`
+          }
+        ],
+        python: [
+          {
+            name: '🐍 Python Başlangıç',
+            desc: 'Liste, döngü ve f-string',
+            code: `isim = "Samet"\nsayilar = [1, 2, 3, 4, 5]\nkareler = [x * x for x in sayilar]\nprint(f"Merhaba {isim}!")\nprint("Kareler:", kareler)\n`
+          }
+        ],
+        javascript: [
+          {
+            name: '⚡ JavaScript Başlangıç',
+            desc: 'Array map/reduce ve console.log',
+            code: `const sayilar = [2, 4, 6, 8];\nconst toplam = sayilar.reduce((a, b) => a + b, 0);\nconsole.log("Sayılar:", sayilar.join(", "));\nconsole.log("Toplam:", toplam);\n`
+          }
+        ],
+        html_css: [
+          {
+            name: '🌐 Canlı Kart Tasarımı',
+            desc: 'HTML + CSS anlık önizleme',
+            code: `<style>\n  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #0f172a; font-family: system-ui; color: #f8fafc; }\n  .card { padding: 24px 32px; border-radius: 16px; background: linear-gradient(135deg, #1e293b, #0f172a); border: 1px solid #f97316; text-align: center; }\n  h1 { margin: 0 0 8px; color: #fb923c; }\n</style>\n<div class="card">\n  <h1>🦀 CodeQuest Lab</h1>\n  <p>HTML & CSS değişikliklerin anında burada görünür!</p>\n</div>\n`
+          }
+        ],
+        cpp: [
+          {
+            name: '⚙️ C++ Başlangıç',
+            desc: 'iostream ve vector örneği',
+            code: `#include <iostream>\n#include <vector>\n\nint main() {\n    std::vector<int> v = {10, 20, 30};\n    for (int x : v) std::cout << x << " ";\n    std::cout << "\\nMerhaba C++!\\n";\n    return 0;\n}\n`
+          }
+        ],
+        go: [
+          {
+            name: '🐹 Go Başlangıç',
+            desc: 'fmt.Println ve slice',
+            code: `package main\n\nimport "fmt"\n\nfunc main() {\n    fmt.Println("Merhaba Go Laboratuvarı!")\n}\n`
+          }
+        ],
+        java: [
+          {
+            name: '☕ Java Başlangıç',
+            desc: 'Main sınıfı',
+            code: `public class Main {\n    public static void main(String[] args) {\n        System.out.println("Merhaba Java Laboratuvarı!");\n    }\n}\n`
+          }
+        ],
+        csharp: [
+          {
+            name: '🟣 C# Başlangıç',
+            desc: 'Top-level statements',
+            code: `Console.WriteLine("Merhaba C# Laboratuvarı!");\n`
+          }
+        ]
+      };
+
+      const pgEls = {
+        view: document.getElementById('playgroundView'),
+        btnToggle: document.getElementById('btnTogglePlayground'),
+        tabLessons: document.getElementById('tabModeLessons'),
+        tabLab: document.getElementById('tabModePlayground'),
+        modeHint: document.getElementById('workspaceModeHint'),
+        engineBadge: document.getElementById('pgEngineBadge'),
+        langPills: document.getElementById('pgLangPills'),
+        templateLangChip: document.getElementById('pgTemplateLangChip'),
+        templateList: document.getElementById('pgTemplateList'),
+        snippetCount: document.getElementById('pgSnippetCount'),
+        snippetName: document.getElementById('pgSnippetName'),
+        btnSaveSnippet: document.getElementById('btnPgSaveSnippet'),
+        snippetList: document.getElementById('pgSnippetList'),
+        langDot: document.getElementById('pgLangDot'),
+        filename: document.getElementById('pgFilename'),
+        lineNumbers: document.getElementById('pgLineNumbers'),
+        editor: document.getElementById('pgCodeEditor'),
+        symbolBar: document.getElementById('pgSymbolBar'),
+        stdinWrap: document.getElementById('pgStdinWrap'),
+        stdinInput: document.getElementById('pgStdinInput'),
+        btnToggleStdin: document.getElementById('btnPgToggleStdin'),
+        btnClearStdin: document.getElementById('btnPgClearStdin'),
+        btnCopy: document.getElementById('btnPgCopy'),
+        btnClear: document.getElementById('btnPgClear'),
+        btnRun: document.getElementById('btnPgRun'),
+        btnTest: document.getElementById('btnPgTest'),
+        btnBackLessons: document.getElementById('btnPgBackLessons'),
+        previewPanel: document.getElementById('pgPreviewPanel'),
+        previewFrame: document.getElementById('pgPreviewFrame'),
+        btnRefreshPreview: document.getElementById('btnPgRefreshPreview'),
+        consoleMeta: document.getElementById('pgConsoleMeta'),
+        consoleBody: document.getElementById('pgConsoleBody')
+      };
+
+      const pgState = {
+        active: false,
+        language: (() => {
+          try { return localStorage.getItem(PG_LANG_KEY) || 'rust'; } catch (_) { return 'rust'; }
+        })(),
+        drafts: (() => {
+          try { return JSON.parse(localStorage.getItem(PG_DRAFTS_KEY) || '{}') || {}; } catch (_) { return {}; }
+        })(),
+        snippets: (() => {
+          try { return JSON.parse(localStorage.getItem(PG_SNIPPETS_KEY) || '[]') || []; } catch (_) { return []; }
+        })(),
+        running: false
+      };
+
+      function getPgLangObj(id) {
+        return PG_LANGUAGES.find(l => l.id === id) || PG_LANGUAGES[0];
+      }
+
+      function savePgDrafts() {
+        try { localStorage.setItem(PG_DRAFTS_KEY, JSON.stringify(pgState.drafts)); } catch (_) {}
+      }
+
+      function savePgSnippets() {
+        try { localStorage.setItem(PG_SNIPPETS_KEY, JSON.stringify(pgState.snippets)); } catch (_) {}
+      }
+
+      function updatePgLineNumbers() {
+        if (!pgEls.editor || !pgEls.lineNumbers) return;
+        const lines = (pgEls.editor.value || '').split('\n').length;
+        let nums = '';
+        for (let i = 1; i <= lines; i++) nums += i + '\n';
+        pgEls.lineNumbers.textContent = nums;
+      }
+
+      function updatePgEngineBadge() {
+        if (!pgEls.engineBadge) return;
+        const lang = getPgLangObj(pgState.language);
+        const hasLocal = !state.cloudMode && state.runtimes && state.runtimes[lang.id];
+        pgEls.engineBadge.className = 'pg-engine-pill';
+        if (lang.id === 'html_css') {
+          pgEls.engineBadge.textContent = '🌐 Tarayıcı Canlı Önizleme';
+        } else if (hasLocal) {
+          pgEls.engineBadge.textContent = lang.id === 'rust' ? '🦀 Yerel rustc + --test Hazır' : `${lang.icon} Yerel Runtime Hazır`;
+        } else if (lang.id === 'rust') {
+          pgEls.engineBadge.classList.add('cloud');
+          pgEls.engineBadge.textContent = '☁️ Rust Playground API (Gerçek rustc)';
+        } else if (lang.id === 'javascript') {
+          pgEls.engineBadge.classList.add('cloud');
+          pgEls.engineBadge.textContent = '⚡ Tarayıcı JS Motoru';
+        } else {
+          pgEls.engineBadge.classList.add('warn');
+          pgEls.engineBadge.textContent = '⚠️ Yerel PC Sunucusu Gerekli';
+        }
+      }
+
+      function renderPgLangPills() {
+        if (!pgEls.langPills) return;
+        pgEls.langPills.innerHTML = PG_LANGUAGES.map(l => `
+          <button class="pg-lang-btn ${l.id === pgState.language ? 'active' : ''}" type="button" data-pg-lang="${l.id}">
+            <span>${l.icon}</span><span>${escapeHtml(l.name)}</span>
+          </button>
+        `).join('');
+        pgEls.langPills.querySelectorAll('[data-pg-lang]').forEach(btn => {
+          btn.addEventListener('click', () => selectPgLanguage(btn.getAttribute('data-pg-lang')));
+        });
+      }
+
+      function renderPgTemplates() {
+        if (!pgEls.templateList) return;
+        const lang = getPgLangObj(pgState.language);
+        if (pgEls.templateLangChip) pgEls.templateLangChip.textContent = `${lang.icon} ${lang.name}`;
+        const list = PG_TEMPLATES[lang.id] || [];
+        pgEls.templateList.innerHTML = list.map((tpl, idx) => `
+          <button class="pg-template-item" type="button" data-pg-tpl="${idx}">
+            <span class="pg-template-name">${escapeHtml(tpl.name)}</span>
+            <span class="pg-template-desc">${escapeHtml(tpl.desc)}</span>
+          </button>
+        `).join('');
+        pgEls.templateList.querySelectorAll('[data-pg-tpl]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const tpl = list[Number(btn.getAttribute('data-pg-tpl'))];
+            if (!tpl) return;
+            pgEls.editor.value = tpl.code;
+            pgState.drafts[pgState.language] = tpl.code;
+            savePgDrafts();
+            updatePgLineNumbers();
+            if (pgState.language === 'html_css') updatePgPreview();
+            showToast(`Şablon yüklendi: ${tpl.name}`, 'info');
+          });
+        });
+      }
+
+      function renderPgSnippets() {
+        if (!pgEls.snippetList) return;
+        if (pgEls.snippetCount) pgEls.snippetCount.textContent = String(pgState.snippets.length);
+        if (!pgState.snippets.length) {
+          pgEls.snippetList.innerHTML = '<div style="font-size:12px;color:var(--text-muted);padding:4px 2px;">Henüz kayıtlı kod yok.</div>';
+          return;
+        }
+        pgEls.snippetList.innerHTML = pgState.snippets.map((sn, idx) => {
+          const l = getPgLangObj(sn.language);
+          return `
+            <div class="pg-snippet-row">
+              <button class="pg-template-item" type="button" data-pg-load-snippet="${idx}">
+                <span class="pg-template-name">${l.icon} ${escapeHtml(sn.name)}</span>
+                <span class="pg-template-desc">${escapeHtml(l.name)} • ${escapeHtml(sn.updatedAt || '')}</span>
+              </button>
+              <button class="btn btn-sm btn-danger-ghost" type="button" data-pg-del-snippet="${idx}" title="Sil">✕</button>
+            </div>
+          `;
+        }).join('');
+        pgEls.snippetList.querySelectorAll('[data-pg-load-snippet]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const sn = pgState.snippets[Number(btn.getAttribute('data-pg-load-snippet'))];
+            if (!sn) return;
+            selectPgLanguage(sn.language, sn.code);
+            showToast(`Yüklendi: ${sn.name}`, 'info');
+          });
+        });
+        pgEls.snippetList.querySelectorAll('[data-pg-del-snippet]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-pg-del-snippet'));
+            pgState.snippets.splice(idx, 1);
+            savePgSnippets();
+            renderPgSnippets();
+          });
+        });
+      }
+
+      function updatePgPreview() {
+        if (!pgEls.previewFrame) return;
+        pgEls.previewFrame.srcdoc = pgEls.editor.value || '';
+      }
+
+      function selectPgLanguage(langId, overrideCode) {
+        const lang = getPgLangObj(langId);
+        pgState.language = lang.id;
+        try { localStorage.setItem(PG_LANG_KEY, lang.id); } catch (_) {}
+
+        if (pgEls.langDot) pgEls.langDot.style.background = lang.color;
+        if (pgEls.filename) pgEls.filename.textContent = lang.file;
+        if (pgEls.btnTest) pgEls.btnTest.style.display = lang.supportsTest ? '' : 'none';
+        if (pgEls.previewPanel) pgEls.previewPanel.style.display = lang.id === 'html_css' ? '' : 'none';
+
+        const defaultTpl = (PG_TEMPLATES[lang.id] && PG_TEMPLATES[lang.id][0]?.code) || '';
+        const code = typeof overrideCode === 'string'
+          ? overrideCode
+          : (typeof pgState.drafts[lang.id] === 'string' ? pgState.drafts[lang.id] : defaultTpl);
+
+        if (pgEls.editor) {
+          pgEls.editor.value = code;
+          pgState.drafts[lang.id] = code;
+          savePgDrafts();
+          updatePgLineNumbers();
+        }
+        if (lang.id === 'html_css') updatePgPreview();
+
+        renderPgLangPills();
+        renderPgTemplates();
+        updatePgEngineBadge();
+      }
+
+      function setWorkspaceMode(mode) {
+        const isLab = mode === 'playground';
+        pgState.active = isLab;
+        document.body.classList.toggle('mode-playground', isLab);
+        if (pgEls.view) pgEls.view.classList.toggle('active', isLab);
+        if (pgEls.tabLessons) {
+          pgEls.tabLessons.classList.toggle('active', !isLab);
+          pgEls.tabLessons.setAttribute('aria-selected', String(!isLab));
+        }
+        if (pgEls.tabLab) {
+          pgEls.tabLab.classList.toggle('active', isLab);
+          pgEls.tabLab.setAttribute('aria-selected', String(isLab));
+        }
+        if (pgEls.btnToggle) {
+          pgEls.btnToggle.classList.toggle('active', isLab);
+          pgEls.btnToggle.textContent = isLab ? '📚 Derslere Dön' : '🦀 Kod Laboratuvarı';
+        }
+        if (pgEls.modeHint) {
+          pgEls.modeHint.innerHTML = isLab
+            ? 'Serbest test alanı açık • Rust <code>fn main()</code> ve <code>#[test]</code> destekli'
+            : 'Ders dışı kendi kodlarını yaz, derle ve Rust <code>#[test]</code> ile dene';
+        }
+        if (isLab) {
+          updatePgEngineBadge();
+          updatePgLineNumbers();
+          if (pgEls.editor) pgEls.editor.focus();
+        }
+      }
+
+      function renderPgConsole(result) {
+        if (!pgEls.consoleBody || !pgEls.consoleMeta) return;
+        const ok = Boolean(result.success);
+        const msText = typeof result.execution_ms === 'number' ? `${result.execution_ms} ms` : '';
+        const engineLabel = result.engine || '';
+        pgEls.consoleMeta.innerHTML = `
+          ${engineLabel ? `<span class="meta-chip">${escapeHtml(engineLabel)}</span>` : ''}
+          ${msText ? `<span class="meta-chip">⏱️ ${escapeHtml(msText)}</span>` : ''}
+        `;
+
+        const statusCls = ok ? 'passed' : 'failed';
+        const icon = ok ? '✅' : '❌';
+        let html = `
+          <div class="console-status ${statusCls}">
+            <div class="console-status-msg">${icon} ${escapeHtml(result.feedback || (ok ? 'Başarıyla çalıştı.' : 'Hata oluştu.'))}</div>
+          </div>
+        `;
+        if (result.stdout && result.stdout.trim().length > 0) {
+          html += `<div style="margin-top:10px;font-size:11.5px;font-weight:700;color:#6ee7b7;">STDOUT (Çıktı)</div>`;
+          html += `<pre class="pg-console-pre stdout">${escapeHtml(result.stdout)}</pre>`;
+        }
+        if (result.stderr && result.stderr.trim().length > 0) {
+          const isWarnOnly = ok;
+          html += `<div style="margin-top:10px;font-size:11.5px;font-weight:700;color:${isWarnOnly ? '#fde68a' : '#fca5a5'};">${isWarnOnly ? 'DERLEYİCİ UYARILARI (STDERR)' : 'HATA ÇIKTISI (STDERR)'}</div>`;
+          html += `<pre class="pg-console-pre ${isWarnOnly ? 'warn' : 'stderr'}">${escapeHtml(result.stderr)}</pre>`;
+        }
+        if (!result.stdout?.trim() && !result.stderr?.trim() && ok) {
+          html += `<div style="margin-top:8px;font-size:12.5px;color:var(--text-secondary);">Kod hatasız tamamlandı ancak konsola metin yazdırılmadı.</div>`;
+        }
+        pgEls.consoleBody.innerHTML = html;
+      }
+
+      async function runRustInCloudPlayground(code, mode) {
+        const started = performance.now();
+        const isTest = mode === 'test' || (code.includes('#[test]') && !code.includes('fn main'));
+        const res = await fetch('https://play.rust-lang.org/execute', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            channel: 'stable',
+            mode: 'debug',
+            edition: '2021',
+            crateType: 'bin',
+            tests: isTest,
+            code,
+            backtrace: false
+          })
+        });
+        if (!res.ok) {
+          throw new Error(`Rust Playground HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        const ms = Math.round(performance.now() - started);
+        return {
+          success: Boolean(data.success),
+          stdout: data.stdout || '',
+          stderr: data.stderr || '',
+          execution_ms: ms,
+          engine: isTest ? '☁️ Rust Playground (--test)' : '☁️ Rust Playground (rustc)',
+          feedback: data.success
+            ? (isTest ? `Rust testleri bulutta ${ms} ms içinde geçti!` : `Rust kodu bulutta ${ms} ms içinde çalıştı!`)
+            : (isTest ? 'Rust testleri veya derleme başarısız oldu.' : 'Rust derleme/çalıştırma hatası oluştu.')
+        };
+      }
+
+      function runJsInBrowserSandbox(code) {
+        const started = performance.now();
+        const logs = [];
+        const fakeConsole = {
+          log: (...a) => logs.push(a.map(x => typeof x === 'object' ? JSON.stringify(x, null, 2) : String(x)).join(' ')),
+          warn: (...a) => logs.push('[WARN] ' + a.join(' ')),
+          error: (...a) => logs.push('[ERR] ' + a.join(' '))
+        };
+        try {
+          const fn = new Function('console', code);
+          const ret = fn(fakeConsole);
+          if (ret !== undefined && logs.length === 0) logs.push(String(ret));
+          const ms = Math.round(performance.now() - started);
+          return {
+            success: true,
+            stdout: logs.join('\n'),
+            stderr: '',
+            execution_ms: ms,
+            engine: '⚡ Tarayıcı JS',
+            feedback: `JavaScript ${ms} ms içinde çalıştı.`
+          };
+        } catch (err) {
+          return {
+            success: false,
+            stdout: logs.join('\n'),
+            stderr: String(err && err.stack ? err.stack : err),
+            execution_ms: Math.round(performance.now() - started),
+            engine: '⚡ Tarayıcı JS',
+            feedback: 'JavaScript çalışma hatası oluştu.'
+          };
+        }
+      }
+
+      async function runPlayground(runMode) {
+        if (pgState.running) return;
+        const lang = getPgLangObj(pgState.language);
+        const code = (pgEls.editor && pgEls.editor.value) || '';
+        const stdin = (pgEls.stdinInput && pgEls.stdinInput.value) || '';
+
+        if (!code.trim()) {
+          renderPgConsole({
+            success: false,
+            stdout: '',
+            stderr: '',
+            feedback: 'Editör boş! Önce kod yaz veya soldan bir Rust şablonu seç.'
+          });
+          return;
+        }
+
+        if (lang.id === 'html_css') {
+          updatePgPreview();
+          renderPgConsole({
+            success: true,
+            stdout: 'Canlı HTML/CSS önizlemesi güncellendi.',
+            stderr: '',
+            execution_ms: 1,
+            engine: '🌐 Tarayıcı Önizleme',
+            feedback: 'HTML/CSS önizlemesi yenilendi.'
+          });
+          return;
+        }
+
+        pgState.running = true;
+        if (pgEls.btnRun) pgEls.btnRun.disabled = true;
+        if (pgEls.btnTest) pgEls.btnTest.disabled = true;
+        pgEls.consoleBody.innerHTML = `<div class="console-status"><div class="console-status-msg">⏳ ${lang.id === 'rust' ? (runMode === 'test' ? 'rustc --test derleniyor ve testler çalıştırılıyor...' : 'rustc ile derleniyor ve çalıştırılıyor...') : 'Kod çalıştırılıyor...'}</div></div>`;
+
+        try {
+          const hasLocal = !state.cloudMode && state.runtimes && state.runtimes[lang.id];
+
+          if (hasLocal) {
+            const res = await fetch('/api/run', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                language: lang.id,
+                code,
+                task_id: null,
+                mode: runMode || 'run',
+                stdin: stdin.length > 0 ? stdin : null
+              })
+            });
+            const data = await res.json();
+            renderPgConsole({
+              success: Boolean(data.success),
+              stdout: data.stdout || '',
+              stderr: data.stderr || '',
+              execution_ms: data.execution_ms,
+              engine: data.mode === 'native-test' ? '🧪 Yerel rustc --test' : `${lang.icon} Yerel ${lang.name}`,
+              feedback: data.feedback
+            });
+          } else if (lang.id === 'rust') {
+            const cloudRes = await runRustInCloudPlayground(code, runMode || 'run');
+            renderPgConsole(cloudRes);
+          } else if (lang.id === 'javascript') {
+            renderPgConsole(runJsInBrowserSandbox(code));
+          } else {
+            renderPgConsole({
+              success: false,
+              stdout: '',
+              stderr: `${lang.name} kodu yerel derleyici/yorumlayıcı gerektirir. PC'deki CodeQuest uygulamasını (127.0.0.1:8787) açtığında yerel ${lang.name} kuruluysa doğrudan çalışır.`,
+              engine: '🌐 Bulut Modu',
+              feedback: `${lang.name} için yerel PC çalıştırıcısı gerekli (Rust ve JS bulutta da tam çalışır).`
+            });
+          }
+        } catch (err) {
+          renderPgConsole({
+            success: false,
+            stdout: '',
+            stderr: String(err && err.message ? err.message : err),
+            engine: '⚠️ Ağ / Motor Hatası',
+            feedback: 'Kod çalıştırılırken bağlantı veya motor hatası oluştu.'
+          });
+        } finally {
+          pgState.running = false;
+          if (pgEls.btnRun) pgEls.btnRun.disabled = false;
+          if (pgEls.btnTest) pgEls.btnTest.disabled = false;
+        }
+      }
+
+      // Playground Events
+      if (pgEls.btnToggle) {
+        pgEls.btnToggle.addEventListener('click', () => setWorkspaceMode(pgState.active ? 'lessons' : 'playground'));
+      }
+      if (pgEls.tabLessons) {
+        pgEls.tabLessons.addEventListener('click', () => setWorkspaceMode('lessons'));
+      }
+      if (pgEls.tabLab) {
+        pgEls.tabLab.addEventListener('click', () => setWorkspaceMode('playground'));
+      }
+      if (pgEls.btnBackLessons) {
+        pgEls.btnBackLessons.addEventListener('click', () => setWorkspaceMode('lessons'));
+      }
+      if (pgEls.btnRun) {
+        pgEls.btnRun.addEventListener('click', () => runPlayground('run'));
+      }
+      if (pgEls.btnTest) {
+        pgEls.btnTest.addEventListener('click', () => runPlayground('test'));
+      }
+      if (pgEls.btnToggleStdin) {
+        pgEls.btnToggleStdin.addEventListener('click', () => {
+          const open = pgEls.stdinWrap.style.display !== 'none';
+          pgEls.stdinWrap.style.display = open ? 'none' : 'flex';
+          if (!open && pgEls.stdinInput) pgEls.stdinInput.focus();
+        });
+      }
+      if (pgEls.btnClearStdin) {
+        pgEls.btnClearStdin.addEventListener('click', () => {
+          if (pgEls.stdinInput) pgEls.stdinInput.value = '';
+        });
+      }
+      if (pgEls.btnCopy) {
+        pgEls.btnCopy.addEventListener('click', async () => {
+          try {
+            await navigator.clipboard.writeText(pgEls.editor.value || '');
+            showToast('Kod panoya kopyalandı!', 'success');
+          } catch (_) {
+            showToast('Kopyalanamadı.', 'error');
+          }
+        });
+      }
+      if (pgEls.btnClear) {
+        pgEls.btnClear.addEventListener('click', () => {
+          pgEls.editor.value = '';
+          pgState.drafts[pgState.language] = '';
+          savePgDrafts();
+          updatePgLineNumbers();
+          pgEls.editor.focus();
+        });
+      }
+      if (pgEls.btnRefreshPreview) {
+        pgEls.btnRefreshPreview.addEventListener('click', updatePgPreview);
+      }
+      if (pgEls.btnSaveSnippet) {
+        pgEls.btnSaveSnippet.addEventListener('click', () => {
+          const name = (pgEls.snippetName.value || '').trim() || `${getPgLangObj(pgState.language).name} #${pgState.snippets.length + 1}`;
+          const code = pgEls.editor.value || '';
+          if (!code.trim()) {
+            showToast('Kaydetmek için önce kod yaz.', 'error');
+            return;
+          }
+          const now = new Date();
+          const stamp = `${String(now.getHours()).padStart(2, '0')}:${String(now.getMinutes()).padStart(2, '0')}`;
+          const existingIdx = pgState.snippets.findIndex(s => s.name === name && s.language === pgState.language);
+          const item = { name, language: pgState.language, code, updatedAt: stamp };
+          if (existingIdx >= 0) pgState.snippets[existingIdx] = item;
+          else pgState.snippets.unshift(item);
+          savePgSnippets();
+          renderPgSnippets();
+          pgEls.snippetName.value = '';
+          showToast(`Kaydedildi: ${name}`, 'success');
+        });
+      }
+      if (pgEls.editor) {
+        pgEls.editor.addEventListener('input', () => {
+          pgState.drafts[pgState.language] = pgEls.editor.value;
+          savePgDrafts();
+          updatePgLineNumbers();
+          if (pgState.language === 'html_css') updatePgPreview();
+        });
+        pgEls.editor.addEventListener('scroll', () => {
+          if (pgEls.lineNumbers) pgEls.lineNumbers.scrollTop = pgEls.editor.scrollTop;
+        });
+        pgEls.editor.addEventListener('keydown', (e) => {
+          if (e.key === 'Tab') {
+            e.preventDefault();
+            const start = pgEls.editor.selectionStart;
+            const end = pgEls.editor.selectionEnd;
+            const val = pgEls.editor.value;
+            pgEls.editor.value = val.slice(0, start) + '  ' + val.slice(end);
+            pgEls.editor.selectionStart = pgEls.editor.selectionEnd = start + 2;
+            pgState.drafts[pgState.language] = pgEls.editor.value;
+            savePgDrafts();
+            updatePgLineNumbers();
+            return;
+          }
+          if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+            e.preventDefault();
+            if (e.shiftKey && pgState.language === 'rust') runPlayground('test');
+            else runPlayground('run');
+          }
+        });
+      }
+      if (pgEls.symbolBar) {
+        pgEls.symbolBar.querySelectorAll('[data-pg-insert]').forEach(btn => {
+          btn.addEventListener('click', () => {
+            const text = btn.getAttribute('data-pg-insert') || '';
+            const start = pgEls.editor.selectionStart;
+            const end = pgEls.editor.selectionEnd;
+            const val = pgEls.editor.value;
+            pgEls.editor.value = val.slice(0, start) + text + val.slice(end);
+            pgEls.editor.selectionStart = pgEls.editor.selectionEnd = start + text.length;
+            pgEls.editor.focus();
+            pgState.drafts[pgState.language] = pgEls.editor.value;
+            savePgDrafts();
+            updatePgLineNumbers();
+          });
+        });
+      }
+
+      // Initialize Playground (Rust-first)
+      selectPgLanguage(pgState.language);
+      renderPgSnippets();
+
       // Boot
       setMobileTab('task');
       setOfflineMode(!navigator.onLine);
-      loadState(false);
+      loadState(false).then(() => updatePgEngineBadge());
 
       // Show Quick Start Guide once for first-time learners
       try {
