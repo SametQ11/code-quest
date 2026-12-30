@@ -613,6 +613,24 @@
       border: 1px solid var(--border);
     }
 
+    .pill-type-teach {
+      background: rgba(16, 185, 129, 0.16);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.38);
+    }
+
+    .pill-type-quiz {
+      background: rgba(245, 158, 11, 0.16);
+      color: #fcd34d;
+      border-color: rgba(245, 158, 11, 0.4);
+    }
+
+    .pill-type-wordbank {
+      background: rgba(99, 102, 241, 0.18);
+      color: #a5b4fc;
+      border-color: rgba(99, 102, 241, 0.42);
+    }
+
     .pill-type-fill {
       background: rgba(56, 189, 248, 0.15);
       color: #7dd3fc;
@@ -629,6 +647,654 @@
       background: rgba(168, 85, 247, 0.16);
       color: #d8b4fe;
       border-color: rgba(168, 85, 247, 0.38);
+    }
+
+    .task-item-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .task-type-mini {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    /* Duolingo Top Lesson Progress Bar & Hearts */
+    .duo-lesson-bar {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 10px 16px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      flex-wrap: wrap;
+    }
+
+    .duo-step-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 800;
+      color: #f8fafc;
+      white-space: nowrap;
+    }
+
+    .duo-step-pill {
+      font-size: 11.5px;
+      font-weight: 800;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(34, 197, 94, 0.16);
+      color: #4ade80;
+      border: 1px solid rgba(34, 197, 94, 0.35);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duo-progress-track {
+      flex: 1;
+      min-width: 140px;
+      height: 14px;
+      background: rgba(15, 23, 42, 0.9);
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.18);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .duo-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #22c55e 0%, #10b981 60%, #34d399 100%);
+      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      box-shadow: 0 0 14px rgba(34, 197, 94, 0.45);
+    }
+
+    .duo-progress-fill::after {
+      content: "";
+      position: absolute;
+      top: 3px;
+      left: 8px;
+      right: 8px;
+      height: 3px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.35);
+    }
+
+    .duo-hearts-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .duo-hearts {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: rgba(239, 68, 68, 0.12);
+      border: 1px solid rgba(239, 68, 68, 0.32);
+      font-size: 14px;
+      font-weight: 800;
+      color: #fca5a5;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .duo-hearts .heart-item {
+      display: inline-block;
+      transition: transform 0.25s ease, opacity 0.25s ease;
+    }
+
+    .duo-hearts .heart-item.lost {
+      opacity: 0.28;
+      filter: grayscale(1);
+      transform: scale(0.85);
+    }
+
+    .duo-hearts-count {
+      margin-left: 4px;
+      font-size: 12px;
+      color: #fecaca;
+    }
+
+    @keyframes heartShake {
+      0%, 100% { transform: translateX(0); }
+      18% { transform: translateX(-6px) rotate(-6deg); }
+      36% { transform: translateX(6px) rotate(6deg); }
+      54% { transform: translateX(-4px) rotate(-4deg); }
+      72% { transform: translateX(4px) rotate(4deg); }
+    }
+
+    .heart-shake {
+      animation: heartShake 0.45s ease;
+    }
+
+    .btn-refill-hearts {
+      background: linear-gradient(135deg, #ec4899 0%, #ef4444 100%);
+      border-color: rgba(244, 114, 182, 0.65);
+      color: #fff;
+      font-weight: 800;
+      box-shadow: 0 4px 16px rgba(239, 68, 68, 0.4);
+      animation: nextPulse 1.8s infinite;
+    }
+
+    /* Duolingo Interactive Stage Panel (Teach / Multiple Choice / Word Bank) */
+    .duo-stage-panel {
+      display: none;
+    }
+
+    .duo-stage-panel.visible {
+      display: block;
+    }
+
+    .duo-stage-body {
+      padding: 22px 24px 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .duo-stage-title {
+      font-size: 22px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: #f8fafc;
+      line-height: 1.3;
+    }
+
+    .duo-stage-prompt {
+      font-size: 15px;
+      color: #cbd5e1;
+      line-height: 1.7;
+      white-space: pre-wrap;
+    }
+
+    .duo-stage-prompt code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: rgba(15, 23, 42, 0.9);
+      border: 1px solid var(--border-strong);
+      padding: 2px 7px;
+      border-radius: 6px;
+      color: #93c5fd;
+    }
+
+    /* Code Showcase & Syntax Highlighting */
+    .code-showcase {
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.04);
+    }
+
+    .code-showcase-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 7px 14px;
+      background: rgba(30, 41, 59, 0.55);
+      border-bottom: 1px solid var(--border);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .code-showcase-dots {
+      display: inline-flex;
+      gap: 6px;
+    }
+
+    .code-showcase-dots span {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: rgba(148, 163, 184, 0.35);
+    }
+    .code-showcase-dots span:nth-child(1) { background: #ef4444; }
+    .code-showcase-dots span:nth-child(2) { background: #f59e0b; }
+    .code-showcase-dots span:nth-child(3) { background: #10b981; }
+
+    .code-showcase pre {
+      padding: 16px 18px;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      line-height: 1.65;
+      color: #e2e8f0;
+      overflow-x: auto;
+      margin: 0;
+    }
+
+    .hl-kw { color: #c084fc; font-weight: 700; }
+    .hl-str { color: #6ee7b7; }
+    .hl-num { color: #fbbf24; }
+    .hl-cmt { color: #64748b; font-style: italic; }
+    .hl-fn { color: #38bdf8; }
+
+    /* Teach Summary Box */
+    .teach-summary-box {
+      padding: 14px 16px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, rgba(56, 189, 248, 0.12), rgba(99, 102, 241, 0.10));
+      border: 1px solid rgba(56, 189, 248, 0.35);
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+
+    .teach-summary-icon {
+      font-size: 20px;
+      flex-shrink: 0;
+      line-height: 1.3;
+    }
+
+    .teach-summary-title {
+      font-size: 12px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: #7dd3fc;
+      margin-bottom: 4px;
+    }
+
+    .teach-summary-text {
+      font-size: 14px;
+      color: #e2e8f0;
+      line-height: 1.6;
+    }
+
+    /* Duolingo Bright CTA Button */
+    .btn-duo-green {
+      background: linear-gradient(180deg, #22c55e 0%, #16a34a 100%);
+      border: 1px solid #4ade80;
+      border-bottom: 4px solid #15803d;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 13px 24px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 24px rgba(34, 197, 94, 0.32);
+      letter-spacing: 0.01em;
+    }
+
+    .btn-duo-green:hover:not(:disabled) {
+      background: linear-gradient(180deg, #4ade80 0%, #22c55e 100%);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 28px rgba(34, 197, 94, 0.45);
+    }
+
+    .btn-duo-green:active:not(:disabled) {
+      transform: translateY(1px);
+      border-bottom-width: 2px;
+    }
+
+    .btn-duo-red {
+      background: linear-gradient(180deg, #ef4444 0%, #dc2626 100%);
+      border: 1px solid #f87171;
+      border-bottom: 4px solid #991b1b;
+      color: #ffffff;
+      font-size: 15px;
+      font-weight: 800;
+      padding: 12px 22px;
+      border-radius: var(--radius-md);
+    }
+
+    .btn-duo-red:hover:not(:disabled) {
+      background: linear-gradient(180deg, #f87171 0%, #ef4444 100%);
+    }
+
+    /* Multiple Choice Option Cards */
+    .mc-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .mc-option-card {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 15px 16px;
+      border-radius: var(--radius-md);
+      border: 2px solid var(--border-strong);
+      border-bottom-width: 4px;
+      background: rgba(15, 23, 42, 0.72);
+      color: #f1f5f9;
+      font-family: inherit;
+      font-size: 14.5px;
+      font-weight: 600;
+      text-align: left;
+      cursor: pointer;
+      transition: all 0.16s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    .mc-option-card:hover:not(:disabled) {
+      background: rgba(30, 41, 59, 0.9);
+      border-color: rgba(129, 140, 248, 0.65);
+      transform: translateY(-1px);
+    }
+
+    .mc-option-card.selected {
+      background: rgba(99, 102, 241, 0.22);
+      border-color: #818cf8;
+      box-shadow: 0 0 0 2px rgba(129, 140, 248, 0.28);
+    }
+
+    .mc-option-card.correct {
+      background: rgba(16, 185, 129, 0.22);
+      border-color: #22c55e;
+      color: #dcfce7;
+    }
+
+    .mc-option-card.wrong {
+      background: rgba(239, 68, 68, 0.2);
+      border-color: #ef4444;
+      color: #fee2e2;
+    }
+
+    .mc-key-badge {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 800;
+      font-family: var(--font-mono);
+      background: rgba(30, 41, 59, 0.95);
+      border: 1px solid var(--border-strong);
+      color: var(--text-secondary);
+      flex-shrink: 0;
+    }
+
+    .mc-option-card.selected .mc-key-badge {
+      background: #6366f1;
+      border-color: #818cf8;
+      color: #fff;
+    }
+
+    .mc-option-card.correct .mc-key-badge {
+      background: #22c55e;
+      border-color: #4ade80;
+      color: #fff;
+    }
+
+    .mc-option-card.wrong .mc-key-badge {
+      background: #ef4444;
+      border-color: #f87171;
+      color: #fff;
+    }
+
+    .mc-option-text {
+      flex: 1;
+      word-break: break-word;
+      line-height: 1.45;
+    }
+
+    .mc-option-text code {
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      background: rgba(7, 11, 20, 0.65);
+      padding: 1px 5px;
+      border-radius: 4px;
+      color: #93c5fd;
+    }
+
+    /* Word Bank (Duolingo Block Builder) */
+    .wb-answer-zone {
+      min-height: 76px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: #070b14;
+      border: 2px dashed rgba(148, 163, 184, 0.35);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 9px;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .wb-answer-zone.has-tokens {
+      border-style: solid;
+      border-color: rgba(99, 102, 241, 0.55);
+      background: rgba(15, 23, 42, 0.85);
+    }
+
+    .wb-answer-zone.correct {
+      border-color: #22c55e;
+      background: rgba(16, 185, 129, 0.12);
+    }
+
+    .wb-answer-zone.wrong {
+      border-color: #ef4444;
+      background: rgba(239, 68, 68, 0.12);
+    }
+
+    .wb-placeholder {
+      color: var(--text-muted);
+      font-size: 13.5px;
+      font-style: italic;
+      user-select: none;
+    }
+
+    .wb-bank-zone {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 14px;
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.45);
+      border: 1px solid var(--border);
+    }
+
+    .wb-token {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 10px 15px;
+      min-height: 44px;
+      border-radius: 12px;
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      border-bottom: 3px solid rgba(15, 23, 42, 0.9);
+      background: linear-gradient(180deg, rgba(51, 65, 85, 0.95) 0%, rgba(30, 41, 59, 0.95) 100%);
+      color: #f8fafc;
+      font-family: var(--font-mono);
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      transition: all 0.14s ease;
+      -webkit-tap-highlight-color: transparent;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+    }
+
+    .wb-token:hover:not(:disabled) {
+      border-color: #818cf8;
+      background: linear-gradient(180deg, rgba(71, 85, 105, 0.98) 0%, rgba(51, 65, 85, 0.98) 100%);
+      transform: translateY(-2px);
+    }
+
+    .wb-token:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .wb-token.in-answer {
+      background: linear-gradient(180deg, #6366f1 0%, #4f46e5 100%);
+      border-color: #818cf8;
+      border-bottom-color: #3730a3;
+      color: #ffffff;
+    }
+
+    .wb-token.used {
+      opacity: 0.22;
+      background: rgba(15, 23, 42, 0.6);
+      border-color: rgba(148, 163, 184, 0.18);
+      color: transparent;
+      cursor: default;
+      pointer-events: none;
+      box-shadow: none;
+    }
+
+    .duo-stage-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-top: 6px;
+      border-top: 1px solid var(--border);
+    }
+
+    /* Duolingo Bottom Feedback Banner */
+    .duo-feedback-banner {
+      display: none;
+      border-radius: var(--radius-lg);
+      padding: 16px 20px;
+      border: 2px solid var(--border);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      animation: feedbackPop 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .duo-feedback-banner.visible {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 14px;
+    }
+
+    .duo-feedback-banner.correct {
+      background: linear-gradient(135deg, rgba(16, 185, 129, 0.22) 0%, rgba(5, 150, 105, 0.16) 100%);
+      border-color: #22c55e;
+    }
+
+    .duo-feedback-banner.wrong {
+      background: linear-gradient(135deg, rgba(239, 68, 68, 0.22) 0%, rgba(185, 28, 28, 0.16) 100%);
+      border-color: #ef4444;
+    }
+
+    @keyframes feedbackPop {
+      from { opacity: 0; transform: translateY(12px) scale(0.98); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .duo-feedback-content {
+      flex: 1;
+      min-width: 220px;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .duo-feedback-title {
+      font-size: 17px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .duo-feedback-banner.correct .duo-feedback-title {
+      color: #86efac;
+    }
+
+    .duo-feedback-banner.wrong .duo-feedback-title {
+      color: #fca5a5;
+    }
+
+    .duo-feedback-text {
+      font-size: 13.5px;
+      color: #e2e8f0;
+      line-height: 1.55;
+    }
+
+    .duo-feedback-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+
+    /* Lesson Complete Celebration Modal */
+    .lesson-complete-hero {
+      text-align: center;
+      padding: 8px 6px 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .lesson-complete-emoji {
+      font-size: 56px;
+      line-height: 1;
+      filter: drop-shadow(0 6px 18px rgba(34, 197, 94, 0.45));
+      animation: bounceCap 0.7s ease;
+    }
+
+    @keyframes bounceCap {
+      0% { transform: scale(0.4) translateY(20px); opacity: 0; }
+      65% { transform: scale(1.12) translateY(-4px); opacity: 1; }
+      100% { transform: scale(1) translateY(0); }
+    }
+
+    .lesson-complete-title {
+      font-size: 24px;
+      font-weight: 900;
+      background: linear-gradient(135deg, #f8fafc 0%, #86efac 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .lesson-complete-stats {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    .lc-stat-tile {
+      padding: 14px 10px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.55);
+      border: 1px solid var(--border-strong);
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .lc-stat-val {
+      font-size: 22px;
+      font-weight: 900;
+      color: #4ade80;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lc-stat-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
     }
 
     .pill-xp {
@@ -1494,6 +2160,50 @@
         display: none;
       }
 
+      /* On mobile, interactive tasks (teach / multiple_choice / word_bank) show directly in one screen! */
+      body[data-interactive-task="true"] .right-col {
+        display: flex !important;
+      }
+      body[data-interactive-task="true"] #taskDetailPanel {
+        display: none !important;
+      }
+      body[data-interactive-task="true"] .arena-grid {
+        display: flex;
+        flex-direction: column;
+      }
+      body[data-interactive-task="true"] .right-col {
+        order: -1;
+      }
+      body[data-interactive-task="true"] .left-col .lesson-list {
+        max-height: 190px;
+      }
+
+      .mc-options-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .duo-stage-body {
+        padding: 16px;
+      }
+
+      .duo-stage-title {
+        font-size: 19px;
+      }
+
+      .duo-lesson-bar {
+        padding: 10px 12px;
+        gap: 10px;
+      }
+
+      .duo-feedback-banner.visible {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .duo-feedback-actions .btn {
+        width: 100%;
+      }
+
       /* Fixed Bottom Mobile Navigation */
       .mobile-nav {
         display: grid;
@@ -1616,6 +2326,26 @@
     <!-- Language Selector Strip -->
     <nav class="lang-strip" id="langStrip" aria-label="Programlama Dilleri"></nav>
 
+    <!-- Duolingo Lesson Progress Bar & 5 Hearts -->
+    <section class="duo-lesson-bar" id="duoLessonBar" aria-label="Ders İlerlemesi ve Canlar">
+      <div class="duo-step-info">
+        <span id="duoLangLabel">📚 Ders</span>
+        <span class="duo-step-pill" id="duoStepText">Adım 0 / 0</span>
+      </div>
+      <div class="duo-progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="duoProgressTrack">
+        <div class="duo-progress-fill" id="duoProgressFill"></div>
+      </div>
+      <div class="duo-hearts-wrap">
+        <div class="duo-hearts" id="duoHearts" title="Kalan Can">
+          <span class="heart-item">❤️</span><span class="heart-item">❤️</span><span class="heart-item">❤️</span><span class="heart-item">❤️</span><span class="heart-item">❤️</span>
+          <span class="duo-hearts-count" id="duoHeartsCount">5/5</span>
+        </div>
+        <button class="btn btn-sm btn-refill-hearts" id="btnRefillHearts" type="button" style="display:none;">
+          ❤️ Canları Yenile (Ücretsiz Pratik)
+        </button>
+      </div>
+    </section>
+
     <!-- Main 2-Column Game Arena -->
     <main class="arena-grid">
       <!-- Left Panel: Lessons + Active Task -->
@@ -1641,9 +2371,18 @@
         </div>
       </section>
 
-      <!-- Right Panel: Editor + Live Preview + Console -->
+      <!-- Right Panel: Interactive Stage OR Editor + Live Preview + Console + Feedback -->
       <section class="right-col">
-        <div class="panel editor-panel">
+        <!-- Duolingo Interactive Learning Stage (teach / multiple_choice / word_bank) -->
+        <div class="panel duo-stage-panel" id="duoStagePanel">
+          <div class="panel-header">
+            <div class="panel-title" id="duoStageHeaderTitle">📖 İnteraktif Ders</div>
+            <span class="pill pill-xp" id="duoStageXp">+10 XP</span>
+          </div>
+          <div class="duo-stage-body" id="duoStageBody"></div>
+        </div>
+
+        <div class="panel editor-panel" id="editorPanel">
           <div class="editor-toolbar">
             <div class="editor-file-info">
               <span class="editor-lang-dot" id="editorLangDot"></span>
@@ -1714,7 +2453,7 @@
         </div>
 
         <!-- Output & Test Console -->
-        <div class="panel output-panel">
+        <div class="panel output-panel" id="outputPanel">
           <div class="panel-header">
             <div class="panel-title">🖥️ Çıktı ve Test Konsolu</div>
             <div class="console-meta" id="consoleMeta"></div>
@@ -1728,6 +2467,15 @@
             <button class="btn" id="btnBackToCode" type="button">💻 Koda Dön</button>
             <button class="btn" id="btnNextTaskMobile" type="button">Sonraki Görev →</button>
           </div>
+        </div>
+
+        <!-- Duolingo Bottom Feedback Banner -->
+        <div class="duo-feedback-banner" id="duoFeedbackBanner" role="status" aria-live="polite">
+          <div class="duo-feedback-content">
+            <div class="duo-feedback-title" id="duoFeedbackTitle"></div>
+            <div class="duo-feedback-text" id="duoFeedbackText"></div>
+          </div>
+          <div class="duo-feedback-actions" id="duoFeedbackActions"></div>
         </div>
       </section>
     </main>
@@ -1800,6 +2548,9 @@
           <div class="form-field">
             <label for="fTaskType">Görev Tipi</label>
             <select id="fTaskType" class="form-select">
+              <option value="teach">📖 Mini Ders</option>
+              <option value="multiple_choice">🎯 Çoktan Seçmeli Quiz</option>
+              <option value="word_bank">🧱 Blok Sıralama</option>
               <option value="fill_blank">🧩 Boşluk Doldurma</option>
               <option value="bug_hunt">🐛 Bug Avlama</option>
               <option value="from_scratch" selected>🚀 Sıfırdan Yazma</option>
@@ -1912,6 +2663,43 @@
     </div>
   </div>
 
+  <!-- Lesson Complete Celebration Modal -->
+  <div class="modal-backdrop" id="lessonCompleteModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <div class="modal-title">🎓 Ders Tamamlandı!</div>
+        <button class="btn btn-sm" data-close-modal="lessonCompleteModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="lesson-complete-hero">
+          <div class="lesson-complete-emoji">🎓</div>
+          <div class="lesson-complete-title">Dersi Tamamladın!</div>
+          <p id="lcSubtitle" style="color:var(--text-secondary);font-size:14px;">
+            Tüm adımları başarıyla bitirdin!
+          </p>
+          <div class="lesson-complete-stats">
+            <div class="lc-stat-tile">
+              <div class="lc-stat-val" id="lcStatXp">+0 XP</div>
+              <div class="lc-stat-label">Kazanılan XP</div>
+            </div>
+            <div class="lc-stat-tile">
+              <div class="lc-stat-val" id="lcStatAccuracy">%100</div>
+              <div class="lc-stat-label">Doğruluk</div>
+            </div>
+            <div class="lc-stat-tile">
+              <div class="lc-stat-val" id="lcStatHearts" style="color:#f87171;">❤️ 5/5</div>
+              <div class="lc-stat-label">Kalan Can</div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button class="btn" data-close-modal="lessonCompleteModal" type="button">Kapat</button>
+        <button class="btn btn-duo-green" id="btnChooseOtherLang" type="button">🌍 Başka Dil Seç →</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Reset Confirmation Modal -->
   <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
     <div class="modal-card" style="max-width:420px;">
@@ -1940,7 +2728,20 @@
       let cloudMode = false;
       const CLOUD_PROGRESS_KEY = 'codequest_cloud_progress';
       const CLOUD_LESSONS_KEY = 'codequest_cloud_lessons';
+      const HEARTS_KEY = 'codequest_hearts';
+      const MAX_HEARTS = 5;
       const PUBLIC_CLOUD_URL = 'https://sametq11.github.io/code-quest/';
+
+      function loadStoredHearts() {
+        try {
+          const raw = localStorage.getItem(HEARTS_KEY);
+          if (raw === null) return MAX_HEARTS;
+          const n = parseInt(raw, 10);
+          return Number.isFinite(n) ? Math.max(0, Math.min(MAX_HEARTS, n)) : MAX_HEARTS;
+        } catch (_) {
+          return MAX_HEARTS;
+        }
+      }
 
       const state = {
         languages: [],
@@ -1965,7 +2766,16 @@
         offline: !navigator.onLine,
         mobileTab: 'task',
         deferredInstallPrompt: null,
-        lastLanUrl: ''
+        lastLanUrl: '',
+        hearts: loadStoredHearts(),
+        mcSelected: null,
+        mcChecked: false,
+        wbBank: [],
+        wbSelectedIds: [],
+        wbChecked: false,
+        feedbackState: null,
+        langStats: {},
+        celebratedLangs: {}
       };
 
       const FILE_EXTENSIONS = {
@@ -2001,6 +2811,29 @@
         btnInstall: document.getElementById('btnInstall'),
         btnMobileConnect: document.getElementById('btnMobileConnect'),
         langStrip: document.getElementById('langStrip'),
+        duoLangLabel: document.getElementById('duoLangLabel'),
+        duoStepText: document.getElementById('duoStepText'),
+        duoProgressTrack: document.getElementById('duoProgressTrack'),
+        duoProgressFill: document.getElementById('duoProgressFill'),
+        duoHearts: document.getElementById('duoHearts'),
+        duoHeartsCount: document.getElementById('duoHeartsCount'),
+        btnRefillHearts: document.getElementById('btnRefillHearts'),
+        duoStagePanel: document.getElementById('duoStagePanel'),
+        duoStageHeaderTitle: document.getElementById('duoStageHeaderTitle'),
+        duoStageXp: document.getElementById('duoStageXp'),
+        duoStageBody: document.getElementById('duoStageBody'),
+        editorPanel: document.getElementById('editorPanel'),
+        outputPanel: document.getElementById('outputPanel'),
+        duoFeedbackBanner: document.getElementById('duoFeedbackBanner'),
+        duoFeedbackTitle: document.getElementById('duoFeedbackTitle'),
+        duoFeedbackText: document.getElementById('duoFeedbackText'),
+        duoFeedbackActions: document.getElementById('duoFeedbackActions'),
+        lessonCompleteModal: document.getElementById('lessonCompleteModal'),
+        lcSubtitle: document.getElementById('lcSubtitle'),
+        lcStatXp: document.getElementById('lcStatXp'),
+        lcStatAccuracy: document.getElementById('lcStatAccuracy'),
+        lcStatHearts: document.getElementById('lcStatHearts'),
+        btnChooseOtherLang: document.getElementById('btnChooseOtherLang'),
         langTaskSummary: document.getElementById('langTaskSummary'),
         lessonList: document.getElementById('lessonList'),
         taskDifficulty: document.getElementById('taskDifficulty'),
@@ -2456,15 +3289,153 @@
         return 'Junior';
       }
 
+      function normalizeTaskType(taskType) {
+        const t = String(taskType || '').toLowerCase().trim();
+        if (t === 'teach' || t === 'lesson' || t === 'ders') return 'teach';
+        if (t === 'multiple_choice' || t === 'quiz' || t === 'mcq') return 'multiple_choice';
+        if (t === 'word_bank' || t === 'wordbank' || t === 'blocks' || t === 'blok') return 'word_bank';
+        if (t.includes('fill') || t.includes('blank') || t.includes('bosluk') || t.includes('boşluk')) return 'fill_blank';
+        if (t.includes('bug') || t.includes('fix') || t.includes('debug') || t.includes('hata')) return 'bug_hunt';
+        return 'from_scratch';
+      }
+
+      function isInteractiveTask(taskType) {
+        const nt = normalizeTaskType(taskType);
+        return nt === 'teach' || nt === 'multiple_choice' || nt === 'word_bank';
+      }
+
       function getTaskTypeInfo(taskType) {
-        const t = String(taskType || '').toLowerCase();
-        if (t.includes('fill') || t.includes('blank') || t.includes('bosluk') || t.includes('boşluk')) {
-          return { label: '🧩 Boşluk Doldurma', short: '🧩', cls: 'pill-type-fill' };
+        const nt = normalizeTaskType(taskType);
+        if (nt === 'teach') {
+          return { label: '📖 Ders', fullLabel: '📖 Mini Ders', short: '📖', cls: 'pill-type-teach' };
         }
-        if (t.includes('bug') || t.includes('fix') || t.includes('debug')) {
-          return { label: '🐛 Bug Avlama', short: '🐛', cls: 'pill-type-bug' };
+        if (nt === 'multiple_choice') {
+          return { label: '🎯 Quiz', fullLabel: '🎯 Çoktan Seçmeli Quiz', short: '🎯', cls: 'pill-type-quiz' };
         }
-        return { label: '🚀 Sıfırdan Yazma', short: '🚀', cls: 'pill-type-scratch' };
+        if (nt === 'word_bank') {
+          return { label: '🧱 Blok', fullLabel: '🧱 Blok Sıralama', short: '🧱', cls: 'pill-type-wordbank' };
+        }
+        if (nt === 'fill_blank') {
+          return { label: '🧩 Boşluk', fullLabel: '🧩 Boşluk Doldurma', short: '🧩', cls: 'pill-type-fill' };
+        }
+        if (nt === 'bug_hunt') {
+          return { label: '🐛 Hata', fullLabel: '🐛 Bug Avlama', short: '🐛', cls: 'pill-type-bug' };
+        }
+        return { label: '🚀 Kodla', fullLabel: '🚀 Sıfırdan Yazma', short: '🚀', cls: 'pill-type-scratch' };
+      }
+
+      // Lightweight safe syntax highlighter for concept_code & quiz code previews
+      function highlightCode(code) {
+        const src = String(code || '');
+        const tokenRe = /(\/\/[^\n]*|#[^\n]*|--[^\n]*|\/\*[\s\S]*?\*\/)|("(?:\\.|[^"\\])*"|'(?:\\.|[^'\\])*'|`(?:\\.|[^`\\])*`)|(\b\d+(?:\.\d+)?\b)|(\b(?:def|fn|let|mut|const|var|function|return|if|else|elif|for|in|while|class|public|static|void|int|float|double|bool|string|String|package|import|func|local|end|then|do|using|include|struct|match|SELECT|FROM|WHERE|ORDER|BY|DESC|ASC|AND|OR|LIMIT|INSERT|INTO|VALUES|true|false|True|False|null|None|nil)\b)|(\b[A-Za-z_]\w*(?=\s*\())/g;
+        let out = '';
+        let lastIdx = 0;
+        let m;
+        while ((m = tokenRe.exec(src)) !== null) {
+          if (m.index > lastIdx) {
+            out += escapeHtml(src.slice(lastIdx, m.index));
+          }
+          const matched = escapeHtml(m[0]);
+          if (m[1]) out += `<span class="hl-cmt">${matched}</span>`;
+          else if (m[2]) out += `<span class="hl-str">${matched}</span>`;
+          else if (m[3]) out += `<span class="hl-num">${matched}</span>`;
+          else if (m[4]) out += `<span class="hl-kw">${matched}</span>`;
+          else if (m[5]) out += `<span class="hl-fn">${matched}</span>`;
+          else out += matched;
+          lastIdx = tokenRe.lastIndex;
+        }
+        if (lastIdx < src.length) {
+          out += escapeHtml(src.slice(lastIdx));
+        }
+        return out;
+      }
+
+      function shuffleArray(arr) {
+        const copy = arr.slice();
+        for (let i = copy.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          const tmp = copy[i];
+          copy[i] = copy[j];
+          copy[j] = tmp;
+        }
+        return copy;
+      }
+
+      function saveHearts() {
+        try {
+          localStorage.setItem(HEARTS_KEY, String(state.hearts));
+        } catch (_) {}
+      }
+
+      function loseHeart() {
+        if (state.hearts > 0) {
+          state.hearts = Math.max(0, state.hearts - 1);
+          saveHearts();
+        }
+        renderDuoBar();
+        if (els.duoHearts) {
+          els.duoHearts.classList.remove('heart-shake');
+          void els.duoHearts.offsetWidth;
+          els.duoHearts.classList.add('heart-shake');
+        }
+      }
+
+      function refillHearts() {
+        state.hearts = MAX_HEARTS;
+        saveHearts();
+        renderDuoBar();
+        renderFeedbackBanner();
+        showToast('xp', '❤️', 'Canlar Yenilendi!', '5/5 can ile ücretsiz pratiğe devam!');
+      }
+
+      function getLangStats(langId) {
+        if (!state.langStats[langId]) {
+          state.langStats[langId] = { attempts: 0, correct: 0, xpEarned: 0 };
+        }
+        return state.langStats[langId];
+      }
+
+      function isLanguageComplete(langId) {
+        const entries = getTasksForLang(langId);
+        if (!entries.length) return false;
+        const completed = getCompletedSet();
+        return entries.every(e => completed.has(e.task.id));
+      }
+
+      function renderDuoBar() {
+        const lang = state.languages.find(l => l.id === state.selectedLanguage);
+        const entries = getTasksForLang(state.selectedLanguage);
+        const total = entries.length;
+        const completed = getCompletedSet();
+        const doneCount = entries.filter(e => completed.has(e.task.id)).length;
+        const activeIdx = entries.findIndex(e => e.task.id === state.selectedTaskId);
+        const currentStep = activeIdx >= 0 ? activeIdx + 1 : (total > 0 ? 1 : 0);
+        const pct = total > 0 ? Math.round((doneCount / total) * 100) : 0;
+
+        if (els.duoLangLabel) {
+          els.duoLangLabel.textContent = lang ? `${lang.icon || '📚'} ${lang.name}` : '📚 Ders';
+        }
+        if (els.duoStepText) {
+          els.duoStepText.textContent = `Adım ${currentStep} / ${total}`;
+        }
+        if (els.duoProgressFill) {
+          els.duoProgressFill.style.width = `${pct}%`;
+        }
+        if (els.duoProgressTrack) {
+          els.duoProgressTrack.setAttribute('aria-valuenow', String(pct));
+        }
+        if (els.duoHearts) {
+          let heartsHtml = '';
+          for (let i = 0; i < MAX_HEARTS; i++) {
+            const active = i < state.hearts;
+            heartsHtml += `<span class="heart-item${active ? '' : ' lost'}">${active ? '❤️' : '🖤'}</span>`;
+          }
+          heartsHtml += `<span class="duo-hearts-count" id="duoHeartsCount">${state.hearts}/${MAX_HEARTS}</span>`;
+          els.duoHearts.innerHTML = heartsHtml;
+        }
+        if (els.btnRefillHearts) {
+          els.btnRefillHearts.style.display = state.hearts === 0 ? 'inline-flex' : 'none';
+        }
       }
 
       function renderStars(difficulty) {
@@ -2713,7 +3684,10 @@
                 <span class="task-status-icon">${isDone ? '✅' : typeInfo.short}</span>
                 <span class="task-item-title">${escapeHtml(task.title)}</span>
               </span>
-              <span class="task-item-xp">+${Number(task.xp || 0)} XP</span>
+              <span class="task-item-right">
+                <span class="task-type-mini ${typeInfo.cls}">${typeInfo.label}</span>
+                <span class="task-item-xp">+${Number(task.xp || 0)}</span>
+              </span>
             `;
             item.addEventListener('click', () => selectTask(task.id));
             listEl.appendChild(item);
@@ -2723,10 +3697,378 @@
         }
       }
 
+      function initInteractiveTaskState(task) {
+        state.mcSelected = null;
+        state.mcChecked = false;
+        state.wbChecked = false;
+        state.wbSelectedIds = [];
+        state.feedbackState = null;
+
+        if (task && normalizeTaskType(task.task_type) === 'word_bank') {
+          const rawTokens = Array.isArray(task.tokens) && task.tokens.length > 0
+            ? task.tokens
+            : (Array.isArray(task.correct_sequence) ? task.correct_sequence : []);
+          const indexed = rawTokens.map((text, idx) => ({ id: idx, text: String(text) }));
+          let shuffled = shuffleArray(indexed);
+          if (indexed.length > 1 && shuffled.every((item, i) => item.id === i)) {
+            shuffled = indexed.slice(1).concat(indexed[0]);
+          }
+          state.wbBank = shuffled;
+        } else {
+          state.wbBank = [];
+        }
+      }
+
+      function clearFeedbackBanner() {
+        state.feedbackState = null;
+        if (els.duoFeedbackBanner) {
+          els.duoFeedbackBanner.className = 'duo-feedback-banner';
+        }
+      }
+
+      function renderFeedbackBanner() {
+        if (!els.duoFeedbackBanner) return;
+        const fb = state.feedbackState;
+        if (!fb) {
+          els.duoFeedbackBanner.className = 'duo-feedback-banner';
+          return;
+        }
+
+        const passed = Boolean(fb.passed);
+        els.duoFeedbackBanner.className = `duo-feedback-banner visible ${passed ? 'correct' : 'wrong'}`;
+
+        if (passed) {
+          const totalXp = Number(fb.xp_earned || 0) + Number(fb.bonus_xp || 0);
+          els.duoFeedbackTitle.textContent = totalXp > 0
+            ? `🎉 Harika! +${totalXp} XP`
+            : '🎉 Harika! Doğru Cevap!';
+          const parts = [];
+          if (fb.explanation) parts.push(`💡 ${fb.explanation}`);
+          else if (fb.feedback) parts.push(fb.feedback);
+          els.duoFeedbackText.innerHTML = formatPrompt(parts.join('\n'));
+
+          const entries = getTasksForLang(state.selectedLanguage);
+          const idx = entries.findIndex(e => e.task.id === state.selectedTaskId);
+          const hasNext = idx >= 0 && idx < entries.length - 1;
+          const allDone = isLanguageComplete(state.selectedLanguage);
+
+          els.duoFeedbackActions.innerHTML = '';
+          const btnCont = document.createElement('button');
+          btnCont.type = 'button';
+          btnCont.className = 'btn btn-duo-green';
+          btnCont.textContent = hasNext ? 'DEVAM ET →' : (allDone ? '🎓 Özeti Gör' : 'DEVAM ET →');
+          btnCont.addEventListener('click', () => {
+            if (hasNext) {
+              goToNextTask();
+            } else if (allDone) {
+              openLessonCompleteModal();
+            } else {
+              clearFeedbackBanner();
+            }
+          });
+          els.duoFeedbackActions.appendChild(btnCont);
+        } else {
+          els.duoFeedbackTitle.textContent = state.hearts === 0
+            ? '💔 Canın kalmadı! Ücretsiz yenile ve devam et'
+            : '❌ Neredeyse! -1 ❤️';
+
+          const parts = [];
+          if (fb.feedback) parts.push(fb.feedback);
+          if (fb.explanation) parts.push(`💡 Açıklama: ${fb.explanation}`);
+          els.duoFeedbackText.innerHTML = formatPrompt(parts.join('\n'));
+
+          els.duoFeedbackActions.innerHTML = '';
+          if (state.hearts === 0) {
+            const btnRefill = document.createElement('button');
+            btnRefill.type = 'button';
+            btnRefill.className = 'btn btn-refill-hearts';
+            btnRefill.textContent = '❤️ Canları Yenile';
+            btnRefill.addEventListener('click', refillHearts);
+            els.duoFeedbackActions.appendChild(btnRefill);
+          }
+
+          const btnRetry = document.createElement('button');
+          btnRetry.type = 'button';
+          btnRetry.className = 'btn btn-duo-red';
+          btnRetry.textContent = 'TEKRAR DENE';
+          btnRetry.addEventListener('click', () => {
+            state.mcChecked = false;
+            state.wbChecked = false;
+            clearFeedbackBanner();
+            const entry = getActiveTaskEntry();
+            if (entry && isInteractiveTask(entry.task.task_type)) {
+              renderDuoStage();
+            } else {
+              if (isMobileViewport()) setMobileTab('code');
+              els.codeEditor.focus();
+            }
+          });
+          els.duoFeedbackActions.appendChild(btnRetry);
+        }
+      }
+
+      function openLessonCompleteModal() {
+        const lang = state.languages.find(l => l.id === state.selectedLanguage);
+        const entries = getTasksForLang(state.selectedLanguage);
+        const stats = getLangStats(state.selectedLanguage);
+        const totalTaskXp = entries.reduce((sum, e) => sum + Number(e.task.xp || 0), 0);
+        const displayXp = stats.xpEarned > 0 ? stats.xpEarned : totalTaskXp;
+        const accuracy = stats.attempts > 0
+          ? Math.round((stats.correct / stats.attempts) * 100)
+          : 100;
+
+        if (els.lcSubtitle) {
+          els.lcSubtitle.textContent = lang
+            ? `${lang.icon || '🎉'} ${lang.name} dersindeki tüm adımları (${entries.length}/${entries.length}) başarıyla tamamladın!`
+            : `Tüm adımları (${entries.length}/${entries.length}) başarıyla tamamladın!`;
+        }
+        if (els.lcStatXp) els.lcStatXp.textContent = `+${displayXp} XP`;
+        if (els.lcStatAccuracy) els.lcStatAccuracy.textContent = `%${accuracy}`;
+        if (els.lcStatHearts) els.lcStatHearts.textContent = `❤️ ${state.hearts}/${MAX_HEARTS}`;
+
+        fireConfetti();
+        setTimeout(fireConfetti, 280);
+        openModal('lessonCompleteModal');
+      }
+
+      function renderDuoStage() {
+        const entry = getActiveTaskEntry();
+        if (!entry || !isInteractiveTask(entry.task.task_type)) {
+          if (els.duoStagePanel) els.duoStagePanel.classList.remove('visible');
+          return;
+        }
+
+        const { task } = entry;
+        const nt = normalizeTaskType(task.task_type);
+        const typeInfo = getTaskTypeInfo(task.task_type);
+        const completed = getCompletedSet().has(task.id);
+
+        els.duoStagePanel.classList.add('visible');
+        els.duoStageHeaderTitle.textContent = typeInfo.fullLabel;
+        els.duoStageXp.textContent = completed ? `✅ +${Number(task.xp || 0)} XP` : `+${Number(task.xp || 0)} XP`;
+
+        if (nt === 'teach') {
+          const codeSample = task.concept_code || task.starter_code || '';
+          const summaryText = task.explanation || (Array.isArray(task.hints) && task.hints[0]) || '';
+          const filename = FILE_EXTENSIONS[state.selectedLanguage] || `ornek.${state.selectedLanguage || 'txt'}`;
+
+          els.duoStageBody.innerHTML = `
+            <div class="task-badges-row">
+              <span class="pill ${typeInfo.cls}">${typeInfo.label}</span>
+              ${completed ? `<span class="pill pill-done">✅ Okundu</span>` : ''}
+            </div>
+            <h2 class="duo-stage-title">${escapeHtml(task.title)}</h2>
+            <div class="duo-stage-prompt">${formatPrompt(task.prompt)}</div>
+            ${codeSample ? `
+              <div class="code-showcase">
+                <div class="code-showcase-bar">
+                  <span class="code-showcase-dots"><span></span><span></span><span></span></span>
+                  <span>${escapeHtml(filename)}</span>
+                </div>
+                <pre>${highlightCode(codeSample)}</pre>
+              </div>
+            ` : ''}
+            ${summaryText ? `
+              <div class="teach-summary-box">
+                <div class="teach-summary-icon">💡</div>
+                <div>
+                  <div class="teach-summary-title">Özet / İpucu</div>
+                  <div class="teach-summary-text">${formatPrompt(summaryText)}</div>
+                </div>
+              </div>
+            ` : ''}
+            <div class="duo-stage-actions" style="justify-content:flex-end;">
+              <button class="btn btn-duo-green" id="btnTeachContinue" type="button" ${state.running ? 'disabled' : ''}>
+                Anladım, Devam Et →
+              </button>
+            </div>
+          `;
+
+          const btnTeach = document.getElementById('btnTeachContinue');
+          if (btnTeach) {
+            btnTeach.addEventListener('click', () => {
+              submitInteractiveTask(entry, { type: 'teach', autoAdvance: true });
+            });
+          }
+          return;
+        }
+
+        if (nt === 'multiple_choice') {
+          const options = Array.isArray(task.options) ? task.options : [];
+          const codeSample = task.starter_code || task.concept_code || '';
+          const filename = FILE_EXTENSIONS[state.selectedLanguage] || `soru.${state.selectedLanguage || 'txt'}`;
+          const lockedPass = Boolean(state.mcChecked && state.feedbackState && state.feedbackState.passed);
+
+          const optionsHtml = options.map((opt, idx) => {
+            let extraCls = '';
+            if (state.mcSelected === idx) extraCls += ' selected';
+            if (state.mcChecked) {
+              if (idx === Number(task.correct_option)) extraCls += ' correct';
+              else if (state.mcSelected === idx && idx !== Number(task.correct_option)) extraCls += ' wrong';
+            }
+            return `
+              <button class="mc-option-card${extraCls}" type="button" data-mc-idx="${idx}" ${lockedPass ? 'disabled' : ''}>
+                <span class="mc-key-badge">${idx + 1}</span>
+                <span class="mc-option-text">${formatPrompt(opt)}</span>
+              </button>
+            `;
+          }).join('');
+
+          els.duoStageBody.innerHTML = `
+            <div class="task-badges-row">
+              <span class="pill ${typeInfo.cls}">${typeInfo.label}</span>
+              <span class="meta-chip">Klavye: 1-${Math.max(1, options.length)}</span>
+              ${completed ? `<span class="pill pill-done">✅ Tamamlandı</span>` : ''}
+            </div>
+            <h2 class="duo-stage-title">${escapeHtml(task.title)}</h2>
+            <div class="duo-stage-prompt">${formatPrompt(task.prompt)}</div>
+            ${codeSample ? `
+              <div class="code-showcase">
+                <div class="code-showcase-bar">
+                  <span class="code-showcase-dots"><span></span><span></span><span></span></span>
+                  <span>${escapeHtml(filename)}</span>
+                </div>
+                <pre>${highlightCode(codeSample)}</pre>
+              </div>
+            ` : ''}
+            <div class="mc-options-grid" id="mcOptionsGrid">${optionsHtml}</div>
+            <div class="duo-stage-actions">
+              <span style="font-size:12.5px;color:var(--text-secondary);">Doğru şıkkı seç ve kontrol et</span>
+              <button class="btn btn-duo-green" id="btnCheckMc" type="button" ${(state.mcSelected === null || state.running || lockedPass) ? 'disabled' : ''}>
+                ✔ Kontrol Et
+              </button>
+            </div>
+          `;
+
+          els.duoStageBody.querySelectorAll('[data-mc-idx]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (lockedPass) return;
+              state.mcSelected = Number(btn.getAttribute('data-mc-idx'));
+              state.mcChecked = false;
+              clearFeedbackBanner();
+              renderDuoStage();
+            });
+          });
+
+          const btnCheckMc = document.getElementById('btnCheckMc');
+          if (btnCheckMc) {
+            btnCheckMc.addEventListener('click', () => {
+              if (state.mcSelected === null) return;
+              submitInteractiveTask(entry, { type: 'multiple_choice', selectedOption: state.mcSelected });
+            });
+          }
+          return;
+        }
+
+        if (nt === 'word_bank') {
+          if (state.wbBank.length === 0) {
+            const rawTokens = Array.isArray(task.tokens) && task.tokens.length > 0
+              ? task.tokens
+              : (Array.isArray(task.correct_sequence) ? task.correct_sequence : []);
+            const indexed = rawTokens.map((text, idx) => ({ id: idx, text: String(text) }));
+            let shuffled = shuffleArray(indexed);
+            if (indexed.length > 1 && shuffled.every((item, i) => item.id === i)) {
+              shuffled = indexed.slice(1).concat(indexed[0]);
+            }
+            state.wbBank = shuffled;
+          }
+          const lockedPass = Boolean(state.wbChecked && state.feedbackState && state.feedbackState.passed);
+          const selectedSet = new Set(state.wbSelectedIds);
+          const answerTokens = state.wbSelectedIds
+            .map(id => state.wbBank.find(t => t.id === id))
+            .filter(Boolean);
+
+          let answerZoneCls = 'wb-answer-zone';
+          if (answerTokens.length > 0) answerZoneCls += ' has-tokens';
+          if (state.wbChecked && state.feedbackState) {
+            answerZoneCls += state.feedbackState.passed ? ' correct' : ' wrong';
+          }
+
+          const answerHtml = answerTokens.length > 0
+            ? answerTokens.map(t => `<button class="wb-token in-answer" type="button" data-wb-remove="${t.id}" ${lockedPass ? 'disabled' : ''}>${escapeHtml(t.text)}</button>`).join('')
+            : `<span class="wb-placeholder">Aşağıdaki kod bloklarına sırayla tıkla...</span>`;
+
+          const bankHtml = state.wbBank.map(t => {
+            const used = selectedSet.has(t.id);
+            return `<button class="wb-token${used ? ' used' : ''}" type="button" data-wb-add="${t.id}" ${(used || lockedPass) ? 'disabled' : ''}>${escapeHtml(t.text)}</button>`;
+          }).join('');
+
+          els.duoStageBody.innerHTML = `
+            <div class="task-badges-row">
+              <span class="pill ${typeInfo.cls}">${typeInfo.label}</span>
+              ${completed ? `<span class="pill pill-done">✅ Tamamlandı</span>` : ''}
+            </div>
+            <h2 class="duo-stage-title">${escapeHtml(task.title)}</h2>
+            <div class="duo-stage-prompt">${formatPrompt(task.prompt)}</div>
+            <div class="${answerZoneCls}" id="wbAnswerZone">${answerHtml}</div>
+            <div class="wb-bank-zone" id="wbBankZone">${bankHtml}</div>
+            <div class="duo-stage-actions">
+              <button class="btn" id="btnWbClear" type="button" ${(answerTokens.length === 0 || lockedPass) ? 'disabled' : ''}>
+                ↺ Temizle
+              </button>
+              <button class="btn btn-duo-green" id="btnCheckWb" type="button" ${(answerTokens.length === 0 || state.running || lockedPass) ? 'disabled' : ''}>
+                ✔ Kontrol Et
+              </button>
+            </div>
+          `;
+
+          els.duoStageBody.querySelectorAll('[data-wb-add]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (lockedPass) return;
+              const id = Number(btn.getAttribute('data-wb-add'));
+              if (!state.wbSelectedIds.includes(id)) {
+                state.wbSelectedIds.push(id);
+                state.wbChecked = false;
+                clearFeedbackBanner();
+                renderDuoStage();
+              }
+            });
+          });
+
+          els.duoStageBody.querySelectorAll('[data-wb-remove]').forEach(btn => {
+            btn.addEventListener('click', () => {
+              if (lockedPass) return;
+              const id = Number(btn.getAttribute('data-wb-remove'));
+              state.wbSelectedIds = state.wbSelectedIds.filter(x => x !== id);
+              state.wbChecked = false;
+              clearFeedbackBanner();
+              renderDuoStage();
+            });
+          });
+
+          const btnClear = document.getElementById('btnWbClear');
+          if (btnClear) {
+            btnClear.addEventListener('click', () => {
+              if (lockedPass) return;
+              state.wbSelectedIds = [];
+              state.wbChecked = false;
+              clearFeedbackBanner();
+              renderDuoStage();
+            });
+          }
+
+          const btnCheckWb = document.getElementById('btnCheckWb');
+          if (btnCheckWb) {
+            btnCheckWb.addEventListener('click', () => {
+              if (state.wbSelectedIds.length === 0) return;
+              const selectedTokens = state.wbSelectedIds
+                .map(id => state.wbBank.find(t => t.id === id)?.text)
+                .filter(v => v !== undefined);
+              submitInteractiveTask(entry, { type: 'word_bank', selectedTokens });
+            });
+          }
+        }
+      }
+
       // Render Active Task Detail
       function renderActiveTask() {
         const entry = getActiveTaskEntry();
+        renderDuoBar();
         if (!entry) {
+          document.body.dataset.interactiveTask = 'false';
+          if (els.duoStagePanel) els.duoStagePanel.classList.remove('visible');
+          if (els.editorPanel) els.editorPanel.style.display = '';
+          if (els.outputPanel) els.outputPanel.style.display = '';
           els.taskDifficulty.textContent = '';
           els.taskDetailBody.innerHTML = `<div style="color:var(--text-secondary);">Seçili görev yok.</div>`;
           els.codeEditor.value = '';
@@ -2738,8 +4080,10 @@
         const { lesson, task } = entry;
         const completed = getCompletedSet().has(task.id);
         const typeInfo = getTaskTypeInfo(task.task_type);
+        const interactive = isInteractiveTask(task.task_type);
         const hints = Array.isArray(task.hints) ? task.hints : [];
 
+        document.body.dataset.interactiveTask = interactive ? 'true' : 'false';
         els.taskDifficulty.textContent = renderStars(lesson.difficulty);
 
         let hintsHtml = '';
@@ -2757,7 +4101,7 @@
           `;
         }
 
-        const expectedHtml = task.expected_output
+        const expectedHtml = (!interactive && task.expected_output)
           ? `
             <div class="expected-box">
               <div class="expected-box-label">Beklenen Çıktı</div>
@@ -2776,9 +4120,11 @@
           <div class="task-prompt">${formatPrompt(task.prompt)}</div>
           ${expectedHtml}
           ${hintsHtml}
-          <div class="mobile-only-cta" style="margin-top:4px;">
-            <button class="btn btn-primary" id="btnGoToCodeMobile" type="button" style="width:100%;">💻 Kodu Yazmaya Geç →</button>
-          </div>
+          ${!interactive ? `
+            <div class="mobile-only-cta" style="margin-top:4px;">
+              <button class="btn btn-primary" id="btnGoToCodeMobile" type="button" style="width:100%;">💻 Kodu Yazmaya Geç →</button>
+            </div>
+          ` : ''}
         `;
 
         const btnGoCode = document.getElementById('btnGoToCodeMobile');
@@ -2799,12 +4145,23 @@
           });
         }
 
-        // Update Editor Header & Content
-        els.editorFilename.textContent = FILE_EXTENSIONS[state.selectedLanguage] || `main.${state.selectedLanguage}`;
-        const code = state.drafts[task.id] !== undefined ? state.drafts[task.id] : (task.starter_code || '');
-        els.codeEditor.value = code;
-        updateLineNumbers();
-        updateLivePreview(true);
+        if (interactive) {
+          if (els.editorPanel) els.editorPanel.style.display = 'none';
+          if (els.outputPanel) els.outputPanel.style.display = 'none';
+          if (els.previewPanel) els.previewPanel.classList.remove('visible');
+          renderDuoStage();
+        } else {
+          if (els.duoStagePanel) els.duoStagePanel.classList.remove('visible');
+          if (els.editorPanel) els.editorPanel.style.display = '';
+          if (els.outputPanel) els.outputPanel.style.display = '';
+          els.editorFilename.textContent = FILE_EXTENSIONS[state.selectedLanguage] || `main.${state.selectedLanguage}`;
+          const code = state.drafts[task.id] !== undefined ? state.drafts[task.id] : (task.starter_code || '');
+          els.codeEditor.value = code;
+          updateLineNumbers();
+          updateLivePreview(true);
+        }
+
+        renderFeedbackBanner();
         updateNextButton();
       }
 
@@ -2881,8 +4238,11 @@
         const completed = getCompletedSet();
         // Pick first uncompleted task in this language, else first task
         const firstUnfinished = entries.find(e => !completed.has(e.task.id));
-        state.selectedTaskId = firstUnfinished ? firstUnfinished.task.id : (entries[0]?.task.id || null);
+        const targetEntry = firstUnfinished || entries[0] || null;
+        state.selectedTaskId = targetEntry ? targetEntry.task.id : null;
         state.revealedHints = 0;
+        initInteractiveTaskState(targetEntry ? targetEntry.task : null);
+        clearFeedbackBanner();
 
         renderLanguages();
         renderLessons();
@@ -2894,6 +4254,9 @@
         state.selectedTaskId = taskId;
         state.revealedHints = 0;
         state.lastRunPassed = false;
+        const entry = getActiveTaskEntry();
+        initInteractiveTaskState(entry ? entry.task : null);
+        clearFeedbackBanner();
         renderLessons();
         renderActiveTask();
         renderConsoleIdle();
@@ -3048,75 +4411,106 @@
         return { progress: p, xp_earned, bonus_xp, new_badges };
       }
 
-      function runClientFallback(entry, code) {
+      function runClientFallback(entry, codeOrPayload) {
         const task = entry.task;
+        const nt = normalizeTaskType(task.task_type);
         const lang = String(state.selectedLanguage || '').toLowerCase();
         const t0 = performance.now();
         let stdout = '';
         let stderr = '';
         let passed = true;
         const reasons = [];
-
-        const reqPatterns = Array.isArray(task.required_patterns) ? task.required_patterns : [];
-        const forbPatterns = Array.isArray(task.forbidden_patterns) ? task.forbidden_patterns : [];
-        const expected = String(task.expected_output || '').trim();
-
-        for (const pat of reqPatterns) {
-          if (pat && !code.includes(pat)) {
-            passed = false;
-            reasons.push(`Eksik kalıp: "${pat}"`);
-          }
-        }
-        for (const pat of forbPatterns) {
-          if (pat && code.includes(pat)) {
-            passed = false;
-            reasons.push(`Yasaklı kalıp kullanıldı: "${pat}"`);
-          }
-        }
-
         let mode = cloudMode ? 'Bulut (Pratik)' : 'Çevrimdışı (Desen)';
-        if (lang === 'javascript' || lang === 'js') {
-          mode = cloudMode ? 'Tarayıcı (JS Canlı)' : 'Çevrimdışı (JS)';
-          const logs = [];
-          const fmtArg = (v) => {
-            if (typeof v === 'string') return v;
-            try { return JSON.stringify(v); } catch (_) { return String(v); }
-          };
-          const mockConsole = {
-            log: (...args) => logs.push(args.map(fmtArg).join(' ')),
-            info: (...args) => logs.push(args.map(fmtArg).join(' ')),
-            warn: (...args) => logs.push(args.map(fmtArg).join(' ')),
-            error: (...args) => { stderr += args.map(fmtArg).join(' ') + '\n'; }
-          };
-          try {
-            const fn = new Function('console', code);
-            fn(mockConsole);
-            stdout = logs.join('\n');
-            if (expected) {
-              const normOut = stdout.trim().replace(/\r\n/g, '\n');
-              const normExp = expected.replace(/\r\n/g, '\n');
-              if (normOut !== normExp) {
-                passed = false;
-                reasons.push(`Beklenen çıktı ile eşleşmedi.`);
-              }
-            }
-          } catch (e) {
-            passed = false;
-            stderr = (stderr ? stderr + '\n' : '') + (e && e.message ? e.message : String(e));
-            reasons.push('JavaScript çalışma hatası oluştu.');
+
+        if (nt === 'teach') {
+          mode = cloudMode ? 'Bulut (Ders)' : 'Çevrimdışı (Ders)';
+          passed = true;
+        } else if (nt === 'multiple_choice') {
+          mode = cloudMode ? 'Bulut (Quiz)' : 'Çevrimdışı (Quiz)';
+          const selectedOpt = (typeof codeOrPayload === 'object' && codeOrPayload !== null)
+            ? Number(codeOrPayload.selectedOption)
+            : Number(codeOrPayload);
+          const correctOpt = Number(task.correct_option);
+          passed = Number.isFinite(selectedOpt) && selectedOpt === correctOpt;
+          if (!passed) {
+            reasons.push('Seçtiğin şık doğru değil.');
+          }
+        } else if (nt === 'word_bank') {
+          mode = cloudMode ? 'Bulut (Blok)' : 'Çevrimdışı (Blok)';
+          const selectedTokens = (typeof codeOrPayload === 'object' && codeOrPayload !== null && Array.isArray(codeOrPayload.selectedTokens))
+            ? codeOrPayload.selectedTokens
+            : String(codeOrPayload || '').trim().split(/\s+/).filter(Boolean);
+          const expectedSeq = Array.isArray(task.correct_sequence) ? task.correct_sequence : [];
+          const userJoined = selectedTokens.map(s => String(s).trim()).join(' ').trim();
+          const expectedJoined = expectedSeq.map(s => String(s).trim()).join(' ').trim();
+          passed = expectedSeq.length > 0 && userJoined === expectedJoined;
+          if (!passed) {
+            reasons.push('Kod bloklarının sıralaması beklenen yapı ile eşleşmiyor.');
           }
         } else {
-          if (!code.trim()) {
-            passed = false;
-            reasons.push('Kod alanı boş bırakılamaz.');
-          } else if (reqPatterns.length === 0 && code.trim() === String(task.starter_code || '').trim()) {
-            passed = false;
-            reasons.push('Başlangıç kodunu henüz değiştirmedin.');
+          const code = typeof codeOrPayload === 'string'
+            ? codeOrPayload
+            : String((codeOrPayload && codeOrPayload.code) || '');
+          const reqPatterns = Array.isArray(task.required_patterns) ? task.required_patterns : [];
+          const forbPatterns = Array.isArray(task.forbidden_patterns) ? task.forbidden_patterns : [];
+          const expected = String(task.expected_output || '').trim();
+
+          for (const pat of reqPatterns) {
+            if (pat && !code.includes(pat)) {
+              passed = false;
+              reasons.push(`Eksik kalıp: "${pat}"`);
+            }
           }
-          if (passed && expected) {
-            stdout = cloudMode
-              ? `(Bulut doğrulama — kalıp kontrolü geçti)`
-              : `(Çevrimdışı doğrulama — yerel kalıp kontrolü geçti)`;
+          for (const pat of forbPatterns) {
+            if (pat && code.includes(pat)) {
+              passed = false;
+              reasons.push(`Yasaklı kalıp kullanıldı: "${pat}"`);
+            }
+          }
+
+          if (lang === 'javascript' || lang === 'js') {
+            mode = cloudMode ? 'Tarayıcı (JS Canlı)' : 'Çevrimdışı (JS)';
+            const logs = [];
+            const fmtArg = (v) => {
+              if (typeof v === 'string') return v;
+              try { return JSON.stringify(v); } catch (_) { return String(v); }
+            };
+            const mockConsole = {
+              log: (...args) => logs.push(args.map(fmtArg).join(' ')),
+              info: (...args) => logs.push(args.map(fmtArg).join(' ')),
+              warn: (...args) => logs.push(args.map(fmtArg).join(' ')),
+              error: (...args) => { stderr += args.map(fmtArg).join(' ') + '\n'; }
+            };
+            try {
+              const fn = new Function('console', code);
+              fn(mockConsole);
+              stdout = logs.join('\n');
+              if (expected) {
+                const normOut = stdout.trim().replace(/\r\n/g, '\n');
+                const normExp = expected.replace(/\r\n/g, '\n');
+                if (normOut !== normExp) {
+                  passed = false;
+                  reasons.push(`Beklenen çıktı ile eşleşmedi.`);
+                }
+              }
+            } catch (e) {
+              passed = false;
+              stderr = (stderr ? stderr + '\n' : '') + (e && e.message ? e.message : String(e));
+              reasons.push('JavaScript çalışma hatası oluştu.');
+            }
+          } else {
+            if (!code.trim()) {
+              passed = false;
+              reasons.push('Kod alanı boş bırakılamaz.');
+            } else if (reqPatterns.length === 0 && code.trim() === String(task.starter_code || '').trim()) {
+              passed = false;
+              reasons.push('Başlangıç kodunu henüz değiştirmedin.');
+            }
+            if (passed && expected) {
+              stdout = cloudMode
+                ? `(Bulut doğrulama — kalıp kontrolü geçti)`
+                : `(Çevrimdışı doğrulama — yerel kalıp kontrolü geçti)`;
+            }
           }
         }
 
@@ -3151,23 +4545,59 @@
           new_badges,
           progress,
           feedback: passed
-            ? (cloudMode ? 'Harika! Görevi başarıyla geçtin.' : 'Harika! Çevrimdışı doğrulamayı başarıyla geçtin.')
-            : (reasons.join(' • ') || 'Kontrollerden geçemedi, ipuçlarını incele.')
+            ? (nt === 'teach' ? 'Ders tamamlandı! Sıradaki adıma geçebilirsin.' : (cloudMode ? 'Harika! Görevi başarıyla geçtin.' : 'Harika! Doğrulamayı başarıyla geçtin.'))
+            : (reasons.join(' • ') || 'Henüz tam değil, tekrar dene!')
         };
       }
 
-      function handleRunResponse(res) {
+      function handleRunResponse(res, opts = {}) {
+        const entry = getActiveTaskEntry();
+        const task = entry ? entry.task : null;
+        const langId = state.selectedLanguage;
+        const wasLangComplete = isLanguageComplete(langId);
+
         if (res.progress) {
           state.progress = res.progress;
         }
         state.lastRunPassed = Boolean(res.passed);
         saveCachedState();
 
+        // Track accuracy & XP stats for this language
+        if (langId) {
+          const stats = getLangStats(langId);
+          stats.attempts += 1;
+          if (res.passed) {
+            stats.correct += 1;
+            stats.xpEarned += Number(res.xp_earned || 0) + Number(res.bonus_xp || 0);
+          }
+        }
+
+        // Hearts & interactive check state
+        if (task) {
+          const nt = normalizeTaskType(task.task_type);
+          if (nt === 'multiple_choice') state.mcChecked = true;
+          if (nt === 'word_bank') state.wbChecked = true;
+        }
+
+        if (!res.passed) {
+          loseHeart();
+        }
+
+        state.feedbackState = {
+          passed: Boolean(res.passed),
+          xp_earned: Number(res.xp_earned || 0),
+          bonus_xp: Number(res.bonus_xp || 0),
+          feedback: res.feedback || '',
+          explanation: (task && task.explanation) ? task.explanation : ''
+        };
+
         renderHud();
         renderLanguages();
         renderLessons();
         renderActiveTask();
-        renderConsoleResult(res);
+        if (!task || !isInteractiveTask(task.task_type)) {
+          renderConsoleResult(res);
+        }
 
         // Celebration & Toasts
         if (res.passed && (res.xp_earned > 0 || res.bonus_xp > 0)) {
@@ -3192,8 +4622,81 @@
           }
         }
 
-        if (isMobileViewport()) {
+        const nowLangComplete = isLanguageComplete(langId);
+        const justFinishedLang = Boolean(res.passed && !wasLangComplete && nowLangComplete && !state.celebratedLangs[langId]);
+
+        if (opts.autoAdvance && res.passed) {
+          if (justFinishedLang) {
+            state.celebratedLangs[langId] = true;
+            openLessonCompleteModal();
+          } else {
+            const entries = getTasksForLang(langId);
+            const idx = entries.findIndex(e => e.task.id === state.selectedTaskId);
+            if (idx >= 0 && idx < entries.length - 1) {
+              goToNextTask();
+            } else if (nowLangComplete) {
+              openLessonCompleteModal();
+            }
+          }
+          return;
+        }
+
+        if (justFinishedLang) {
+          state.celebratedLangs[langId] = true;
+          setTimeout(() => openLessonCompleteModal(), 550);
+        }
+
+        if (isMobileViewport() && task && !isInteractiveTask(task.task_type)) {
           setMobileTab('output');
+        }
+      }
+
+      async function submitInteractiveTask(entry, payload) {
+        if (state.running || !entry) return;
+        state.running = true;
+
+        const task = entry.task;
+        const nt = normalizeTaskType(task.task_type);
+        let codePayload = 'understood';
+        if (nt === 'multiple_choice') {
+          codePayload = String(payload.selectedOption);
+        } else if (nt === 'word_bank') {
+          codePayload = (payload.selectedTokens || []).join(' ');
+        }
+
+        try {
+          if (cloudMode) {
+            const cloudRes = runClientFallback(entry, payload);
+            saveCloudProgress(cloudRes.progress || state.progress);
+            handleRunResponse(cloudRes, { autoAdvance: Boolean(payload.autoAdvance) });
+            return;
+          }
+
+          const resp = await fetch('/api/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              language: state.selectedLanguage,
+              code: codePayload,
+              task_id: task.id,
+              selected_option: nt === 'multiple_choice' ? payload.selectedOption : undefined,
+              selected_tokens: nt === 'word_bank' ? payload.selectedTokens : undefined
+            })
+          });
+          if (!resp.ok) {
+            const txt = await resp.text();
+            throw new Error(txt || `HTTP ${resp.status}`);
+          }
+          const res = await resp.json();
+          setOfflineMode(false);
+          handleRunResponse(res, { autoAdvance: Boolean(payload.autoAdvance) });
+        } catch (_) {
+          setOfflineMode(true);
+          const offlineRes = runClientFallback(entry, payload);
+          handleRunResponse(offlineRes, { autoAdvance: Boolean(payload.autoAdvance) });
+        } finally {
+          state.running = false;
+          updateNextButton();
         }
       }
 
@@ -3391,6 +4894,11 @@
       async function confirmResetProgress() {
         els.btnConfirmReset.disabled = true;
         try {
+          state.hearts = MAX_HEARTS;
+          saveHearts();
+          state.langStats = {};
+          state.celebratedLangs = {};
+          clearFeedbackBanner();
           if (cloudMode) {
             try { localStorage.removeItem(CLOUD_PROGRESS_KEY); } catch (_) {}
             state.drafts = {};
@@ -3697,9 +5205,75 @@
         });
       });
 
+      if (els.btnRefillHearts) {
+        els.btnRefillHearts.addEventListener('click', refillHearts);
+      }
+
+      if (els.btnChooseOtherLang) {
+        els.btnChooseOtherLang.addEventListener('click', () => {
+          closeModal('lessonCompleteModal');
+          const langs = state.languages || [];
+          const nextIncomplete = langs.find(l => l.id !== state.selectedLanguage && !isLanguageComplete(l.id));
+          if (nextIncomplete) {
+            selectLanguage(nextIncomplete.id);
+          } else if (langs.length > 1) {
+            const curIdx = langs.findIndex(l => l.id === state.selectedLanguage);
+            selectLanguage(langs[(curIdx + 1) % langs.length].id);
+          }
+          if (els.langStrip) {
+            els.langStrip.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+          }
+        });
+      }
+
       document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') {
           document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+          return;
+        }
+
+        // Ignore shortcuts if any modal is open or user is typing in an input/textarea/select
+        if (document.querySelector('.modal-backdrop.open')) return;
+        const tag = (document.activeElement && document.activeElement.tagName) || '';
+        if (tag === 'INPUT' || tag === 'TEXTAREA' || tag === 'SELECT') return;
+
+        const entry = getActiveTaskEntry();
+        if (!entry) return;
+        const nt = normalizeTaskType(entry.task.task_type);
+
+        if (nt === 'multiple_choice' && /^[1-9]$/.test(e.key)) {
+          const idx = parseInt(e.key, 10) - 1;
+          const opts = Array.isArray(entry.task.options) ? entry.task.options : [];
+          const lockedPass = Boolean(state.mcChecked && state.feedbackState && state.feedbackState.passed);
+          if (!lockedPass && idx >= 0 && idx < opts.length) {
+            e.preventDefault();
+            state.mcSelected = idx;
+            state.mcChecked = false;
+            clearFeedbackBanner();
+            renderDuoStage();
+          }
+          return;
+        }
+
+        if (e.key === 'Enter' && isInteractiveTask(entry.task.task_type)) {
+          e.preventDefault();
+          if (state.feedbackState && state.feedbackState.passed) {
+            const entries = getTasksForLang(state.selectedLanguage);
+            const idx = entries.findIndex(x => x.task.id === state.selectedTaskId);
+            if (idx >= 0 && idx < entries.length - 1) goToNextTask();
+            else if (isLanguageComplete(state.selectedLanguage)) openLessonCompleteModal();
+            return;
+          }
+          if (nt === 'teach') {
+            submitInteractiveTask(entry, { type: 'teach', autoAdvance: true });
+          } else if (nt === 'multiple_choice' && state.mcSelected !== null) {
+            submitInteractiveTask(entry, { type: 'multiple_choice', selectedOption: state.mcSelected });
+          } else if (nt === 'word_bank' && state.wbSelectedIds.length > 0) {
+            const selectedTokens = state.wbSelectedIds
+              .map(id => state.wbBank.find(t => t.id === id)?.text)
+              .filter(v => v !== undefined);
+            submitInteractiveTask(entry, { type: 'word_bank', selectedTokens });
+          }
         }
       });
 
