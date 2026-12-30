@@ -7158,18 +7158,13 @@
         const hasLocal = !state.cloudMode && state.runtimes && state.runtimes[lang.id];
         pgEls.engineBadge.className = 'pg-engine-pill';
         if (lang.id === 'html_css') {
-          pgEls.engineBadge.textContent = '🌐 Tarayıcı Canlı Önizleme';
+          pgEls.engineBadge.textContent = '🌐 Tarayıcı Canlı Önizleme Aktif';
         } else if (hasLocal) {
-          pgEls.engineBadge.textContent = lang.id === 'rust' ? '🦀 Yerel rustc + --test Hazır' : `${lang.icon} Yerel Runtime Hazır`;
+          pgEls.engineBadge.textContent = lang.id === 'rust' ? '🦀 Yerel rustc + --test Aktif' : `${lang.icon} Yerel Runtime Aktif`;
         } else if (lang.id === 'rust') {
-          pgEls.engineBadge.classList.add('cloud');
-          pgEls.engineBadge.textContent = '☁️ Rust Playground API (Gerçek rustc)';
-        } else if (lang.id === 'javascript') {
-          pgEls.engineBadge.classList.add('cloud');
-          pgEls.engineBadge.textContent = '⚡ Tarayıcı JS Motoru';
+          pgEls.engineBadge.textContent = '🦀 Genel Sunucu rustc + --test Aktif';
         } else {
-          pgEls.engineBadge.classList.add('warn');
-          pgEls.engineBadge.textContent = '⚠️ Yerel PC Sunucusu Gerekli';
+          pgEls.engineBadge.textContent = `${lang.icon} Genel Sunucu Canlı Aktif`;
         }
       }
 
@@ -7447,9 +7442,9 @@
         pgEls.consoleBody.innerHTML = `<div class="console-status"><div class="console-status-msg">⏳ ${lang.id === 'rust' ? (runMode === 'test' ? 'rustc --test derleniyor ve testler çalıştırılıyor...' : 'rustc ile derleniyor ve çalıştırılıyor...') : 'Kod çalıştırılıyor...'}</div></div>`;
 
         try {
-          const hasLocal = !state.cloudMode && state.runtimes && state.runtimes[lang.id];
-
-          if (hasLocal) {
+          // Hem yerel PC sunucusu hem Vercel genel sunucu aynı /api/run ucunu sunar!
+          let apiRes = null;
+          try {
             const res = await fetch('/api/run', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
@@ -7461,14 +7456,34 @@
                 stdin: stdin.length > 0 ? stdin : null
               })
             });
-            const data = await res.json();
+            if (res.ok) {
+              const ct = res.headers.get('content-type') || '';
+              if (ct.includes('application/json')) {
+                apiRes = await res.json();
+              }
+            }
+          } catch (_) {
+            apiRes = null;
+          }
+
+          if (apiRes && apiRes.mode !== 'validator') {
+            const engineName =
+              apiRes.mode === 'native-test'
+                ? '🧪 Yerel rustc --test'
+                : apiRes.mode === 'cloud-rust-test'
+                ? '🧪 Genel Sunucu rustc --test'
+                : apiRes.mode === 'cloud-rust'
+                ? '🦀 Genel Sunucu rustc'
+                : String(apiRes.mode || '').startsWith('cloud-')
+                ? `☁️ Genel Sunucu ${lang.name}`
+                : `${lang.icon} Yerel ${lang.name}`;
             renderPgConsole({
-              success: Boolean(data.success),
-              stdout: data.stdout || '',
-              stderr: data.stderr || '',
-              execution_ms: data.execution_ms,
-              engine: data.mode === 'native-test' ? '🧪 Yerel rustc --test' : `${lang.icon} Yerel ${lang.name}`,
-              feedback: data.feedback
+              success: Boolean(apiRes.success),
+              stdout: apiRes.stdout || '',
+              stderr: apiRes.stderr || '',
+              execution_ms: apiRes.execution_ms,
+              engine: engineName,
+              feedback: apiRes.feedback
             });
           } else if (lang.id === 'rust') {
             const cloudRes = await runRustInCloudPlayground(code, runMode || 'run');
@@ -7479,9 +7494,9 @@
             renderPgConsole({
               success: false,
               stdout: '',
-              stderr: `${lang.name} kodu yerel derleyici/yorumlayıcı gerektirir. PC'deki CodeQuest uygulamasını (127.0.0.1:8787) açtığında yerel ${lang.name} kuruluysa doğrudan çalışır.`,
-              engine: '🌐 Bulut Modu',
-              feedback: `${lang.name} için yerel PC çalıştırıcısı gerekli (Rust ve JS bulutta da tam çalışır).`
+              stderr: 'Genel sunucu derleyicisi şu an yanıt vermedi. İnternet bağlantını kontrol edip tekrar dene.',
+              engine: '⚠️ Genel Sunucu',
+              feedback: `${lang.name} çalıştırılamadı, lütfen tekrar dene.`
             });
           }
         } catch (err) {
