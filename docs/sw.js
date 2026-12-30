@@ -1,4 +1,4 @@
-const CACHE_NAME = 'codequest-v9';
+const CACHE_NAME = 'codequest-v10';
 const PRECACHE_URLS = [
   './',
   './manifest.webmanifest',
@@ -42,10 +42,17 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  // /api/state ve /api/network için network-first (offline ise cache'den dön)
-  if (url.pathname === '/api/state' || url.pathname === '/api/network') {
+  // HTML navigasyon, /api/state ve /api/network için network-first (güncel arayüz anında gelsin, offline ise cache)
+  const isHtmlNav =
+    request.mode === 'navigate' ||
+    url.pathname === '/' ||
+    url.pathname.endsWith('/index.html') ||
+    url.pathname === '/api/state' ||
+    url.pathname === '/api/network';
+
+  if (isHtmlNav) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: 'no-cache' })
         .then((response) => {
           if (response && response.ok) {
             const copy = response.clone();
@@ -53,7 +60,7 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => caches.match(request))
+        .catch(() => caches.match(request).then((c) => c || caches.match('./')))
     );
     return;
   }

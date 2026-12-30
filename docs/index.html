@@ -2259,6 +2259,7 @@
        MOBILE-FIRST NATIVE APP SHELL (<= 860px) — REBUILT FROM SCRATCH
        ====================================================== */
     .mobile-menu-btn,
+    .mobile-lab-quick-btn,
     .mobile-pg-tabs,
     .mobile-sheet-backdrop,
     .mobile-compact-stats {
@@ -2345,6 +2346,31 @@
         background: rgba(99, 102, 241, 0.18);
         border-color: rgba(129, 140, 248, 0.4);
         color: #c7d2fe;
+      }
+
+      .mobile-lab-quick-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 4px;
+        height: 36px;
+        padding: 0 10px;
+        border-radius: 999px;
+        border: 1px solid rgba(251, 146, 60, 0.65);
+        background: linear-gradient(135deg, rgba(249, 115, 22, 0.28), rgba(234, 88, 12, 0.36));
+        color: #ffedd5;
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 800;
+        cursor: pointer;
+        flex-shrink: 0;
+        white-space: nowrap;
+      }
+
+      .mobile-lab-quick-btn.active {
+        background: linear-gradient(135deg, #f97316, #ea580c);
+        color: #fff;
+        box-shadow: 0 2px 12px rgba(249, 115, 22, 0.45);
       }
 
       .mobile-menu-btn {
@@ -3180,11 +3206,12 @@
         <span class="offline-pill" id="offlineBadge">⚡ Çevrimdışı</span>
       </div>
 
-      <!-- Mobile Compact Stats + Menu Trigger -->
+      <!-- Mobile Compact Stats + Quick Rust Lab + Menu Trigger -->
       <div class="mobile-compact-stats">
         <span class="m-stat-pill streak" id="mHudStreak">🔥 0</span>
         <span class="m-stat-pill xp" id="mHudXp">⭐ 0</span>
       </div>
+      <button class="mobile-lab-quick-btn" id="btnMobileLabQuick" type="button" aria-label="Kod Laboratuvarı">🦀 Lab</button>
       <button class="mobile-menu-btn" id="btnMobileMenu" type="button" aria-label="Menüyü Aç">☰</button>
 
       <div class="hud-stats">
@@ -3569,7 +3596,7 @@
     </button>
     <button class="mobile-nav-btn mnav-lab" type="button" data-mobile-tab="lab">
       <span class="mnav-icon">🦀</span>
-      <span>Rust Lab</span>
+      <span>Kod Lab</span>
     </button>
   </nav>
 
@@ -3585,6 +3612,7 @@
         <button class="btn btn-sm" id="btnCloseMobileSheet" type="button">✕ Kapat</button>
       </div>
       <div class="mobile-sheet-grid">
+        <button class="mobile-sheet-item" type="button" data-sheet-action="playground" style="grid-column:1 / -1;background:linear-gradient(135deg,rgba(249,115,22,0.26),rgba(234,88,12,0.22));border-color:rgba(251,146,60,0.65);color:#ffedd5;">🦀 Kod Laboratuvarı (Serbest Rust Testi)</button>
         <button class="mobile-sheet-item" type="button" data-sheet-action="badges">🏆 Rozetler</button>
         <button class="mobile-sheet-item" type="button" data-sheet-action="guide">❓ Nasıl Oynanır</button>
         <button class="mobile-sheet-item" type="button" data-sheet-action="addLesson">➕ Ders Ekle</button>
@@ -6818,10 +6846,18 @@
         showToast('badge', '⚡', 'Çevrimdışı Mod', 'Bağlantı kesildi, yerel modda devam edebilirsin.');
       });
 
-      // Service Worker Registration
+      // Service Worker Registration + Auto-Refresh on New Version
       if ('serviceWorker' in navigator) {
+        let swRefreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+          if (swRefreshing) return;
+          swRefreshing = true;
+          window.location.reload();
+        });
         window.addEventListener('load', () => {
-          navigator.serviceWorker.register('./sw.js').catch(() => {});
+          navigator.serviceWorker.register('./sw.js').then((reg) => {
+            if (reg && typeof reg.update === 'function') reg.update().catch(() => {});
+          }).catch(() => {});
         });
       }
 
@@ -7261,6 +7297,11 @@
           pgEls.btnToggle.classList.toggle('active', isLab);
           pgEls.btnToggle.textContent = isLab ? '📚 Derslere Dön' : '🦀 Kod Laboratuvarı';
         }
+        const mQuick = document.getElementById('btnMobileLabQuick');
+        if (mQuick) {
+          mQuick.classList.toggle('active', isLab);
+          mQuick.textContent = isLab ? '📚 Ders' : '🦀 Lab';
+        }
         if (pgEls.modeHint) {
           pgEls.modeHint.innerHTML = isLab
             ? 'Serbest test alanı açık • Rust <code>fn main()</code> ve <code>#[test]</code> destekli'
@@ -7591,6 +7632,7 @@
       const mSheetXp = document.getElementById('mSheetXp');
       const mobileMenuSheet = document.getElementById('mobileMenuSheet');
       const btnMobileMenu = document.getElementById('btnMobileMenu');
+      const btnMobileLabQuick = document.getElementById('btnMobileLabQuick');
       const btnCloseMobileSheet = document.getElementById('btnCloseMobileSheet');
       const mobilePgTabs = document.getElementById('mobilePgTabs');
       const btnPgMobileBackEditor = document.getElementById('btnPgMobileBackEditor');
@@ -7623,6 +7665,18 @@
         if (mobileMenuSheet) mobileMenuSheet.classList.remove('open');
       }
 
+      if (btnMobileLabQuick) {
+        btnMobileLabQuick.addEventListener('click', () => {
+          if (pgState.active) {
+            setMobileTab('task');
+          } else {
+            setMobileTab('lab');
+          }
+          btnMobileLabQuick.classList.toggle('active', pgState.active);
+          btnMobileLabQuick.textContent = pgState.active ? '📚 Ders' : '🦀 Lab';
+        });
+      }
+
       if (btnMobileMenu && mobileMenuSheet) {
         btnMobileMenu.addEventListener('click', () => {
           syncMobileHudStats();
@@ -7640,7 +7694,8 @@
           btn.addEventListener('click', () => {
             const act = btn.getAttribute('data-sheet-action');
             closeMobileSheet();
-            if (act === 'badges' && els.btnBadges) els.btnBadges.click();
+            if (act === 'playground') setMobileTab('lab');
+            else if (act === 'badges' && els.btnBadges) els.btnBadges.click();
             else if (act === 'guide' && els.btnHowTo) els.btnHowTo.click();
             else if (act === 'addLesson' && els.btnAddLesson) els.btnAddLesson.click();
             else if (act === 'mobileQr' && els.btnMobileConnect) els.btnMobileConnect.click();
