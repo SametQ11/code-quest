@@ -1,0 +1,3713 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="apple-touch-icon" href="./icon.svg" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="CodeQuest" />
+  <title>CodeQuest — İnteraktif Kodlama Arenası</title>
+  <style>
+    :root {
+      --bg-base: #070b14;
+      --bg-elevated: #0f1629;
+      --bg-glass: rgba(15, 23, 42, 0.78);
+      --bg-glass-strong: rgba(15, 23, 42, 0.92);
+      --bg-surface: rgba(30, 41, 59, 0.55);
+      --bg-surface-hover: rgba(51, 65, 85, 0.65);
+      --border: rgba(148, 163, 184, 0.16);
+      --border-strong: rgba(148, 163, 184, 0.28);
+      --text-primary: #f1f5f9;
+      --text-secondary: #94a3b8;
+      --text-muted: #64748b;
+      --accent: #6366f1;
+      --accent-glow: rgba(99, 102, 241, 0.35);
+      --lang-color: #6366f1;
+      --success: #10b981;
+      --success-bg: rgba(16, 185, 129, 0.14);
+      --warning: #f59e0b;
+      --warning-bg: rgba(245, 158, 11, 0.14);
+      --danger: #ef4444;
+      --danger-bg: rgba(239, 68, 68, 0.14);
+      --info: #38bdf8;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-mono: "Cascadia Code", "JetBrains Mono", "Fira Code", Consolas, "Courier New", monospace;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-card: 0 12px 32px rgba(0, 0, 0, 0.35);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      height: 100%;
+      background-color: var(--bg-base);
+      color: var(--text-primary);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      overflow-x: hidden;
+    }
+
+    body {
+      background-image:
+        radial-gradient(ellipse 65% 45% at 15% -5%, rgba(99, 102, 241, 0.18), transparent 65%),
+        radial-gradient(ellipse 55% 40% at 88% 5%, rgba(16, 185, 129, 0.12), transparent 60%),
+        radial-gradient(ellipse 50% 40% at 50% 100%, rgba(56, 189, 248, 0.10), transparent 60%);
+      background-attachment: fixed;
+    }
+
+    /* Custom Scrollbars */
+    ::-webkit-scrollbar {
+      width: 8px;
+      height: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: rgba(15, 23, 42, 0.4);
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(148, 163, 184, 0.25);
+      border-radius: 999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(148, 163, 184, 0.45);
+    }
+
+    /* Layout Shell */
+    .app-shell {
+      display: flex;
+      flex-direction: column;
+      min-height: 100vh;
+      max-width: 1680px;
+      margin: 0 auto;
+      padding: 12px 16px 20px;
+      gap: 12px;
+    }
+
+    /* HUD Bar */
+    .hud-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 10px 16px;
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      position: sticky;
+      top: 10px;
+      z-index: 40;
+    }
+
+    .hud-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-logo {
+      font-size: 19px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      background: linear-gradient(135deg, #f8fafc 0%, #a5b4fc 55%, #38bdf8 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .brand-logo .bolt {
+      -webkit-text-fill-color: #fbbf24;
+      filter: drop-shadow(0 0 8px rgba(251, 191, 36, 0.55));
+    }
+
+    .rust-pill {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(249, 115, 22, 0.16);
+      color: #fb923c;
+      border: 1px solid rgba(249, 115, 22, 0.35);
+    }
+
+    .hud-stats {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex: 1;
+      justify-content: center;
+      min-width: 260px;
+    }
+
+    .level-xp-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-surface);
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      min-width: 250px;
+    }
+
+    .level-badge {
+      font-size: 12px;
+      font-weight: 800;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #6366f1, #8b5cf6);
+      color: #fff;
+      box-shadow: 0 0 14px rgba(99, 102, 241, 0.4);
+      white-space: nowrap;
+    }
+
+    .xp-track-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .xp-labels {
+      display: flex;
+      justify-content: space-between;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .xp-bar-bg {
+      height: 7px;
+      background: rgba(15, 23, 42, 0.85);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid rgba(148, 163, 184, 0.14);
+    }
+
+    .xp-bar-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1, #38bdf8, #10b981);
+      transition: width 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: 0 0 10px rgba(56, 189, 248, 0.5);
+    }
+
+    .streak-pill {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 12px;
+      border-radius: var(--radius-md);
+      background: rgba(245, 158, 11, 0.12);
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      color: #fcd34d;
+      font-weight: 700;
+      font-size: 13px;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 7px 13px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--bg-surface);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      white-space: nowrap;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+      transform: translateY(-1px);
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(0);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%);
+      border-color: rgba(129, 140, 248, 0.5);
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(99, 102, 241, 0.35);
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: linear-gradient(135deg, #818cf8 0%, #6366f1 100%);
+      box-shadow: 0 6px 22px rgba(99, 102, 241, 0.5);
+    }
+
+    .btn-success {
+      background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+      border-color: rgba(52, 211, 153, 0.55);
+      color: #fff;
+    }
+
+    .btn-next-glow {
+      background: linear-gradient(135deg, #10b981 0%, #06b6d4 100%);
+      border-color: rgba(52, 211, 153, 0.8);
+      color: #fff;
+      animation: nextPulse 1.6s infinite;
+    }
+
+    @keyframes nextPulse {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(16, 185, 129, 0.55), 0 4px 16px rgba(6, 182, 212, 0.35); }
+      50% { box-shadow: 0 0 0 8px rgba(16, 185, 129, 0), 0 6px 24px rgba(16, 185, 129, 0.65); }
+    }
+
+    .btn-danger-ghost:hover:not(:disabled) {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fca5a5;
+    }
+
+    .btn-sm {
+      padding: 5px 10px;
+      font-size: 12px;
+    }
+
+    .badge-count {
+      background: rgba(99, 102, 241, 0.25);
+      color: #c7d2fe;
+      padding: 1px 6px;
+      border-radius: 999px;
+      font-size: 11px;
+      font-weight: 700;
+    }
+
+    /* Language Selector Strip */
+    .lang-strip {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding: 4px 2px 6px;
+      scrollbar-width: thin;
+    }
+
+    .lang-chip {
+      flex: 0 0 auto;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      min-width: 132px;
+      padding: 9px 12px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass);
+      border: 1px solid var(--border);
+      cursor: pointer;
+      transition: all 0.2s ease;
+      position: relative;
+      overflow: hidden;
+      text-align: left;
+      color: var(--text-primary);
+      font-family: inherit;
+    }
+
+    .lang-chip:hover {
+      background: rgba(30, 41, 59, 0.82);
+      border-color: var(--chip-color, var(--border-strong));
+      transform: translateY(-2px);
+    }
+
+    .lang-chip.active {
+      background: rgba(30, 41, 59, 0.92);
+      border-color: var(--chip-color, var(--accent));
+      box-shadow: 0 0 0 1px var(--chip-color, var(--accent)), 0 8px 24px -6px var(--chip-color, var(--accent-glow));
+    }
+
+    .lang-chip-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .lang-chip-name {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-weight: 700;
+      font-size: 13px;
+    }
+
+    .lang-chip-progress {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-secondary);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .lang-chip-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-size: 11px;
+    }
+
+    .runtime-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      font-weight: 600;
+    }
+
+    .runtime-tag.live {
+      color: #34d399;
+    }
+
+    .runtime-tag.practice {
+      color: #94a3b8;
+    }
+
+    .runtime-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    .runtime-tag.live .runtime-dot {
+      background: #10b981;
+      box-shadow: 0 0 8px #10b981;
+    }
+
+    .runtime-tag.practice .runtime-dot {
+      background: #64748b;
+    }
+
+    .lang-mini-bar {
+      height: 3px;
+      width: 100%;
+      background: rgba(148, 163, 184, 0.14);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .lang-mini-fill {
+      height: 100%;
+      background: var(--chip-color, var(--accent));
+      transition: width 0.4s ease;
+    }
+
+    /* Main Arena Grid */
+    .arena-grid {
+      display: grid;
+      grid-template-columns: minmax(330px, 430px) minmax(0, 1fr);
+      gap: 14px;
+      flex: 1;
+      align-items: start;
+    }
+
+    .panel {
+      background: var(--bg-glass);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-card);
+      overflow: hidden;
+    }
+
+    /* Left Column */
+    .left-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .panel-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.45);
+    }
+
+    .panel-title {
+      font-size: 13px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* Lesson & Task List */
+    .lesson-list {
+      max-height: 300px;
+      overflow-y: auto;
+      padding: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lesson-group {
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: rgba(15, 23, 42, 0.42);
+      overflow: hidden;
+    }
+
+    .lesson-group-header {
+      padding: 9px 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: rgba(30, 41, 59, 0.45);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lesson-group-title {
+      font-weight: 700;
+      font-size: 13px;
+      color: var(--text-primary);
+    }
+
+    .lesson-group-desc {
+      font-size: 11px;
+      color: var(--text-secondary);
+      margin-top: 2px;
+    }
+
+    .stars {
+      color: #fbbf24;
+      font-size: 12px;
+      letter-spacing: 1px;
+      white-space: nowrap;
+    }
+
+    .task-items {
+      display: flex;
+      flex-direction: column;
+      padding: 6px;
+      gap: 4px;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--text-primary);
+      cursor: pointer;
+      text-align: left;
+      font-family: inherit;
+      font-size: 13px;
+      transition: all 0.15s ease;
+    }
+
+    .task-item:hover {
+      background: rgba(51, 65, 85, 0.45);
+    }
+
+    .task-item.active {
+      background: rgba(99, 102, 241, 0.18);
+      border-color: var(--lang-color, var(--accent));
+    }
+
+    .task-item-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-width: 0;
+    }
+
+    .task-status-icon {
+      flex-shrink: 0;
+      width: 18px;
+      text-align: center;
+      font-size: 13px;
+    }
+
+    .task-item-title {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      font-weight: 600;
+    }
+
+    .task-item-xp {
+      font-size: 11px;
+      font-weight: 700;
+      color: #a5b4fc;
+      background: rgba(99, 102, 241, 0.15);
+      padding: 2px 7px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    /* Active Task Detail Card */
+    .task-detail-body {
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .task-badges-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      border: 1px solid var(--border);
+    }
+
+    .pill-type-fill {
+      background: rgba(56, 189, 248, 0.15);
+      color: #7dd3fc;
+      border-color: rgba(56, 189, 248, 0.35);
+    }
+
+    .pill-type-bug {
+      background: rgba(244, 63, 94, 0.15);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .pill-type-scratch {
+      background: rgba(168, 85, 247, 0.16);
+      color: #d8b4fe;
+      border-color: rgba(168, 85, 247, 0.38);
+    }
+
+    .pill-xp {
+      background: rgba(16, 185, 129, 0.14);
+      color: #6ee7b7;
+      border-color: rgba(16, 185, 129, 0.35);
+    }
+
+    .pill-done {
+      background: rgba(16, 185, 129, 0.22);
+      color: #34d399;
+      border-color: rgba(16, 185, 129, 0.5);
+    }
+
+    .task-title-main {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: #f8fafc;
+    }
+
+    .task-prompt {
+      color: #cbd5e1;
+      font-size: 14px;
+      line-height: 1.65;
+      white-space: pre-wrap;
+    }
+
+    .task-prompt code {
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid var(--border);
+      padding: 1px 6px;
+      border-radius: 5px;
+      color: #93c5fd;
+    }
+
+    .expected-box {
+      background: rgba(7, 11, 20, 0.72);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .expected-box-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-secondary);
+      padding: 6px 12px;
+      background: rgba(30, 41, 59, 0.45);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .expected-box pre {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #6ee7b7;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 0;
+    }
+
+    .hints-section {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .hint-card {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      background: rgba(245, 158, 11, 0.10);
+      border: 1px solid rgba(245, 158, 11, 0.30);
+      color: #fde68a;
+      font-size: 13px;
+      animation: fadeSlideIn 0.22s ease;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(-4px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Right Column (Editor + Preview + Console) */
+    .right-col {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .editor-toolbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .editor-file-info {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .editor-lang-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: var(--lang-color, var(--accent));
+      box-shadow: 0 0 10px var(--lang-color, var(--accent));
+    }
+
+    .editor-filename {
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-primary);
+    }
+
+    .shortcut-hint {
+      font-size: 11px;
+      color: var(--text-muted);
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid var(--border);
+      padding: 2px 7px;
+      border-radius: 5px;
+      font-family: var(--font-mono);
+    }
+
+    .editor-wrap {
+      display: flex;
+      position: relative;
+      height: 350px;
+      background: #090d16;
+      font-family: var(--font-mono);
+      font-size: 13.5px;
+      line-height: 1.6;
+    }
+
+    .line-numbers {
+      width: 48px;
+      padding: 14px 10px 14px 6px;
+      text-align: right;
+      color: #475569;
+      background: rgba(15, 23, 42, 0.65);
+      border-right: 1px solid var(--border);
+      user-select: none;
+      overflow: hidden;
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+      white-space: pre;
+    }
+
+    .code-textarea {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      padding: 14px 16px;
+      background: transparent;
+      color: #e2e8f0;
+      border: none;
+      outline: none;
+      resize: none;
+      font-family: inherit;
+      font-size: inherit;
+      line-height: inherit;
+      tab-size: 2;
+      white-space: pre;
+      overflow: auto;
+      caret-color: #38bdf8;
+    }
+
+    .editor-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 12px 14px;
+      border-top: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .editor-footer-left, .editor-footer-right {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    /* Live HTML/CSS Preview */
+    .preview-panel {
+      display: none;
+    }
+    .preview-panel.visible {
+      display: block;
+    }
+
+    .preview-frame {
+      width: 100%;
+      height: 240px;
+      border: none;
+      background: #ffffff;
+      display: block;
+    }
+
+    /* Console Panel */
+    .console-body {
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      min-height: 150px;
+    }
+
+    .console-status {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding: 10px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(15, 23, 42, 0.55);
+    }
+
+    .console-status.passed {
+      background: var(--success-bg);
+      border-color: rgba(16, 185, 129, 0.45);
+      color: #a7f3d0;
+    }
+
+    .console-status.failed {
+      background: var(--danger-bg);
+      border-color: rgba(239, 68, 68, 0.45);
+      color: #fecaca;
+    }
+
+    .console-status-msg {
+      font-weight: 700;
+      font-size: 13.5px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .console-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .meta-chip {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.72);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-family: var(--font-mono);
+    }
+
+    .console-stream {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .console-stream-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 5px 12px;
+      background: rgba(30, 41, 59, 0.45);
+      border-bottom: 1px solid var(--border);
+      color: var(--text-secondary);
+    }
+
+    .console-stream.err .console-stream-label {
+      color: #fca5a5;
+      background: rgba(239, 68, 68, 0.14);
+    }
+
+    .console-stream pre {
+      padding: 10px 12px;
+      font-family: var(--font-mono);
+      font-size: 12.5px;
+      color: #e2e8f0;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+      margin: 0;
+    }
+
+    .console-stream.err pre {
+      color: #fca5a5;
+    }
+
+    /* Toasts */
+    .toast-container {
+      position: fixed;
+      top: 18px;
+      right: 18px;
+      z-index: 100;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      pointer-events: none;
+      max-width: 360px;
+    }
+
+    .toast {
+      pointer-events: auto;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 12px 16px;
+      border-radius: var(--radius-md);
+      background: var(--bg-glass-strong);
+      backdrop-filter: blur(16px);
+      border: 1px solid var(--border-strong);
+      box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5);
+      animation: toastIn 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .toast.xp {
+      border-color: rgba(16, 185, 129, 0.65);
+      box-shadow: 0 12px 32px rgba(16, 185, 129, 0.25);
+    }
+
+    .toast.badge {
+      border-color: rgba(251, 191, 36, 0.7);
+      box-shadow: 0 12px 32px rgba(251, 191, 36, 0.25);
+    }
+
+    .toast.error {
+      border-color: rgba(239, 68, 68, 0.65);
+    }
+
+    .toast-icon {
+      font-size: 24px;
+      flex-shrink: 0;
+    }
+
+    .toast-title {
+      font-weight: 800;
+      font-size: 14px;
+      color: #f8fafc;
+    }
+
+    .toast-sub {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateX(30px) scale(0.95); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 6, 23, 0.78);
+      backdrop-filter: blur(6px);
+      z-index: 80;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+      animation: fadeIn 0.18s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .modal-card {
+      width: 100%;
+      max-width: 680px;
+      max-height: 88vh;
+      display: flex;
+      flex-direction: column;
+      background: #0f172a;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      box-shadow: 0 24px 64px rgba(0, 0, 0, 0.6);
+      overflow: hidden;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.45);
+    }
+
+    .modal-title {
+      font-size: 16px;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .modal-body {
+      padding: 18px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .modal-footer {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 12px 18px;
+      border-top: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.35);
+    }
+
+    /* Badges Grid */
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
+      gap: 12px;
+    }
+
+    .badge-card {
+      padding: 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.4);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      transition: transform 0.18s ease;
+    }
+
+    .badge-card.unlocked {
+      border-color: rgba(251, 191, 36, 0.5);
+      background: linear-gradient(160deg, rgba(251, 191, 36, 0.12), rgba(30, 41, 59, 0.55));
+    }
+
+    .badge-card.locked {
+      opacity: 0.5;
+      filter: grayscale(0.7);
+    }
+
+    .badge-card-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .badge-card-icon {
+      font-size: 28px;
+    }
+
+    .badge-state {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      text-transform: uppercase;
+    }
+
+    .badge-card.unlocked .badge-state {
+      background: rgba(16, 185, 129, 0.2);
+      color: #6ee7b7;
+    }
+
+    .badge-card.locked .badge-state {
+      background: rgba(148, 163, 184, 0.15);
+      color: var(--text-secondary);
+    }
+
+    .badge-card-name {
+      font-weight: 700;
+      font-size: 13.5px;
+    }
+
+    .badge-card-desc {
+      font-size: 12px;
+      color: var(--text-secondary);
+    }
+
+    /* Form Controls */
+    .tabs {
+      display: flex;
+      gap: 6px;
+      background: rgba(15, 23, 42, 0.8);
+      padding: 4px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+    }
+
+    .tab-btn {
+      flex: 1;
+      padding: 6px 12px;
+      border: none;
+      border-radius: 6px;
+      background: transparent;
+      color: var(--text-secondary);
+      font-family: inherit;
+      font-weight: 700;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-field.full {
+      grid-column: 1 / -1;
+    }
+
+    .form-field label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-secondary);
+    }
+
+    .form-input, .form-select, .form-textarea {
+      width: 100%;
+      padding: 8px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: #070b14;
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 13px;
+      outline: none;
+    }
+
+    .form-textarea {
+      font-family: var(--font-mono);
+      min-height: 90px;
+      resize: vertical;
+    }
+
+    .form-input:focus, .form-select:focus, .form-textarea:focus {
+      border-color: var(--accent);
+    }
+
+    /* Confetti canvas */
+    #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 95;
+    }
+
+    /* Spinner */
+    .spinner {
+      width: 14px;
+      height: 14px;
+      border: 2px solid rgba(255, 255, 255, 0.3);
+      border-top-color: #fff;
+      border-radius: 50%;
+      animation: spin 0.7s linear infinite;
+      display: inline-block;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* Offline & Cloud Pills */
+    .offline-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.18);
+      color: #fcd34d;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+      white-space: nowrap;
+    }
+    .offline-pill.visible {
+      display: inline-flex;
+    }
+    .cloud-pill {
+      display: none;
+      align-items: center;
+      gap: 5px;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: rgba(56, 189, 248, 0.16);
+      color: #7dd3fc;
+      border: 1px solid rgba(56, 189, 248, 0.4);
+      white-space: nowrap;
+    }
+    .cloud-pill.visible {
+      display: inline-flex;
+    }
+
+    /* Touch Code Symbol Bar */
+    .symbol-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 10px;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      background: rgba(15, 23, 42, 0.72);
+      border-bottom: 1px solid var(--border);
+      scrollbar-width: none;
+    }
+    .symbol-bar::-webkit-scrollbar {
+      display: none;
+    }
+    .sym-btn {
+      flex: 0 0 auto;
+      min-width: 38px;
+      min-height: 34px;
+      padding: 4px 10px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      font-family: var(--font-mono);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+      transition: background 0.12s ease, transform 0.1s ease;
+    }
+    .sym-btn:hover {
+      background: var(--bg-surface-hover);
+      border-color: var(--border-strong);
+    }
+    .sym-btn:active {
+      background: var(--accent);
+      color: #fff;
+      transform: scale(0.95);
+    }
+
+    /* Mobile-only helpers */
+    .mobile-only-cta {
+      display: none;
+    }
+    .mobile-nav {
+      display: none;
+    }
+
+    /* QR & Install Modals */
+    .qr-box {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+      text-align: center;
+    }
+    .qr-svg-wrap {
+      background: #ffffff;
+      padding: 12px;
+      border-radius: var(--radius-md);
+      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .qr-svg-wrap svg {
+      width: 220px;
+      height: 220px;
+      display: block;
+    }
+    .lan-url-row {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      background: #070b14;
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      padding: 10px 12px;
+    }
+    .lan-url-text {
+      flex: 1;
+      font-family: var(--font-mono);
+      font-size: 15px;
+      font-weight: 700;
+      color: #38bdf8;
+      word-break: break-all;
+      text-align: left;
+      user-select: all;
+    }
+    .install-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .install-step {
+      padding: 12px 14px;
+      border-radius: var(--radius-md);
+      background: rgba(30, 41, 59, 0.5);
+      border: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+    .install-step-title {
+      font-weight: 800;
+      font-size: 13.5px;
+      color: #f8fafc;
+    }
+    .install-step-desc {
+      font-size: 13px;
+      color: var(--text-secondary);
+    }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .arena-grid {
+        grid-template-columns: 1fr;
+      }
+      .lesson-list {
+        max-height: 220px;
+      }
+      .hud-stats {
+        order: 3;
+        width: 100%;
+        justify-content: flex-start;
+      }
+    }
+
+    @media (max-width: 860px) {
+      .app-shell {
+        padding: calc(8px + env(safe-area-inset-top)) 10px calc(82px + env(safe-area-inset-bottom));
+        gap: 10px;
+      }
+
+      .hud-bar {
+        position: static;
+        padding: 10px 12px;
+        gap: 8px;
+      }
+
+      .hud-actions {
+        width: 100%;
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+        padding-bottom: 2px;
+        scrollbar-width: none;
+      }
+      .hud-actions::-webkit-scrollbar {
+        display: none;
+      }
+
+      .btn {
+        min-height: 42px;
+        padding: 8px 13px;
+        font-size: 13.5px;
+      }
+
+      .btn-sm {
+        min-height: 42px;
+        padding: 6px 12px;
+        font-size: 13px;
+      }
+
+      .task-item {
+        min-height: 44px;
+        padding: 10px 12px;
+      }
+
+      .lang-chip {
+        min-height: 54px;
+      }
+
+      .sym-btn {
+        min-width: 44px;
+        min-height: 42px;
+        font-size: 15px;
+      }
+
+      .code-textarea,
+      .form-input,
+      .form-select,
+      .form-textarea {
+        font-size: 16px;
+      }
+
+      .editor-wrap {
+        height: 46vh;
+        min-height: 260px;
+        font-size: 16px;
+      }
+
+      .line-numbers {
+        width: 40px;
+        font-size: 14px;
+        padding-top: 15px;
+      }
+
+      .shortcut-hint {
+        display: none;
+      }
+
+      .lesson-list {
+        max-height: 260px;
+      }
+
+      .mobile-only-cta {
+        display: flex;
+      }
+
+      /* Mobile 3-Tab Visibility */
+      body[data-mobile-tab="task"] .right-col {
+        display: none;
+      }
+      body[data-mobile-tab="code"] .left-col,
+      body[data-mobile-tab="code"] .preview-panel,
+      body[data-mobile-tab="code"] .output-panel {
+        display: none !important;
+      }
+      body[data-mobile-tab="output"] .left-col,
+      body[data-mobile-tab="output"] .editor-panel {
+        display: none;
+      }
+
+      /* Fixed Bottom Mobile Navigation */
+      .mobile-nav {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        position: fixed;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 60;
+        background: rgba(15, 23, 42, 0.96);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border-top: 1px solid var(--border-strong);
+        padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+        gap: 6px;
+        box-shadow: 0 -8px 28px rgba(0, 0, 0, 0.5);
+      }
+
+      .mobile-nav-btn {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        gap: 2px;
+        min-height: 48px;
+        border: 1px solid transparent;
+        border-radius: var(--radius-md);
+        background: transparent;
+        color: var(--text-secondary);
+        font-family: inherit;
+        font-size: 12px;
+        font-weight: 700;
+        cursor: pointer;
+        -webkit-tap-highlight-color: transparent;
+        transition: all 0.16s ease;
+      }
+
+      .mobile-nav-btn .mnav-icon {
+        font-size: 17px;
+        line-height: 1;
+      }
+
+      .mobile-nav-btn.active {
+        background: rgba(99, 102, 241, 0.22);
+        border-color: rgba(129, 140, 248, 0.5);
+        color: #f8fafc;
+      }
+
+      .toast-container {
+        left: 12px;
+        right: 12px;
+        max-width: none;
+        top: calc(10px + env(safe-area-inset-top));
+      }
+    }
+
+    @media (max-width: 600px) {
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .level-xp-box {
+        min-width: 0;
+        flex: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="confettiCanvas"></canvas>
+  <div class="toast-container" id="toastContainer"></div>
+
+  <div class="app-shell">
+    <!-- Top HUD Bar -->
+    <header class="hud-bar">
+      <div class="hud-brand">
+        <div class="brand-logo"><span class="bolt">⚡</span> CodeQuest</div>
+        <span class="rust-pill">Rust Powered</span>
+        <span class="cloud-pill" id="cloudBadge">🌐 Bulut</span>
+        <span class="offline-pill" id="offlineBadge">⚡ Çevrimdışı</span>
+      </div>
+
+      <div class="hud-stats">
+        <div class="level-xp-box">
+          <span class="level-badge" id="hudLevel">Junior</span>
+          <div class="xp-track-wrap">
+            <div class="xp-labels">
+              <span id="hudXpText">0 / 100 XP</span>
+              <span id="hudXpPct">0%</span>
+            </div>
+            <div class="xp-bar-bg">
+              <div class="xp-bar-fill" id="hudXpFill"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="streak-pill" id="hudStreak" title="En yüksek seri: 0">
+          🔥 <span id="hudStreakVal">0</span> Seri
+        </div>
+      </div>
+
+      <div class="hud-actions">
+        <button class="btn" id="btnInstall" type="button" title="Uygulamayı cihaza yükle">
+          📲 Yükle
+        </button>
+        <button class="btn" id="btnMobileConnect" type="button" title="Telefonla bağlan (QR)">
+          📱 Mobil
+        </button>
+        <button class="btn" id="btnBadges" type="button">
+          🏆 Rozetler <span class="badge-count" id="hudBadgeCount">0/0</span>
+        </button>
+        <button class="btn" id="btnAddLesson" type="button">
+          ➕ Ders Ekle
+        </button>
+        <button class="btn btn-danger-ghost" id="btnReset" type="button" title="Tüm ilerlemeyi sıfırla">
+          🔄 Sıfırla
+        </button>
+      </div>
+    </header>
+
+    <!-- Language Selector Strip -->
+    <nav class="lang-strip" id="langStrip" aria-label="Programlama Dilleri"></nav>
+
+    <!-- Main 2-Column Game Arena -->
+    <main class="arena-grid">
+      <!-- Left Panel: Lessons + Active Task -->
+      <section class="left-col">
+        <div class="panel">
+          <div class="panel-header">
+            <div class="panel-title">📚 Dersler ve Görevler</div>
+            <span class="meta-chip" id="langTaskSummary">0 / 0</span>
+          </div>
+          <div class="lesson-list" id="lessonList">
+            <div style="padding:16px;color:var(--text-secondary);">Yükleniyor...</div>
+          </div>
+        </div>
+
+        <div class="panel" id="taskDetailPanel">
+          <div class="panel-header">
+            <div class="panel-title">🎯 Aktif Görev</div>
+            <span class="stars" id="taskDifficulty"></span>
+          </div>
+          <div class="task-detail-body" id="taskDetailBody">
+            <div style="color:var(--text-secondary);">Başlamak için bir görev seç.</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Right Panel: Editor + Live Preview + Console -->
+      <section class="right-col">
+        <div class="panel editor-panel">
+          <div class="editor-toolbar">
+            <div class="editor-file-info">
+              <span class="editor-lang-dot" id="editorLangDot"></span>
+              <span class="editor-filename" id="editorFilename">main.code</span>
+              <span class="shortcut-hint">Ctrl + Enter</span>
+            </div>
+            <div style="display:flex;gap:8px;align-items:center;">
+              <button class="btn btn-sm" id="btnResetCode" type="button">↺ Kodu Sıfırla</button>
+            </div>
+          </div>
+
+          <div class="symbol-bar" id="symbolBar" aria-label="Hızlı Kod Sembolleri">
+            <button class="sym-btn" type="button" data-insert="  ">Tab</button>
+            <button class="sym-btn" type="button" data-insert="(">(</button>
+            <button class="sym-btn" type="button" data-insert=")">)</button>
+            <button class="sym-btn" type="button" data-insert="{">{</button>
+            <button class="sym-btn" type="button" data-insert="}">}</button>
+            <button class="sym-btn" type="button" data-insert="[">[</button>
+            <button class="sym-btn" type="button" data-insert="]">]</button>
+            <button class="sym-btn" type="button" data-insert=";">;</button>
+            <button class="sym-btn" type="button" data-insert="=">=</button>
+            <button class="sym-btn" type="button" data-insert="&quot;">"</button>
+            <button class="sym-btn" type="button" data-insert="'">'</button>
+            <button class="sym-btn" type="button" data-insert=":">:</button>
+            <button class="sym-btn" type="button" data-insert="_">_</button>
+            <button class="sym-btn" type="button" data-insert="&lt;">&lt;</button>
+            <button class="sym-btn" type="button" data-insert="&gt;">&gt;</button>
+          </div>
+
+          <div class="editor-wrap">
+            <div class="line-numbers" id="lineNumbers">1</div>
+            <textarea
+              id="codeEditor"
+              class="code-textarea"
+              spellcheck="false"
+              autocomplete="off"
+              autocapitalize="off"
+              placeholder="Kodunu buraya yaz..."
+            ></textarea>
+          </div>
+
+          <div class="editor-footer">
+            <div class="editor-footer-left">
+              <button class="btn btn-primary" id="btnRun" type="button">
+                ▶ Çalıştır ve Test Et
+              </button>
+            </div>
+            <div class="editor-footer-right">
+              <button class="btn" id="btnNextTask" type="button">
+                Sonraki Görev →
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Live HTML/CSS Preview (visible only when html_css is selected) -->
+        <div class="panel preview-panel" id="previewPanel">
+          <div class="panel-header">
+            <div class="panel-title">🌐 Canlı HTML / CSS Önizleme</div>
+            <button class="btn btn-sm" id="btnRefreshPreview" type="button">↻ Yenile</button>
+          </div>
+          <iframe
+            id="livePreviewFrame"
+            class="preview-frame"
+            sandbox="allow-scripts"
+            title="Canlı HTML/CSS Önizleme"
+          ></iframe>
+        </div>
+
+        <!-- Output & Test Console -->
+        <div class="panel output-panel">
+          <div class="panel-header">
+            <div class="panel-title">🖥️ Çıktı ve Test Konsolu</div>
+            <div class="console-meta" id="consoleMeta"></div>
+          </div>
+          <div class="console-body" id="consoleBody">
+            <div class="console-status">
+              <div class="console-status-msg">⚡ Kodunu yaz ve <strong>Çalıştır ve Test Et</strong> butonuna bas.</div>
+            </div>
+          </div>
+          <div class="editor-footer mobile-only-cta" style="justify-content:space-between;">
+            <button class="btn" id="btnBackToCode" type="button">💻 Koda Dön</button>
+            <button class="btn" id="btnNextTaskMobile" type="button">Sonraki Görev →</button>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar -->
+  <nav class="mobile-nav" id="mobileNav" aria-label="Mobil Gezinme">
+    <button class="mobile-nav-btn active" type="button" data-mobile-tab="task">
+      <span class="mnav-icon">📋</span>
+      <span>Görev</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-mobile-tab="code">
+      <span class="mnav-icon">💻</span>
+      <span>Kod</span>
+    </button>
+    <button class="mobile-nav-btn" type="button" data-mobile-tab="output">
+      <span class="mnav-icon">▶</span>
+      <span>Çıktı</span>
+    </button>
+  </nav>
+
+  <!-- Badges Modal -->
+  <div class="modal-backdrop" id="badgesModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">🏆 Başarım Rozetleri</div>
+        <button class="btn btn-sm" data-close-modal="badgesModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="badges-grid" id="badgesGrid"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Lesson Modal -->
+  <div class="modal-backdrop" id="addLessonModal" role="dialog" aria-modal="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="modal-title">➕ Yeni Ders / Görev Ekle</div>
+        <button class="btn btn-sm" data-close-modal="addLessonModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="tabs">
+          <button class="tab-btn active" id="tabForm" type="button">Form ile Ekle</button>
+          <button class="tab-btn" id="tabJson" type="button">JSON ile Ekle</button>
+        </div>
+
+        <form id="lessonForm" class="form-grid">
+          <div class="form-field">
+            <label for="fLang">Programlama Dili</label>
+            <select id="fLang" class="form-select" required></select>
+          </div>
+          <div class="form-field">
+            <label for="fDiff">Zorluk (1 - 5)</label>
+            <input id="fDiff" type="number" min="1" max="5" value="2" class="form-input" required />
+          </div>
+          <div class="form-field full">
+            <label for="fLessonTitle">Ders Başlığı</label>
+            <input id="fLessonTitle" type="text" class="form-input" placeholder="Örn: Özel Algoritma Pratiği" required />
+          </div>
+          <div class="form-field full">
+            <label for="fLessonDesc">Ders Açıklaması</label>
+            <input id="fLessonDesc" type="text" class="form-input" placeholder="Kısa ders açıklaması" required />
+          </div>
+
+          <div class="form-field">
+            <label for="fTaskTitle">Görev Başlığı</label>
+            <input id="fTaskTitle" type="text" class="form-input" placeholder="Örn: Çift Sayıları Topla" required />
+          </div>
+          <div class="form-field">
+            <label for="fTaskType">Görev Tipi</label>
+            <select id="fTaskType" class="form-select">
+              <option value="fill_blank">🧩 Boşluk Doldurma</option>
+              <option value="bug_hunt">🐛 Bug Avlama</option>
+              <option value="from_scratch" selected>🚀 Sıfırdan Yazma</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label for="fTaskXp">XP Ödülü</label>
+            <input id="fTaskXp" type="number" min="10" max="1000" step="5" value="50" class="form-input" required />
+          </div>
+          <div class="form-field">
+            <label for="fExpected">Beklenen Çıktı (Opsiyonel)</label>
+            <input id="fExpected" type="text" class="form-input" placeholder="Örn: Merhaba CodeQuest" />
+          </div>
+          <div class="form-field full">
+            <label for="fPrompt">Görev Açıklaması</label>
+            <textarea id="fPrompt" class="form-textarea" style="font-family:var(--font-sans);min-height:70px;" placeholder="Kullanıcının ne yapması gerektiğini yaz..." required></textarea>
+          </div>
+          <div class="form-field full">
+            <label for="fStarter">Başlangıç Kodu</label>
+            <textarea id="fStarter" class="form-textarea" placeholder="// Başlangıç kodu..."></textarea>
+          </div>
+          <div class="form-field">
+            <label for="fReqPatterns">Gerekli Kalıplar (virgülle ayır)</label>
+            <input id="fReqPatterns" type="text" class="form-input" placeholder="Örn: fn , println!" />
+          </div>
+          <div class="form-field">
+            <label for="fHints">İpuçları (her satıra bir ipucu)</label>
+            <textarea id="fHints" class="form-textarea" style="font-family:var(--font-sans);min-height:60px;" placeholder="İpucu 1&#10;İpucu 2"></textarea>
+          </div>
+        </form>
+
+        <div id="lessonJsonPane" style="display:none;flex-direction:column;gap:8px;">
+          <label for="fRawJson" style="font-size:12px;font-weight:700;color:var(--text-secondary);">Lesson JSON Objesi</label>
+          <textarea id="fRawJson" class="form-textarea" style="min-height:280px;"></textarea>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="addLessonModal" type="button">İptal</button>
+        <button class="btn btn-primary" id="btnSubmitLesson" type="button">💾 Dersi Kaydet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Install Guide Modal -->
+  <div class="modal-backdrop" id="installModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:480px;">
+      <div class="modal-header">
+        <div class="modal-title">📲 CodeQuest Uygulamasını Yükle</div>
+        <button class="btn btn-sm" data-close-modal="installModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);font-size:13.5px;">
+          CodeQuest'i ana ekranına ekleyip tam ekran ve çevrimdışı oynayabilirsin:
+        </p>
+        <div class="install-steps">
+          <div class="install-step">
+            <div class="install-step-title">🤖 Android (Chrome / Edge)</div>
+            <div class="install-step-desc">Menü (⋮) → <strong>Uygulamayı Yükle</strong> veya <strong>Ana Ekrana Ekle</strong></div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-title">🍎 iOS Safari</div>
+            <div class="install-step-desc">Alt menüden <strong>Paylaş</strong> ikonu → <strong>Ana Ekrana Ekle</strong></div>
+          </div>
+          <div class="install-step">
+            <div class="install-step-title">💻 PC (Chrome / Edge)</div>
+            <div class="install-step-desc">Adres çubuğunun sağındaki <strong>Yükle (⊕)</strong> ikonuna tıkla</div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-close-modal="installModal" type="button">Anladım</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Connect / QR Modal -->
+  <div class="modal-backdrop" id="mobileModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:460px;">
+      <div class="modal-header">
+        <div class="modal-title">📱 Telefondan Bağlan</div>
+        <button class="btn btn-sm" data-close-modal="mobileModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <div class="qr-box">
+          <p id="mobileModalDesc" style="color:var(--text-secondary);font-size:13px;">
+            Telefonun ve bilgisayarın aynı Wi-Fi ağındayken QR kodu tarat veya adresi aç:
+          </p>
+          <div class="qr-svg-wrap" id="mobileQrWrap">
+            <span style="color:#0f172a;font-weight:700;font-size:13px;padding:40px 20px;">QR hazırlanıyor...</span>
+          </div>
+          <div class="lan-url-row">
+            <div class="lan-url-text" id="mobileLanUrl">Yükleniyor...</div>
+            <button class="btn btn-primary btn-sm" id="btnCopyLanUrl" type="button">📋 Kopyala</button>
+          </div>
+          <div id="mobileNetHint" style="font-size:12px;color:var(--text-muted);"></div>
+          <div id="mobilePublicLinkBox" style="display:none;width:100%;margin-top:6px;padding-top:12px;border-top:1px solid var(--border);text-align:left;">
+            <div style="font-size:12px;font-weight:700;color:var(--text-secondary);margin-bottom:6px;">
+              🌍 Genel Ağ Linki (Başka şehirden paylaşım):
+            </div>
+            <div class="lan-url-row">
+              <a class="lan-url-text" id="mobilePublicUrl" href="https://sametq11.github.io/code-quest/" target="_blank" rel="noopener noreferrer" style="text-decoration:none;font-size:13.5px;">https://sametq11.github.io/code-quest/</a>
+              <button class="btn btn-sm" id="btnCopyPublicUrl" type="button">📋 Kopyala</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="mobileModal" type="button">Kapat</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Reset Confirmation Modal -->
+  <div class="modal-backdrop" id="resetModal" role="dialog" aria-modal="true">
+    <div class="modal-card" style="max-width:420px;">
+      <div class="modal-header">
+        <div class="modal-title">🔄 İlerlemeyi Sıfırla</div>
+        <button class="btn btn-sm" data-close-modal="resetModal" type="button">✕</button>
+      </div>
+      <div class="modal-body">
+        <p style="color:var(--text-secondary);">
+          Tüm XP, seviye, seri, tamamlanan görevler ve açılan rozetler sıfırlanacak. Devam etmek istiyor musun?
+        </p>
+      </div>
+      <div class="modal-footer">
+        <button class="btn" data-close-modal="resetModal" type="button">Vazgeç</button>
+        <button class="btn btn-primary" id="btnConfirmReset" style="background:linear-gradient(135deg,#ef4444,#dc2626);border-color:#f87171;" type="button">
+          Evet, Sıfırla
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (() => {
+      'use strict';
+
+      let cloudMode = false;
+      const CLOUD_PROGRESS_KEY = 'codequest_cloud_progress';
+      const CLOUD_LESSONS_KEY = 'codequest_cloud_lessons';
+      const PUBLIC_CLOUD_URL = 'https://sametq11.github.io/code-quest/';
+
+      const state = {
+        languages: [],
+        lessons: [],
+        progress: {
+          xp: 0,
+          level: 'Junior',
+          next_level_xp: 100,
+          streak: 0,
+          max_streak: 0,
+          completed_tasks: [],
+          badges: []
+        },
+        runtimes: {},
+        selectedLanguage: null,
+        selectedTaskId: null,
+        revealedHints: 0,
+        drafts: {}, // taskId -> code
+        running: false,
+        lastRunPassed: false,
+        lessonModalMode: 'form',
+        offline: !navigator.onLine,
+        mobileTab: 'task',
+        deferredInstallPrompt: null,
+        lastLanUrl: ''
+      };
+
+      const FILE_EXTENSIONS = {
+        python: 'main.py',
+        javascript: 'main.js',
+        typescript: 'main.ts',
+        rust: 'main.rs',
+        go: 'main.go',
+        c: 'main.c',
+        cpp: 'main.cpp',
+        java: 'Main.java',
+        csharp: 'Program.cs',
+        sql: 'query.sql',
+        html_css: 'index.html',
+        html: 'index.html',
+        bash: 'script.sh',
+        lua: 'main.lua',
+        php: 'index.php',
+        ruby: 'main.rb'
+      };
+
+      // DOM refs
+      const els = {
+        hudLevel: document.getElementById('hudLevel'),
+        hudXpText: document.getElementById('hudXpText'),
+        hudXpPct: document.getElementById('hudXpPct'),
+        hudXpFill: document.getElementById('hudXpFill'),
+        hudStreak: document.getElementById('hudStreak'),
+        hudStreakVal: document.getElementById('hudStreakVal'),
+        hudBadgeCount: document.getElementById('hudBadgeCount'),
+        cloudBadge: document.getElementById('cloudBadge'),
+        offlineBadge: document.getElementById('offlineBadge'),
+        btnInstall: document.getElementById('btnInstall'),
+        btnMobileConnect: document.getElementById('btnMobileConnect'),
+        langStrip: document.getElementById('langStrip'),
+        langTaskSummary: document.getElementById('langTaskSummary'),
+        lessonList: document.getElementById('lessonList'),
+        taskDifficulty: document.getElementById('taskDifficulty'),
+        taskDetailBody: document.getElementById('taskDetailBody'),
+        editorLangDot: document.getElementById('editorLangDot'),
+        editorFilename: document.getElementById('editorFilename'),
+        symbolBar: document.getElementById('symbolBar'),
+        lineNumbers: document.getElementById('lineNumbers'),
+        codeEditor: document.getElementById('codeEditor'),
+        btnRun: document.getElementById('btnRun'),
+        btnNextTask: document.getElementById('btnNextTask'),
+        btnNextTaskMobile: document.getElementById('btnNextTaskMobile'),
+        btnBackToCode: document.getElementById('btnBackToCode'),
+        btnResetCode: document.getElementById('btnResetCode'),
+        previewPanel: document.getElementById('previewPanel'),
+        livePreviewFrame: document.getElementById('livePreviewFrame'),
+        btnRefreshPreview: document.getElementById('btnRefreshPreview'),
+        consoleMeta: document.getElementById('consoleMeta'),
+        consoleBody: document.getElementById('consoleBody'),
+        mobileNav: document.getElementById('mobileNav'),
+        toastContainer: document.getElementById('toastContainer'),
+        badgesModal: document.getElementById('badgesModal'),
+        badgesGrid: document.getElementById('badgesGrid'),
+        addLessonModal: document.getElementById('addLessonModal'),
+        installModal: document.getElementById('installModal'),
+        mobileModal: document.getElementById('mobileModal'),
+        mobileModalDesc: document.getElementById('mobileModalDesc'),
+        mobileQrWrap: document.getElementById('mobileQrWrap'),
+        mobileLanUrl: document.getElementById('mobileLanUrl'),
+        btnCopyLanUrl: document.getElementById('btnCopyLanUrl'),
+        mobileNetHint: document.getElementById('mobileNetHint'),
+        mobilePublicLinkBox: document.getElementById('mobilePublicLinkBox'),
+        btnCopyPublicUrl: document.getElementById('btnCopyPublicUrl'),
+        resetModal: document.getElementById('resetModal'),
+        btnBadges: document.getElementById('btnBadges'),
+        btnAddLesson: document.getElementById('btnAddLesson'),
+        btnReset: document.getElementById('btnReset'),
+        btnConfirmReset: document.getElementById('btnConfirmReset'),
+        tabForm: document.getElementById('tabForm'),
+        tabJson: document.getElementById('tabJson'),
+        lessonForm: document.getElementById('lessonForm'),
+        lessonJsonPane: document.getElementById('lessonJsonPane'),
+        fLang: document.getElementById('fLang'),
+        fRawJson: document.getElementById('fRawJson'),
+        btnSubmitLesson: document.getElementById('btnSubmitLesson')
+      };
+
+      // Offline & Cloud cache/status helpers
+      const CACHE_KEY = 'codequest_cached_state';
+
+      function setCloudMode(isCloud) {
+        cloudMode = Boolean(isCloud);
+        if (els.cloudBadge) {
+          els.cloudBadge.classList.toggle('visible', cloudMode && !state.offline);
+        }
+      }
+
+      function setOfflineMode(isOffline) {
+        state.offline = Boolean(isOffline);
+        if (els.offlineBadge) {
+          els.offlineBadge.classList.toggle('visible', state.offline);
+        }
+        if (els.cloudBadge) {
+          els.cloudBadge.classList.toggle('visible', cloudMode && !state.offline);
+        }
+      }
+
+      function saveCloudProgress(progress) {
+        try {
+          localStorage.setItem(CLOUD_PROGRESS_KEY, JSON.stringify(progress));
+        } catch (_) {}
+      }
+
+      function loadCloudProgress() {
+        try {
+          const raw = localStorage.getItem(CLOUD_PROGRESS_KEY);
+          return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function loadCloudLessons() {
+        try {
+          const raw = localStorage.getItem(CLOUD_LESSONS_KEY);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch (_) {
+          return [];
+        }
+      }
+
+      function saveCloudLessons(lessons) {
+        try {
+          localStorage.setItem(CLOUD_LESSONS_KEY, JSON.stringify(lessons));
+        } catch (_) {}
+      }
+
+      function saveCachedState() {
+        try {
+          localStorage.setItem(CACHE_KEY, JSON.stringify({
+            languages: state.languages,
+            lessons: state.lessons,
+            progress: state.progress,
+            runtimes: state.runtimes
+          }));
+        } catch (_) {}
+      }
+
+      function loadCachedState() {
+        try {
+          const raw = localStorage.getItem(CACHE_KEY);
+          if (!raw) return null;
+          return JSON.parse(raw);
+        } catch (_) {
+          return null;
+        }
+      }
+
+      function isMobileViewport() {
+        return window.matchMedia('(max-width: 860px)').matches;
+      }
+
+      function setMobileTab(tab) {
+        state.mobileTab = tab;
+        document.body.dataset.mobileTab = tab;
+        if (els.mobileNav) {
+          els.mobileNav.querySelectorAll('.mobile-nav-btn').forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.mobileTab === tab);
+          });
+        }
+        if (tab === 'code') {
+          updateLineNumbers();
+        } else if (tab === 'output') {
+          updateLivePreview(true);
+        }
+      }
+
+      function insertAtCursor(text) {
+        const el = els.codeEditor;
+        const start = el.selectionStart ?? el.value.length;
+        const end = el.selectionEnd ?? el.value.length;
+        el.value = el.value.substring(0, start) + text + el.value.substring(end);
+        const nextPos = start + text.length;
+        el.selectionStart = el.selectionEnd = nextPos;
+        el.focus();
+        el.dispatchEvent(new Event('input'));
+      }
+
+      // Pure Offline ISO 18004 QR Code Generator (Version 1-4, Byte Mode, ECC-L)
+      function generateQrSvg(text) {
+        const bytes = Array.from(new TextEncoder().encode(String(text || '')));
+        const VERSIONS = [
+          { v: 1, size: 21, dataCW: 19, ecCW: 7, align: null },
+          { v: 2, size: 25, dataCW: 34, ecCW: 10, align: 18 },
+          { v: 3, size: 29, dataCW: 55, ecCW: 15, align: 22 },
+          { v: 4, size: 33, dataCW: 80, ecCW: 20, align: 26 }
+        ];
+        const ver = VERSIONS.find(cfg => bytes.length + 2 <= cfg.dataCW);
+        if (!ver) return null;
+
+        // GF(256) tables (primitive poly 0x11d)
+        const gfExp = new Uint8Array(512);
+        const gfLog = new Uint8Array(256);
+        let x = 1;
+        for (let i = 0; i < 255; i++) {
+          gfExp[i] = x;
+          gfLog[x] = i;
+          x <<= 1;
+          if (x & 0x100) x ^= 0x11d;
+        }
+        for (let i = 255; i < 512; i++) gfExp[i] = gfExp[i - 255];
+
+        const gfMul = (a, b) => (a === 0 || b === 0) ? 0 : gfExp[gfLog[a] + gfLog[b]];
+
+        function rsGeneratorPoly(deg) {
+          let poly = [1];
+          for (let i = 0; i < deg; i++) {
+            const next = new Array(poly.length + 1).fill(0);
+            const root = gfExp[i];
+            for (let j = 0; j < poly.length; j++) {
+              next[j] ^= poly[j];
+              next[j + 1] ^= gfMul(poly[j], root);
+            }
+            poly = next;
+          }
+          return poly;
+        }
+
+        function rsEncode(data, ecCount) {
+          const gen = rsGeneratorPoly(ecCount);
+          const rem = new Uint8Array(ecCount);
+          for (let i = 0; i < data.length; i++) {
+            const factor = data[i] ^ rem[0];
+            for (let j = 0; j < ecCount - 1; j++) {
+              rem[j] = rem[j + 1] ^ gfMul(gen[j + 1], factor);
+            }
+            rem[ecCount - 1] = gfMul(gen[ecCount], factor);
+          }
+          return Array.from(rem);
+        }
+
+        // Encode bitstream: mode(0100) + len(8) + bytes + terminator + pad
+        const bits = [];
+        const pushBits = (val, len) => {
+          for (let i = len - 1; i >= 0; i--) bits.push((val >>> i) & 1);
+        };
+        pushBits(0b0100, 4);
+        pushBits(bytes.length, 8);
+        for (const b of bytes) pushBits(b, 8);
+
+        const maxDataBits = ver.dataCW * 8;
+        const termLen = Math.min(4, maxDataBits - bits.length);
+        for (let i = 0; i < termLen; i++) bits.push(0);
+        while (bits.length % 8 !== 0) bits.push(0);
+
+        const dataCW = [];
+        for (let i = 0; i < bits.length; i += 8) {
+          let byteVal = 0;
+          for (let j = 0; j < 8; j++) byteVal = (byteVal << 1) | bits[i + j];
+          dataCW.push(byteVal);
+        }
+        const padBytes = [0xec, 0x11];
+        let padIdx = 0;
+        while (dataCW.length < ver.dataCW) {
+          dataCW.push(padBytes[padIdx % 2]);
+          padIdx++;
+        }
+
+        const ecCW = rsEncode(dataCW, ver.ecCW);
+        const allCW = dataCW.concat(ecCW);
+        const allBits = [];
+        for (const cw of allCW) {
+          for (let i = 7; i >= 0; i--) allBits.push((cw >>> i) & 1);
+        }
+
+        // Build base matrix with function patterns
+        const size = ver.size;
+        const base = Array.from({ length: size }, () => new Int8Array(size).fill(-1));
+        const reserved = Array.from({ length: size }, () => new Uint8Array(size));
+
+        const setFunc = (r, c, v) => {
+          if (r < 0 || c < 0 || r >= size || c >= size) return;
+          base[r][c] = v ? 1 : 0;
+          reserved[r][c] = 1;
+        };
+
+        const drawFinder = (top, left) => {
+          for (let r = -1; r <= 7; r++) {
+            for (let c = -1; c <= 7; c++) {
+              const rr = top + r, cc = left + c;
+              if (rr < 0 || cc < 0 || rr >= size || cc >= size) continue;
+              const inOuter = r >= 0 && r <= 6 && c >= 0 && c <= 6;
+              const isBorder = r === 0 || r === 6 || c === 0 || c === 6;
+              const isCore = r >= 2 && r <= 4 && c >= 2 && c <= 4;
+              setFunc(rr, cc, inOuter && (isBorder || isCore));
+            }
+          }
+        };
+
+        drawFinder(0, 0);
+        drawFinder(0, size - 7);
+        drawFinder(size - 7, 0);
+
+        if (ver.align !== null) {
+          const ar = ver.align, ac = ver.align;
+          for (let r = -2; r <= 2; r++) {
+            for (let c = -2; c <= 2; c++) {
+              const dist = Math.max(Math.abs(r), Math.abs(c));
+              setFunc(ar + r, ac + c, dist !== 1);
+            }
+          }
+        }
+
+        for (let i = 8; i < size - 8; i++) {
+          setFunc(6, i, i % 2 === 0);
+          setFunc(i, 6, i % 2 === 0);
+        }
+
+        // Dark module
+        setFunc(size - 8, 8, 1);
+
+        // Reserve format info cells
+        for (let i = 0; i <= 8; i++) {
+          if (!reserved[8][i]) reserved[8][i] = 1;
+          if (!reserved[i][8]) reserved[i][8] = 1;
+        }
+        for (let i = size - 7; i < size; i++) reserved[i][8] = 1;
+        for (let i = size - 8; i < size; i++) reserved[8][i] = 1;
+
+        // Place data bits in zigzag
+        let bitPtr = 0;
+        let up = true;
+        for (let col = size - 1; col > 0; col -= 2) {
+          if (col === 6) col--;
+          for (let step = 0; step < size; step++) {
+            const row = up ? size - 1 - step : step;
+            for (let dx = 0; dx < 2; dx++) {
+              const c = col - dx;
+              if (!reserved[row][c]) {
+                base[row][c] = bitPtr < allBits.length ? allBits[bitPtr++] : 0;
+              }
+            }
+          }
+          up = !up;
+        }
+
+        const maskFn = [
+          (r, c) => (r + c) % 2 === 0,
+          (r, c) => r % 2 === 0,
+          (r, c) => c % 3 === 0,
+          (r, c) => (r + c) % 3 === 0,
+          (r, c) => (Math.floor(r / 2) + Math.floor(c / 3)) % 2 === 0,
+          (r, c) => ((r * c) % 2) + ((r * c) % 3) === 0,
+          (r, c) => (((r * c) % 2) + ((r * c) % 3)) % 2 === 0,
+          (r, c) => (((r + c) % 2) + ((r * c) % 3)) % 2 === 0
+        ];
+
+        function formatBitsForMask(maskIdx) {
+          const data = (0b01 << 3) | maskIdx; // ECC Level L = 01
+          let rem = data << 10;
+          const poly = 0x537;
+          for (let i = 14; i >= 10; i--) {
+            if ((rem >>> i) & 1) rem ^= poly << (i - 10);
+          }
+          return ((data << 10) | rem) ^ 0x5412;
+        }
+
+        function applyMaskAndFormat(maskIdx) {
+          const mat = base.map(row => Int8Array.from(row));
+          const fn = maskFn[maskIdx];
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) {
+              if (!reserved[r][c] && fn(r, c)) {
+                mat[r][c] ^= 1;
+              }
+            }
+          }
+          const fmt = formatBitsForMask(maskIdx);
+          const coords1 = [
+            [8, 0], [8, 1], [8, 2], [8, 3], [8, 4], [8, 5], [8, 7], [8, 8],
+            [7, 8], [5, 8], [4, 8], [3, 8], [2, 8], [1, 8], [0, 8]
+          ];
+          for (let i = 0; i < 15; i++) {
+            const bit = (fmt >>> (14 - i)) & 1;
+            const [r1, c1] = coords1[i];
+            mat[r1][c1] = bit;
+            if (i < 7) {
+              mat[size - 1 - i][8] = bit;
+            } else {
+              mat[8][size - 15 + i] = bit;
+            }
+          }
+          return mat;
+        }
+
+        function penaltyScore(mat) {
+          let score = 0;
+          for (let r = 0; r < size; r++) {
+            let run = 1;
+            for (let c = 1; c < size; c++) {
+              if (mat[r][c] === mat[r][c - 1]) {
+                run++;
+                if (run === 5) score += 3;
+                else if (run > 5) score += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          for (let c = 0; c < size; c++) {
+            let run = 1;
+            for (let r = 1; r < size; r++) {
+              if (mat[r][c] === mat[r - 1][c]) {
+                run++;
+                if (run === 5) score += 3;
+                else if (run > 5) score += 1;
+              } else {
+                run = 1;
+              }
+            }
+          }
+          for (let r = 0; r < size - 1; r++) {
+            for (let c = 0; c < size - 1; c++) {
+              const v = mat[r][c];
+              if (v === mat[r][c + 1] && v === mat[r + 1][c] && v === mat[r + 1][c + 1]) {
+                score += 3;
+              }
+            }
+          }
+          let dark = 0;
+          for (let r = 0; r < size; r++) {
+            for (let c = 0; c < size; c++) dark += mat[r][c];
+          }
+          const pct = (dark * 100) / (size * size);
+          score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+          return score;
+        }
+
+        let bestMat = null;
+        let bestScore = Infinity;
+        for (let m = 0; m < 8; m++) {
+          const mat = applyMaskAndFormat(m);
+          const sc = penaltyScore(mat);
+          if (sc < bestScore) {
+            bestScore = sc;
+            bestMat = mat;
+          }
+        }
+
+        const quiet = 4;
+        const dim = size + quiet * 2;
+        let d = '';
+        for (let r = 0; r < size; r++) {
+          for (let c = 0; c < size; c++) {
+            if (bestMat[r][c] === 1) {
+              d += `M${c + quiet},${r + quiet}h1v1h-1z`;
+            }
+          }
+        }
+        return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${dim} ${dim}" shape-rendering="crispEdges" role="img" aria-label="QR Kod"><rect width="${dim}" height="${dim}" fill="#ffffff"/><path d="${d}" fill="#0f172a"/></svg>`;
+      }
+
+      // Helpers
+      function escapeHtml(str) {
+        return String(str ?? '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;')
+          .replace(/'/g, '&#39;');
+      }
+
+      function formatPrompt(text) {
+        const escaped = escapeHtml(text || '');
+        return escaped.replace(/`([^`]+)`/g, '<code>$1</code>');
+      }
+
+      function isRuntimeLive(lang) {
+        if (!lang) return false;
+        if (state.runtimes && typeof state.runtimes[lang.id] === 'boolean') {
+          return state.runtimes[lang.id];
+        }
+        return Boolean(lang.native_runtime);
+      }
+
+      function formatLevel(level) {
+        if (typeof level === 'string' && level.trim()) return level;
+        const num = Number(level);
+        if (num >= 4) return 'Architect';
+        if (num === 3) return 'Senior';
+        if (num === 2) return 'Mid';
+        return 'Junior';
+      }
+
+      function getTaskTypeInfo(taskType) {
+        const t = String(taskType || '').toLowerCase();
+        if (t.includes('fill') || t.includes('blank') || t.includes('bosluk') || t.includes('boşluk')) {
+          return { label: '🧩 Boşluk Doldurma', short: '🧩', cls: 'pill-type-fill' };
+        }
+        if (t.includes('bug') || t.includes('fix') || t.includes('debug')) {
+          return { label: '🐛 Bug Avlama', short: '🐛', cls: 'pill-type-bug' };
+        }
+        return { label: '🚀 Sıfırdan Yazma', short: '🚀', cls: 'pill-type-scratch' };
+      }
+
+      function renderStars(difficulty) {
+        let count = 1;
+        if (typeof difficulty === 'number') {
+          count = Math.max(1, Math.min(5, Math.round(difficulty)));
+        } else {
+          const d = String(difficulty || '').toLowerCase();
+          if (d.includes('kolay') || d.includes('easy') || d.includes('beginner')) count = 1;
+          else if (d.includes('orta') || d.includes('medium') || d.includes('inter')) count = 3;
+          else if (d.includes('zor') || d.includes('hard') || d.includes('adv')) count = 5;
+          else count = Math.max(1, Math.min(5, parseInt(d, 10) || 2));
+        }
+        return '★'.repeat(count) + '☆'.repeat(5 - count);
+      }
+
+      function getCompletedSet() {
+        return new Set(state.progress?.completed_tasks || []);
+      }
+
+      function getLessonsForLang(langId) {
+        return (state.lessons || []).filter(l => l.language === langId);
+      }
+
+      function getTasksForLang(langId) {
+        const list = [];
+        for (const lesson of getLessonsForLang(langId)) {
+          for (const task of (lesson.tasks || [])) {
+            list.push({ lesson, task });
+          }
+        }
+        return list;
+      }
+
+      function getActiveTaskEntry() {
+        if (!state.selectedLanguage) return null;
+        const entries = getTasksForLang(state.selectedLanguage);
+        return entries.find(e => e.task.id === state.selectedTaskId) || entries[0] || null;
+      }
+
+      function isHtmlCssLang(langId) {
+        const id = String(langId || '').toLowerCase();
+        return id === 'html_css' || id === 'html' || id === 'html-css';
+      }
+
+      // Line numbers sync
+      function updateLineNumbers() {
+        const lines = (els.codeEditor.value || '').split('\n').length;
+        let out = '';
+        for (let i = 1; i <= lines; i++) {
+          out += i + (i < lines ? '\n' : '');
+        }
+        els.lineNumbers.textContent = out;
+        els.lineNumbers.scrollTop = els.codeEditor.scrollTop;
+      }
+
+      // Live Preview
+      let previewTimer = null;
+      function updateLivePreview(immediate = false) {
+        const visible = isHtmlCssLang(state.selectedLanguage);
+        els.previewPanel.classList.toggle('visible', visible);
+        if (!visible) return;
+        const apply = () => {
+          els.livePreviewFrame.srcdoc = els.codeEditor.value || '';
+        };
+        if (immediate) {
+          clearTimeout(previewTimer);
+          apply();
+        } else {
+          clearTimeout(previewTimer);
+          previewTimer = setTimeout(apply, 160);
+        }
+      }
+
+      // Toast notifications
+      function showToast(type, icon, title, subtitle) {
+        const el = document.createElement('div');
+        el.className = `toast ${type}`;
+        el.innerHTML = `
+          <div class="toast-icon">${escapeHtml(icon)}</div>
+          <div>
+            <div class="toast-title">${escapeHtml(title)}</div>
+            ${subtitle ? `<div class="toast-sub">${escapeHtml(subtitle)}</div>` : ''}
+          </div>
+        `;
+        els.toastContainer.appendChild(el);
+        setTimeout(() => {
+          el.style.opacity = '0';
+          el.style.transform = 'translateX(20px)';
+          el.style.transition = 'all 0.25s ease';
+          setTimeout(() => el.remove(), 260);
+        }, 4200);
+      }
+
+      // Lightweight confetti burst on first pass
+      function fireConfetti() {
+        const canvas = document.getElementById('confettiCanvas');
+        const ctx = canvas.getContext('2d');
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const colors = ['#6366f1', '#10b981', '#38bdf8', '#fbbf24', '#f472b6', '#a855f7'];
+        const pieces = Array.from({ length: 65 }, () => ({
+          x: canvas.width * 0.5 + (Math.random() - 0.5) * 260,
+          y: canvas.height * 0.35 + (Math.random() - 0.5) * 80,
+          vx: (Math.random() - 0.5) * 11,
+          vy: -Math.random() * 9 - 3,
+          size: Math.random() * 6 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          rot: Math.random() * Math.PI * 2,
+          vrot: (Math.random() - 0.5) * 0.25,
+          life: 1
+        }));
+
+        let frame = 0;
+        function tick() {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+          let alive = false;
+          for (const p of pieces) {
+            if (p.life <= 0) continue;
+            alive = true;
+            p.x += p.vx;
+            p.y += p.vy;
+            p.vy += 0.28;
+            p.rot += p.vrot;
+            p.life -= 0.015;
+            ctx.save();
+            ctx.globalAlpha = Math.max(0, p.life);
+            ctx.translate(p.x, p.y);
+            ctx.rotate(p.rot);
+            ctx.fillStyle = p.color;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+            ctx.restore();
+          }
+          frame++;
+          if (alive && frame < 95) {
+            requestAnimationFrame(tick);
+          } else {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+          }
+        }
+        requestAnimationFrame(tick);
+      }
+
+      // Render HUD
+      function renderHud() {
+        const p = state.progress || {};
+        const xp = Number(p.xp || 0);
+        const nextXp = Math.max(1, Number(p.next_level_xp || 100));
+        const pct = Math.min(100, Math.round((xp / nextXp) * 100));
+
+        els.hudLevel.textContent = formatLevel(p.level);
+        els.hudXpText.textContent = `${xp} / ${nextXp} XP`;
+        els.hudXpPct.textContent = `${pct}%`;
+        els.hudXpFill.style.width = `${pct}%`;
+
+        els.hudStreakVal.textContent = p.streak || 0;
+        els.hudStreak.title = `En yüksek seri: ${p.max_streak || 0}`;
+
+        const badges = p.badges || [];
+        const unlocked = badges.filter(b => b.unlocked).length;
+        els.hudBadgeCount.textContent = `${unlocked}/${badges.length}`;
+      }
+
+      // Render Language Strip
+      function renderLanguages() {
+        const completed = getCompletedSet();
+        els.langStrip.innerHTML = '';
+
+        for (const lang of state.languages) {
+          const entries = getTasksForLang(lang.id);
+          const total = entries.length;
+          const done = entries.filter(e => completed.has(e.task.id)).length;
+          const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+          const live = isRuntimeLive(lang);
+          const active = lang.id === state.selectedLanguage;
+
+          const btn = document.createElement('button');
+          btn.type = 'button';
+          btn.className = `lang-chip${active ? ' active' : ''}`;
+          btn.style.setProperty('--chip-color', lang.color || '#6366f1');
+          btn.innerHTML = `
+            <div class="lang-chip-top">
+              <span class="lang-chip-name">${escapeHtml(lang.icon || '💻')} ${escapeHtml(lang.name)}</span>
+              <span class="lang-chip-progress">${done}/${total}</span>
+            </div>
+            <div class="lang-chip-meta">
+              <span class="runtime-tag ${live ? 'live' : 'practice'}">
+                <span class="runtime-dot"></span>${live ? 'Canlı' : 'Pratik'}
+              </span>
+              <span style="color:var(--text-muted);font-size:10.5px;">${escapeHtml(lang.category || '')}</span>
+            </div>
+            <div class="lang-mini-bar">
+              <div class="lang-mini-fill" style="width:${pct}%"></div>
+            </div>
+          `;
+          btn.addEventListener('click', () => selectLanguage(lang.id));
+          els.langStrip.appendChild(btn);
+        }
+
+        // Apply active language color to root CSS var
+        const activeLang = state.languages.find(l => l.id === state.selectedLanguage);
+        if (activeLang && activeLang.color) {
+          document.documentElement.style.setProperty('--lang-color', activeLang.color);
+        }
+      }
+
+      // Render Lessons & Tasks
+      function renderLessons() {
+        const lessons = getLessonsForLang(state.selectedLanguage);
+        const completed = getCompletedSet();
+        const allEntries = getTasksForLang(state.selectedLanguage);
+        const doneCount = allEntries.filter(e => completed.has(e.task.id)).length;
+        els.langTaskSummary.textContent = `${doneCount} / ${allEntries.length}`;
+
+        if (!lessons.length) {
+          els.lessonList.innerHTML = `<div style="padding:16px;color:var(--text-secondary);">Bu dil için henüz ders bulunmuyor. Üstteki <strong>➕ Ders Ekle</strong> butonuyla ekleyebilirsin.</div>`;
+          return;
+        }
+
+        els.lessonList.innerHTML = '';
+        for (const lesson of lessons) {
+          const group = document.createElement('div');
+          group.className = 'lesson-group';
+          group.innerHTML = `
+            <div class="lesson-group-header">
+              <div>
+                <div class="lesson-group-title">${escapeHtml(lesson.title)}</div>
+                ${lesson.description ? `<div class="lesson-group-desc">${escapeHtml(lesson.description)}</div>` : ''}
+              </div>
+              <span class="stars" title="Zorluk">${renderStars(lesson.difficulty)}</span>
+            </div>
+            <div class="task-items"></div>
+          `;
+
+          const listEl = group.querySelector('.task-items');
+          for (const task of (lesson.tasks || [])) {
+            const isDone = completed.has(task.id);
+            const isActive = task.id === state.selectedTaskId;
+            const typeInfo = getTaskTypeInfo(task.task_type);
+
+            const item = document.createElement('button');
+            item.type = 'button';
+            item.className = `task-item${isActive ? ' active' : ''}`;
+            item.innerHTML = `
+              <span class="task-item-left">
+                <span class="task-status-icon">${isDone ? '✅' : typeInfo.short}</span>
+                <span class="task-item-title">${escapeHtml(task.title)}</span>
+              </span>
+              <span class="task-item-xp">+${Number(task.xp || 0)} XP</span>
+            `;
+            item.addEventListener('click', () => selectTask(task.id));
+            listEl.appendChild(item);
+          }
+
+          els.lessonList.appendChild(group);
+        }
+      }
+
+      // Render Active Task Detail
+      function renderActiveTask() {
+        const entry = getActiveTaskEntry();
+        if (!entry) {
+          els.taskDifficulty.textContent = '';
+          els.taskDetailBody.innerHTML = `<div style="color:var(--text-secondary);">Seçili görev yok.</div>`;
+          els.codeEditor.value = '';
+          updateLineNumbers();
+          updateLivePreview(true);
+          return;
+        }
+
+        const { lesson, task } = entry;
+        const completed = getCompletedSet().has(task.id);
+        const typeInfo = getTaskTypeInfo(task.task_type);
+        const hints = Array.isArray(task.hints) ? task.hints : [];
+
+        els.taskDifficulty.textContent = renderStars(lesson.difficulty);
+
+        let hintsHtml = '';
+        if (hints.length > 0) {
+          const shown = hints.slice(0, state.revealedHints);
+          hintsHtml = `
+            <div class="hints-section">
+              <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;">
+                <button class="btn btn-sm" id="btnShowHint" type="button" ${state.revealedHints >= hints.length ? 'disabled' : ''}>
+                  💡 İpucu Göster (${state.revealedHints}/${hints.length})
+                </button>
+              </div>
+              ${shown.map((h, idx) => `<div class="hint-card"><strong>İpucu ${idx + 1}:</strong> ${formatPrompt(h)}</div>`).join('')}
+            </div>
+          `;
+        }
+
+        const expectedHtml = task.expected_output
+          ? `
+            <div class="expected-box">
+              <div class="expected-box-label">Beklenen Çıktı</div>
+              <pre>${escapeHtml(task.expected_output)}</pre>
+            </div>
+          `
+          : '';
+
+        els.taskDetailBody.innerHTML = `
+          <div class="task-badges-row">
+            <span class="pill ${typeInfo.cls}">${typeInfo.label}</span>
+            <span class="pill pill-xp">+${Number(task.xp || 0)} XP</span>
+            ${completed ? `<span class="pill pill-done">✅ Tamamlandı</span>` : ''}
+          </div>
+          <h2 class="task-title-main">${escapeHtml(task.title)}</h2>
+          <div class="task-prompt">${formatPrompt(task.prompt)}</div>
+          ${expectedHtml}
+          ${hintsHtml}
+          <div class="mobile-only-cta" style="margin-top:4px;">
+            <button class="btn btn-primary" id="btnGoToCodeMobile" type="button" style="width:100%;">💻 Kodu Yazmaya Geç →</button>
+          </div>
+        `;
+
+        const btnGoCode = document.getElementById('btnGoToCodeMobile');
+        if (btnGoCode) {
+          btnGoCode.addEventListener('click', () => {
+            setMobileTab('code');
+            els.codeEditor.focus();
+          });
+        }
+
+        const btnHint = document.getElementById('btnShowHint');
+        if (btnHint) {
+          btnHint.addEventListener('click', () => {
+            if (state.revealedHints < hints.length) {
+              state.revealedHints++;
+              renderActiveTask();
+            }
+          });
+        }
+
+        // Update Editor Header & Content
+        els.editorFilename.textContent = FILE_EXTENSIONS[state.selectedLanguage] || `main.${state.selectedLanguage}`;
+        const code = state.drafts[task.id] !== undefined ? state.drafts[task.id] : (task.starter_code || '');
+        els.codeEditor.value = code;
+        updateLineNumbers();
+        updateLivePreview(true);
+        updateNextButton();
+      }
+
+      function updateNextButton() {
+        const entries = getTasksForLang(state.selectedLanguage);
+        const idx = entries.findIndex(e => e.task.id === state.selectedTaskId);
+        const hasNext = idx >= 0 && idx < entries.length - 1;
+        els.btnNextTask.disabled = !hasNext;
+        els.btnNextTask.classList.toggle('btn-next-glow', Boolean(hasNext && state.lastRunPassed));
+        if (els.btnNextTaskMobile) {
+          els.btnNextTaskMobile.disabled = !hasNext;
+          els.btnNextTaskMobile.classList.toggle('btn-next-glow', Boolean(hasNext && state.lastRunPassed));
+        }
+      }
+
+      function renderConsoleIdle() {
+        els.consoleMeta.innerHTML = '';
+        els.consoleBody.innerHTML = `
+          <div class="console-status">
+            <div class="console-status-msg">⚡ Kodunu yaz ve <strong>Çalıştır ve Test Et</strong> butonuna bas.</div>
+          </div>
+        `;
+      }
+
+      function renderConsoleResult(res) {
+        const passed = Boolean(res.passed);
+        const modeRaw = String(res.mode || '').toLowerCase();
+        const modeLabel = modeRaw.includes('native') ? '⚡ Native' : (modeRaw ? `🔍 ${res.mode}` : '🔍 Doğrulayıcı');
+
+        const metaChips = [
+          `<span class="meta-chip">⏱ ${Number(res.execution_ms || 0)} ms</span>`,
+          `<span class="meta-chip">${escapeHtml(modeLabel)}</span>`
+        ];
+        if (res.xp_earned > 0 || res.bonus_xp > 0) {
+          const bonusTxt = res.bonus_xp > 0 ? ` (+${res.bonus_xp} bonus)` : '';
+          metaChips.push(`<span class="meta-chip" style="color:#6ee7b7;border-color:rgba(16,185,129,0.45);">+${res.xp_earned} XP${bonusTxt}</span>`);
+        }
+        els.consoleMeta.innerHTML = metaChips.join('');
+
+        let streams = '';
+        if (res.stdout && String(res.stdout).trim() !== '') {
+          streams += `
+            <div class="console-stream">
+              <div class="console-stream-label">stdout</div>
+              <pre>${escapeHtml(res.stdout)}</pre>
+            </div>
+          `;
+        }
+        if (res.stderr && String(res.stderr).trim() !== '') {
+          streams += `
+            <div class="console-stream err">
+              <div class="console-stream-label">stderr</div>
+              <pre>${escapeHtml(res.stderr)}</pre>
+            </div>
+          `;
+        }
+
+        const statusIcon = passed ? '✅' : '❌';
+        const fallbackMsg = passed ? 'Tebrikler! Görev başarıyla geçildi.' : 'Henüz tam değil, çıktıyı ve ipuçlarını kontrol et.';
+
+        els.consoleBody.innerHTML = `
+          <div class="console-status ${passed ? 'passed' : 'failed'}">
+            <div class="console-status-msg">${statusIcon} ${escapeHtml(res.feedback || fallbackMsg)}</div>
+          </div>
+          ${streams}
+        `;
+      }
+
+      // Selection Actions
+      function selectLanguage(langId) {
+        state.selectedLanguage = langId;
+        state.lastRunPassed = false;
+        const entries = getTasksForLang(langId);
+        const completed = getCompletedSet();
+        // Pick first uncompleted task in this language, else first task
+        const firstUnfinished = entries.find(e => !completed.has(e.task.id));
+        state.selectedTaskId = firstUnfinished ? firstUnfinished.task.id : (entries[0]?.task.id || null);
+        state.revealedHints = 0;
+
+        renderLanguages();
+        renderLessons();
+        renderActiveTask();
+        renderConsoleIdle();
+      }
+
+      function selectTask(taskId) {
+        state.selectedTaskId = taskId;
+        state.revealedHints = 0;
+        state.lastRunPassed = false;
+        renderLessons();
+        renderActiveTask();
+        renderConsoleIdle();
+      }
+
+      // API Calls
+      function applyLoadedData(data, preserveSelection) {
+        state.languages = data.languages || [];
+        state.lessons = data.lessons || [];
+        state.progress = data.progress || state.progress;
+        state.runtimes = data.runtimes || {};
+
+        // Populate language dropdown in Add Lesson modal
+        els.fLang.innerHTML = state.languages
+          .map(l => `<option value="${escapeHtml(l.id)}">${escapeHtml(l.icon || '')} ${escapeHtml(l.name)}</option>`)
+          .join('');
+
+        renderHud();
+
+        if (!preserveSelection || !state.languages.some(l => l.id === state.selectedLanguage)) {
+          const defaultLang = state.languages[0]?.id || null;
+          if (defaultLang) {
+            selectLanguage(defaultLang);
+          } else {
+            renderLanguages();
+            renderLessons();
+            renderActiveTask();
+          }
+        } else {
+          renderLanguages();
+          renderLessons();
+          renderActiveTask();
+        }
+      }
+
+      async function loadState(preserveSelection = false) {
+        try {
+          const resp = await fetch('./api/state');
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          const data = await resp.json();
+          setCloudMode(false);
+          setOfflineMode(false);
+          applyLoadedData(data, preserveSelection);
+          saveCachedState();
+          return;
+        } catch (_) {
+          // Local backend unavailable (e.g., Vercel static hosting) -> try /state.json
+        }
+
+        try {
+          const cloudResp = await fetch('./state.json');
+          if (!cloudResp.ok) throw new Error(`HTTP ${cloudResp.status}`);
+          const data = await cloudResp.json();
+
+          setCloudMode(true);
+          setOfflineMode(false);
+
+          const savedProgress = loadCloudProgress();
+          if (savedProgress && typeof savedProgress === 'object') {
+            data.progress = Object.assign({}, data.progress || {}, savedProgress);
+          }
+
+          const savedLessons = loadCloudLessons();
+          if (savedLessons.length > 0) {
+            const existingIds = new Set((data.lessons || []).map(l => l.id));
+            data.lessons = (data.lessons || []).concat(
+              savedLessons.filter(l => l && !existingIds.has(l.id))
+            );
+          }
+
+          const cloudRuntimes = {};
+          for (const lang of (data.languages || [])) {
+            const isJs = lang.id === 'javascript' || lang.id === 'js';
+            lang.native_runtime = isJs;
+            cloudRuntimes[lang.id] = isJs;
+          }
+          data.runtimes = cloudRuntimes;
+
+          applyLoadedData(data, preserveSelection);
+          saveCachedState();
+        } catch (err) {
+          setCloudMode(false);
+          const cached = loadCachedState();
+          if (cached && Array.isArray(cached.languages) && cached.languages.length > 0) {
+            setOfflineMode(true);
+            applyLoadedData(cached, preserveSelection);
+            showToast('badge', '⚡', 'Çevrimdışı Mod', 'Yerel önbellekten yüklendi. Kodlamaya devam edebilirsin.');
+          } else {
+            setOfflineMode(true);
+            els.consoleBody.innerHTML = `
+              <div class="console-status failed">
+                <div class="console-status-msg">❌ Sunucuya bağlanılamadı ve yerel yedek bulunamadı: ${escapeHtml(err.message)}</div>
+                <button class="btn btn-sm" onclick="location.reload()">Tekrar Dene</button>
+              </div>
+            `;
+          }
+        }
+      }
+
+      function computeOfflineLevel(xp) {
+        if (xp >= 1500) return { level: 'Architect', next: 3000 };
+        if (xp >= 700) return { level: 'Senior', next: 1500 };
+        if (xp >= 250) return { level: 'Mid', next: 700 };
+        return { level: 'Junior', next: 250 };
+      }
+
+      function applyOfflineProgress(task) {
+        const p = state.progress || {
+          xp: 0, level: 'Junior', next_level_xp: 100, streak: 0, max_streak: 0, completed_tasks: [], badges: []
+        };
+        if (!Array.isArray(p.completed_tasks)) p.completed_tasks = [];
+        if (!Array.isArray(p.badges)) p.badges = [];
+
+        const alreadyDone = p.completed_tasks.includes(task.id);
+        let xp_earned = 0;
+        let bonus_xp = 0;
+        const new_badges = [];
+
+        if (!alreadyDone) {
+          p.completed_tasks.push(task.id);
+          p.streak = Number(p.streak || 0) + 1;
+          p.max_streak = Math.max(Number(p.max_streak || 0), p.streak);
+          xp_earned = Number(task.xp || 50);
+          bonus_xp = p.streak >= 3 ? Math.min(50, p.streak * 5) : 0;
+          p.xp = Number(p.xp || 0) + xp_earned + bonus_xp;
+
+          const lv = computeOfflineLevel(p.xp);
+          p.level = lv.level;
+          p.next_level_xp = Math.max(Number(p.next_level_xp || 100), lv.next);
+
+          const doneCount = p.completed_tasks.length;
+          for (const b of p.badges) {
+            if (b.unlocked) continue;
+            const bid = String(b.id || '').toLowerCase();
+            if (
+              (doneCount >= 1 && (bid.includes('first') || bid.includes('ilk'))) ||
+              (doneCount >= 5 && bid.includes('5')) ||
+              (doneCount >= 10 && bid.includes('10')) ||
+              (p.streak >= 3 && (bid.includes('streak') || bid.includes('seri')))
+            ) {
+              b.unlocked = true;
+              new_badges.push(b);
+            }
+          }
+        }
+
+        state.progress = p;
+        saveCachedState();
+        if (cloudMode) {
+          saveCloudProgress(p);
+        }
+        return { progress: p, xp_earned, bonus_xp, new_badges };
+      }
+
+      function runClientFallback(entry, code) {
+        const task = entry.task;
+        const lang = String(state.selectedLanguage || '').toLowerCase();
+        const t0 = performance.now();
+        let stdout = '';
+        let stderr = '';
+        let passed = true;
+        const reasons = [];
+
+        const reqPatterns = Array.isArray(task.required_patterns) ? task.required_patterns : [];
+        const forbPatterns = Array.isArray(task.forbidden_patterns) ? task.forbidden_patterns : [];
+        const expected = String(task.expected_output || '').trim();
+
+        for (const pat of reqPatterns) {
+          if (pat && !code.includes(pat)) {
+            passed = false;
+            reasons.push(`Eksik kalıp: "${pat}"`);
+          }
+        }
+        for (const pat of forbPatterns) {
+          if (pat && code.includes(pat)) {
+            passed = false;
+            reasons.push(`Yasaklı kalıp kullanıldı: "${pat}"`);
+          }
+        }
+
+        let mode = cloudMode ? 'Bulut (Pratik)' : 'Çevrimdışı (Desen)';
+        if (lang === 'javascript' || lang === 'js') {
+          mode = cloudMode ? 'Tarayıcı (JS Canlı)' : 'Çevrimdışı (JS)';
+          const logs = [];
+          const fmtArg = (v) => {
+            if (typeof v === 'string') return v;
+            try { return JSON.stringify(v); } catch (_) { return String(v); }
+          };
+          const mockConsole = {
+            log: (...args) => logs.push(args.map(fmtArg).join(' ')),
+            info: (...args) => logs.push(args.map(fmtArg).join(' ')),
+            warn: (...args) => logs.push(args.map(fmtArg).join(' ')),
+            error: (...args) => { stderr += args.map(fmtArg).join(' ') + '\n'; }
+          };
+          try {
+            const fn = new Function('console', code);
+            fn(mockConsole);
+            stdout = logs.join('\n');
+            if (expected) {
+              const normOut = stdout.trim().replace(/\r\n/g, '\n');
+              const normExp = expected.replace(/\r\n/g, '\n');
+              if (normOut !== normExp) {
+                passed = false;
+                reasons.push(`Beklenen çıktı ile eşleşmedi.`);
+              }
+            }
+          } catch (e) {
+            passed = false;
+            stderr = (stderr ? stderr + '\n' : '') + (e && e.message ? e.message : String(e));
+            reasons.push('JavaScript çalışma hatası oluştu.');
+          }
+        } else {
+          if (!code.trim()) {
+            passed = false;
+            reasons.push('Kod alanı boş bırakılamaz.');
+          } else if (reqPatterns.length === 0 && code.trim() === String(task.starter_code || '').trim()) {
+            passed = false;
+            reasons.push('Başlangıç kodunu henüz değiştirmedin.');
+          }
+          if (passed && expected) {
+            stdout = cloudMode
+              ? `(Bulut doğrulama — kalıp kontrolü geçti)`
+              : `(Çevrimdışı doğrulama — yerel kalıp kontrolü geçti)`;
+          }
+        }
+
+        const execution_ms = Math.max(1, Math.round(performance.now() - t0));
+        let xp_earned = 0;
+        let bonus_xp = 0;
+        let new_badges = [];
+        let progress = state.progress;
+
+        if (passed) {
+          const upd = applyOfflineProgress(task);
+          progress = upd.progress;
+          xp_earned = upd.xp_earned;
+          bonus_xp = upd.bonus_xp;
+          new_badges = upd.new_badges;
+        } else if (state.progress) {
+          state.progress.streak = 0;
+          saveCachedState();
+          if (cloudMode) {
+            saveCloudProgress(state.progress);
+          }
+        }
+
+        return {
+          passed,
+          mode,
+          execution_ms,
+          stdout,
+          stderr,
+          xp_earned,
+          bonus_xp,
+          new_badges,
+          progress,
+          feedback: passed
+            ? (cloudMode ? 'Harika! Görevi başarıyla geçtin.' : 'Harika! Çevrimdışı doğrulamayı başarıyla geçtin.')
+            : (reasons.join(' • ') || 'Kontrollerden geçemedi, ipuçlarını incele.')
+        };
+      }
+
+      function handleRunResponse(res) {
+        if (res.progress) {
+          state.progress = res.progress;
+        }
+        state.lastRunPassed = Boolean(res.passed);
+        saveCachedState();
+
+        renderHud();
+        renderLanguages();
+        renderLessons();
+        renderActiveTask();
+        renderConsoleResult(res);
+
+        // Celebration & Toasts
+        if (res.passed && (res.xp_earned > 0 || res.bonus_xp > 0)) {
+          const totalXp = Number(res.xp_earned || 0) + Number(res.bonus_xp || 0);
+          const sub = res.bonus_xp > 0 ? `Görev +${res.xp_earned} XP, Seri Bonusu +${res.bonus_xp} XP` : 'Görev başarıyla tamamlandı!';
+          showToast('xp', '🎉', `+${totalXp} XP Kazanıldı!`, sub);
+          fireConfetti();
+        }
+
+        if (Array.isArray(res.new_badges) && res.new_badges.length > 0) {
+          const allBadges = state.progress?.badges || [];
+          for (const b of res.new_badges) {
+            const badgeObj = typeof b === 'string'
+              ? (allBadges.find(x => x.id === b) || { icon: '🏆', name: b, description: '' })
+              : b;
+            showToast(
+              'badge',
+              badgeObj.icon || '🏆',
+              `🏆 Yeni Rozet Kazanıldı: ${badgeObj.name || 'Rozet'}`,
+              badgeObj.description || ''
+            );
+          }
+        }
+
+        if (isMobileViewport()) {
+          setMobileTab('output');
+        }
+      }
+
+      async function runCode() {
+        if (state.running) return;
+        const entry = getActiveTaskEntry();
+        if (!entry) return;
+
+        state.running = true;
+        els.btnRun.disabled = true;
+        els.btnRun.innerHTML = `<span class="spinner"></span> Çalıştırılıyor...`;
+
+        const code = els.codeEditor.value;
+
+        try {
+          if (cloudMode) {
+            const cloudRes = runClientFallback(entry, code);
+            saveCloudProgress(cloudRes.progress || state.progress);
+            handleRunResponse(cloudRes);
+            return;
+          }
+
+          const resp = await fetch('/api/run', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              language: state.selectedLanguage,
+              code,
+              task_id: entry.task.id
+            })
+          });
+          if (!resp.ok) {
+            const txt = await resp.text();
+            throw new Error(txt || `HTTP ${resp.status}`);
+          }
+          const res = await resp.json();
+          setOfflineMode(false);
+          handleRunResponse(res);
+        } catch (err) {
+          // Network/offline fallback
+          setOfflineMode(true);
+          const offlineRes = runClientFallback(entry, code);
+          handleRunResponse(offlineRes);
+        } finally {
+          state.running = false;
+          els.btnRun.disabled = false;
+          els.btnRun.innerHTML = `▶ Çalıştır ve Test Et`;
+          updateNextButton();
+        }
+      }
+
+      // Modals
+      function openModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.add('open');
+      }
+
+      function closeModal(id) {
+        const el = document.getElementById(id);
+        if (el) el.classList.remove('open');
+      }
+
+      function renderBadgesModal() {
+        const badges = state.progress?.badges || [];
+        if (!badges.length) {
+          els.badgesGrid.innerHTML = `<div style="color:var(--text-secondary);">Henüz tanımlı rozet yok.</div>`;
+          return;
+        }
+        els.badgesGrid.innerHTML = badges.map(b => `
+          <div class="badge-card ${b.unlocked ? 'unlocked' : 'locked'}">
+            <div class="badge-card-top">
+              <span class="badge-card-icon">${escapeHtml(b.icon || '🏆')}</span>
+              <span class="badge-state">${b.unlocked ? 'Açıldı' : 'Kilitli'}</span>
+            </div>
+            <div class="badge-card-name">${escapeHtml(b.name)}</div>
+            <div class="badge-card-desc">${escapeHtml(b.description || '')}</div>
+          </div>
+        `).join('');
+      }
+
+      function buildDefaultLessonTemplate() {
+        const langId = state.selectedLanguage || state.languages[0]?.id || 'python';
+        const ts = Date.now().toString(36);
+        return JSON.stringify({
+          id: `custom_lesson_${ts}`,
+          language: langId,
+          title: 'Özel Ders',
+          description: 'Kendi eklediğim pratik dersi',
+          difficulty: 2,
+          tasks: [
+            {
+              id: `custom_task_${ts}`,
+              task_type: 'from_scratch',
+              title: 'Merhaba Yazdır',
+              prompt: 'Ekrana `Merhaba CodeQuest` yazdıran kodu yaz.',
+              starter_code: '# Kodunu buraya yaz\n',
+              expected_output: 'Merhaba CodeQuest',
+              required_patterns: [],
+              forbidden_patterns: [],
+              hints: ['Çıktı tam olarak Merhaba CodeQuest olmalı.'],
+              xp: 50
+            }
+          ]
+        }, null, 2);
+      }
+
+      async function submitLesson() {
+        let payload;
+        if (state.lessonModalMode === 'json') {
+          try {
+            payload = JSON.parse(els.fRawJson.value);
+          } catch (e) {
+            showToast('error', '⚠️', 'Geçersiz JSON', e.message);
+            return;
+          }
+        } else {
+          if (!els.lessonForm.reportValidity()) return;
+          const ts = Date.now().toString(36);
+          const lang = els.fLang.value;
+          const reqStr = document.getElementById('fReqPatterns').value.trim();
+          const hintsStr = document.getElementById('fHints').value.trim();
+          payload = {
+            id: `custom_${lang}_${ts}`,
+            language: lang,
+            title: document.getElementById('fLessonTitle').value.trim(),
+            description: document.getElementById('fLessonDesc').value.trim(),
+            difficulty: Number(document.getElementById('fDiff').value) || 2,
+            tasks: [
+              {
+                id: `task_${lang}_${ts}`,
+                task_type: document.getElementById('fTaskType').value,
+                title: document.getElementById('fTaskTitle').value.trim(),
+                prompt: document.getElementById('fPrompt').value.trim(),
+                starter_code: document.getElementById('fStarter').value,
+                expected_output: document.getElementById('fExpected').value.trim(),
+                required_patterns: reqStr ? reqStr.split(',').map(s => s.trim()).filter(Boolean) : [],
+                forbidden_patterns: [],
+                hints: hintsStr ? hintsStr.split('\n').map(s => s.trim()).filter(Boolean) : [],
+                xp: Number(document.getElementById('fTaskXp').value) || 50
+              }
+            ]
+          };
+        }
+
+        els.btnSubmitLesson.disabled = true;
+        try {
+          if (cloudMode) {
+            const savedLessons = loadCloudLessons();
+            savedLessons.push(payload);
+            saveCloudLessons(savedLessons);
+            state.lessons.push(payload);
+            saveCachedState();
+            closeModal('addLessonModal');
+            els.lessonForm.reset();
+            showToast('xp', '✅', 'Yeni Ders Eklendi!', payload.title || 'Ders tarayıcıya kaydedildi.');
+            if (payload.language) {
+              state.selectedLanguage = payload.language;
+              const newTaskId = payload.tasks?.[0]?.id;
+              if (newTaskId) state.selectedTaskId = newTaskId;
+            }
+            renderLanguages();
+            renderLessons();
+            renderActiveTask();
+            return;
+          }
+
+          const resp = await fetch('/api/lessons', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          if (!resp.ok) {
+            const txt = await resp.text();
+            throw new Error(txt || `HTTP ${resp.status}`);
+          }
+          closeModal('addLessonModal');
+          els.lessonForm.reset();
+          showToast('xp', '✅', 'Yeni Ders Eklendi!', payload.title || 'Ders kaydedildi.');
+          await loadState(true);
+          if (payload.language) {
+            state.selectedLanguage = payload.language;
+            const newTaskId = payload.tasks?.[0]?.id;
+            if (newTaskId) state.selectedTaskId = newTaskId;
+            renderLanguages();
+            renderLessons();
+            renderActiveTask();
+          }
+        } catch (err) {
+          showToast('error', '⚠️', 'Ders Eklenemedi', err.message);
+        } finally {
+          els.btnSubmitLesson.disabled = false;
+        }
+      }
+
+      async function confirmResetProgress() {
+        els.btnConfirmReset.disabled = true;
+        try {
+          if (cloudMode) {
+            try { localStorage.removeItem(CLOUD_PROGRESS_KEY); } catch (_) {}
+            state.drafts = {};
+            state.lastRunPassed = false;
+            closeModal('resetModal');
+            showToast('xp', '🔄', 'İlerleme Sıfırlandı', 'Yeni bir başlangıç yapmaya hazırsın!');
+            await loadState(true);
+            renderConsoleIdle();
+            return;
+          }
+
+          const resp = await fetch('/api/reset', { method: 'POST' });
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+          state.drafts = {};
+          state.lastRunPassed = false;
+          closeModal('resetModal');
+          showToast('xp', '🔄', 'İlerleme Sıfırlandı', 'Yeni bir başlangıç yapmaya hazırsın!');
+          await loadState(true);
+          renderConsoleIdle();
+        } catch (err) {
+          showToast('error', '⚠️', 'Sıfırlama Hatası', err.message);
+        } finally {
+          els.btnConfirmReset.disabled = false;
+        }
+      }
+
+      // Event Wiring
+      els.codeEditor.addEventListener('input', () => {
+        if (state.selectedTaskId) {
+          state.drafts[state.selectedTaskId] = els.codeEditor.value;
+        }
+        updateLineNumbers();
+        updateLivePreview(false);
+      });
+
+      els.codeEditor.addEventListener('scroll', () => {
+        els.lineNumbers.scrollTop = els.codeEditor.scrollTop;
+      });
+
+      els.codeEditor.addEventListener('keydown', (e) => {
+        // Tab -> 2 spaces
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const el = els.codeEditor;
+          const start = el.selectionStart;
+          const end = el.selectionEnd;
+          if (!e.shiftKey) {
+            el.value = el.value.substring(0, start) + '  ' + el.value.substring(end);
+            el.selectionStart = el.selectionEnd = start + 2;
+          } else {
+            const before = el.value.substring(0, start);
+            if (before.endsWith('  ')) {
+              el.value = before.slice(0, -2) + el.value.substring(end);
+              el.selectionStart = el.selectionEnd = start - 2;
+            }
+          }
+          el.dispatchEvent(new Event('input'));
+        }
+        // Ctrl+Enter or Cmd+Enter -> Run
+        if ((e.ctrlKey || e.metaKey) && e.key === 'Enter') {
+          e.preventDefault();
+          runCode();
+        }
+      });
+
+      els.btnRun.addEventListener('click', runCode);
+
+      els.btnResetCode.addEventListener('click', () => {
+        const entry = getActiveTaskEntry();
+        if (!entry) return;
+        delete state.drafts[entry.task.id];
+        els.codeEditor.value = entry.task.starter_code || '';
+        updateLineNumbers();
+        updateLivePreview(true);
+      });
+
+      function goToNextTask() {
+        const entries = getTasksForLang(state.selectedLanguage);
+        const idx = entries.findIndex(e => e.task.id === state.selectedTaskId);
+        if (idx >= 0 && idx < entries.length - 1) {
+          selectTask(entries[idx + 1].task.id);
+          if (isMobileViewport()) {
+            setMobileTab('task');
+          }
+        }
+      }
+
+      els.btnNextTask.addEventListener('click', goToNextTask);
+      if (els.btnNextTaskMobile) {
+        els.btnNextTaskMobile.addEventListener('click', goToNextTask);
+      }
+      if (els.btnBackToCode) {
+        els.btnBackToCode.addEventListener('click', () => {
+          setMobileTab('code');
+          els.codeEditor.focus();
+        });
+      }
+
+      // Touch Symbol Bar
+      if (els.symbolBar) {
+        els.symbolBar.addEventListener('mousedown', (e) => {
+          if (e.target.closest('.sym-btn')) e.preventDefault();
+        });
+        els.symbolBar.addEventListener('click', (e) => {
+          const btn = e.target.closest('.sym-btn');
+          if (!btn) return;
+          const ins = btn.getAttribute('data-insert');
+          if (ins !== null) insertAtCursor(ins);
+        });
+      }
+
+      // Mobile Bottom Nav
+      if (els.mobileNav) {
+        els.mobileNav.addEventListener('click', (e) => {
+          const btn = e.target.closest('.mobile-nav-btn');
+          if (!btn) return;
+          setMobileTab(btn.dataset.mobileTab || 'task');
+        });
+      }
+
+      // PWA Install Prompt
+      window.addEventListener('beforeinstallprompt', (e) => {
+        e.preventDefault();
+        state.deferredInstallPrompt = e;
+      });
+
+      window.addEventListener('appinstalled', () => {
+        state.deferredInstallPrompt = null;
+        showToast('xp', '📲', 'CodeQuest Yüklendi!', 'Artık ana ekranından tek tıkla açabilirsin.');
+      });
+
+      if (els.btnInstall) {
+        els.btnInstall.addEventListener('click', async () => {
+          if (state.deferredInstallPrompt) {
+            try {
+              state.deferredInstallPrompt.prompt();
+              const choice = await state.deferredInstallPrompt.userChoice;
+              if (choice && choice.outcome === 'accepted') {
+                state.deferredInstallPrompt = null;
+              }
+            } catch (_) {
+              openModal('installModal');
+            }
+          } else {
+            openModal('installModal');
+          }
+        });
+      }
+
+      async function copyTextToClipboard(text) {
+        if (!text) return;
+        try {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            await navigator.clipboard.writeText(text);
+          } else {
+            const ta = document.createElement('textarea');
+            ta.value = text;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            document.execCommand('copy');
+            ta.remove();
+          }
+          showToast('xp', '📋', 'Adres Kopyalandı', text);
+        } catch (_) {
+          showToast('error', '⚠️', 'Kopyalanamadı', 'Adresi manuel seçip kopyalayabilirsin.');
+        }
+      }
+
+      // Mobile Connect Modal + QR Code
+      async function openMobileConnectModal() {
+        openModal('mobileModal');
+        els.mobileLanUrl.textContent = 'Ağ adresi alınıyor...';
+        els.mobileNetHint.textContent = '';
+        els.mobileQrWrap.style.display = 'inline-flex';
+        els.mobileQrWrap.innerHTML = `<span style="color:#0f172a;font-weight:700;font-size:13px;padding:40px 20px;">QR hazırlanıyor...</span>`;
+
+        const isHttps = window.location.protocol === 'https:';
+        let url = window.location.origin;
+
+        if (isHttps) {
+          if (els.mobileModalDesc) {
+            els.mobileModalDesc.textContent = '🌍 Genel Ağ Linki — Başka şehirden arkadaşınla paylaş veya telefona yükle';
+          }
+          if (els.mobilePublicLinkBox) {
+            els.mobilePublicLinkBox.style.display = 'none';
+          }
+          els.mobileNetHint.textContent = 'HTTPS Genel Ağ • Her yerden doğrudan erişilebilir';
+        } else {
+          if (els.mobileModalDesc) {
+            els.mobileModalDesc.textContent = 'Telefonun ve bilgisayarın aynı Wi-Fi ağındayken QR kodu tarat veya adresi aç:';
+          }
+          if (els.mobilePublicLinkBox) {
+            els.mobilePublicLinkBox.style.display = 'block';
+          }
+          try {
+            const resp = await fetch('/api/network');
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+            const net = await resp.json();
+            if (net && net.lan_url) {
+              url = net.lan_url;
+            } else if (net && net.lan_ip) {
+              url = `http://${net.lan_ip}:${net.port || location.port || 8787}`;
+            }
+            if (net && net.lan_ip) {
+              els.mobileNetHint.textContent = `Yerel IP: ${net.lan_ip} • Port: ${net.port || location.port || 8787}`;
+            }
+          } catch (_) {
+            els.mobileNetHint.textContent = 'Sunucu ağ bilgisi alınamadı, mevcut adres gösteriliyor.';
+          }
+        }
+
+        state.lastLanUrl = url;
+        els.mobileLanUrl.textContent = url;
+
+        try {
+          const svg = generateQrSvg(url);
+          if (svg) {
+            els.mobileQrWrap.innerHTML = svg;
+            els.mobileQrWrap.style.display = 'inline-flex';
+          } else {
+            els.mobileQrWrap.style.display = 'none';
+          }
+        } catch (_) {
+          els.mobileQrWrap.style.display = 'none';
+        }
+      }
+
+      if (els.btnMobileConnect) {
+        els.btnMobileConnect.addEventListener('click', openMobileConnectModal);
+      }
+
+      if (els.btnCopyLanUrl) {
+        els.btnCopyLanUrl.addEventListener('click', () => {
+          const url = state.lastLanUrl || els.mobileLanUrl.textContent.trim();
+          copyTextToClipboard(url);
+        });
+      }
+
+      if (els.btnCopyPublicUrl) {
+        els.btnCopyPublicUrl.addEventListener('click', () => {
+          copyTextToClipboard(PUBLIC_CLOUD_URL);
+        });
+      }
+
+      // Online / Offline listeners
+      window.addEventListener('online', () => {
+        setOfflineMode(false);
+        showToast('xp', '🌐', 'Bağlantı Geri Geldi', 'Sunucu ile yeniden çevrimiçi moddasın.');
+      });
+      window.addEventListener('offline', () => {
+        setOfflineMode(true);
+        showToast('badge', '⚡', 'Çevrimdışı Mod', 'Bağlantı kesildi, yerel modda devam edebilirsin.');
+      });
+
+      // Service Worker Registration
+      if ('serviceWorker' in navigator) {
+        window.addEventListener('load', () => {
+          navigator.serviceWorker.register('./sw.js').catch(() => {});
+        });
+      }
+
+      els.btnRefreshPreview.addEventListener('click', () => updateLivePreview(true));
+
+      els.btnBadges.addEventListener('click', () => {
+        renderBadgesModal();
+        openModal('badgesModal');
+      });
+
+      els.btnAddLesson.addEventListener('click', () => {
+        if (state.selectedLanguage) els.fLang.value = state.selectedLanguage;
+        els.fRawJson.value = buildDefaultLessonTemplate();
+        openModal('addLessonModal');
+      });
+
+      els.btnReset.addEventListener('click', () => openModal('resetModal'));
+      els.btnConfirmReset.addEventListener('click', confirmResetProgress);
+      els.btnSubmitLesson.addEventListener('click', submitLesson);
+
+      els.tabForm.addEventListener('click', () => {
+        state.lessonModalMode = 'form';
+        els.tabForm.classList.add('active');
+        els.tabJson.classList.remove('active');
+        els.lessonForm.style.display = 'grid';
+        els.lessonJsonPane.style.display = 'none';
+      });
+
+      els.tabJson.addEventListener('click', () => {
+        state.lessonModalMode = 'json';
+        els.tabJson.classList.add('active');
+        els.tabForm.classList.remove('active');
+        els.lessonForm.style.display = 'none';
+        els.lessonJsonPane.style.display = 'flex';
+      });
+
+      document.querySelectorAll('[data-close-modal]').forEach(btn => {
+        btn.addEventListener('click', () => closeModal(btn.getAttribute('data-close-modal')));
+      });
+
+      document.querySelectorAll('.modal-backdrop').forEach(backdrop => {
+        backdrop.addEventListener('click', (e) => {
+          if (e.target === backdrop) backdrop.classList.remove('open');
+        });
+      });
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          document.querySelectorAll('.modal-backdrop.open').forEach(m => m.classList.remove('open'));
+        }
+      });
+
+      // Boot
+      setMobileTab('task');
+      setOfflineMode(!navigator.onLine);
+      loadState(false);
+    })();
+  </script>
+</body>
+</html>
